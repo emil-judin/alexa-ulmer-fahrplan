@@ -44,6 +44,11 @@ const HelloWorldIntentHandler = {
     
             // Create a response for Alexa
             const speechText = `At ${stopPointName}, the next departure is vehicle number ${vehicleNumber}, route ${routeName} towards ${departureDirection}. It is scheduled to depart at ${departureTimeScheduled}, with a delay of ${departureDeviation} seconds.`;
+            
+            return handlerInput.responseBuilder
+            .speak(speechText)
+            //.reprompt('add a reprompt if you want to keep the session open for the user to respond')
+            .getResponse();
                 
             return {
                 version: '1.0',
