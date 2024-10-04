@@ -3,6 +3,7 @@
  * Please visit https://alexa.design/cookbook for additional examples on implementing slots, dialog management,
  * session persistence, api calls, and more.
  * */
+const https = require('https');
 const Alexa = require('ask-sdk-core');
 
 const LaunchRequestHandler = {
@@ -25,8 +26,48 @@ const HelloWorldIntentHandler = {
             && Alexa.getIntentName(handlerInput.requestEnvelope) === 'HelloWorldIntent';
     },
     handle(handlerInput) {
-        const speakOutput = 'Hello World!';
-
+        try {
+            // Call the API and wait for the result
+            const apiResponse = getStopPointPassage();
+            
+            // Parse the JSON response
+            const stopPointName = apiResponse.StopPointPassage.StopPointName;
+            const departures = apiResponse.StopPointPassage.DepartureData;
+    
+            // Extract information about the first departure
+            const firstDeparture = departures[0];
+            const vehicleNumber = firstDeparture.VehicleNumber;
+            const routeName = firstDeparture.RouteName;
+            const departureDirection = firstDeparture.DepartureDirectionText;
+            const departureTimeScheduled = new Date(firstDeparture.DepartureTimeScheduled).toLocaleTimeString();
+            const departureDeviation = firstDeparture.DepartureDeviation;
+    
+            // Create a response for Alexa
+            const speechText = `At ${stopPointName}, the next departure is vehicle number ${vehicleNumber}, route ${routeName} towards ${departureDirection}. It is scheduled to depart at ${departureTimeScheduled}, with a delay of ${departureDeviation} seconds.`;
+                
+            return {
+                version: '1.0',
+                response: {
+                    outputSpeech: {
+                        type: 'PlainText',
+                        text: speechText
+                    },
+                    shouldEndSession: true
+                }
+            };
+            } catch (error) {
+                console.error('API call failed:', error);
+                return {
+                    version: '1.0',
+                    response: {
+                        outputSpeech: {
+                            type: 'PlainText',
+                            text: 'Sorry, I could not get the departure information at this time.'
+                        },
+                        shouldEndSession: true
+                    }
+                };
+            }
         return handlerInput.responseBuilder
             .speak(speakOutput)
             //.reprompt('add a reprompt if you want to keep the session open for the user to respond')
@@ -135,6 +176,39 @@ const ErrorHandler = {
             .getResponse();
     }
 };
+
+// Helper function to make the external API call
+function getStopPointPassage() {
+    const options = {
+        hostname: 'api.swu.de',
+        path: '/mobility/v1/stoppoint/passage/Departures?StopPointCode=105802',
+        method: 'GET'
+    };
+
+    return await new Promise((resolve, reject) => {
+        const req = https.request(options, (res) => {
+            let data = '';
+
+            // Collect the response data
+            res.on('data', (chunk) => {
+                data += chunk;
+            });
+
+            // Resolve the promise when all data has been received
+            res.on('end', () => {
+                const parsedData = JSON.parse(data);
+                resolve(parsedData);
+            });
+        });
+
+        req.on('error', (e) => {
+            reject(e);
+        });
+
+        req.end();
+    });
+}
+
 
 /**
  * This handler acts as the entry point for your skill, routing all request and response
