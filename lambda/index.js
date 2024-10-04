@@ -178,14 +178,14 @@ const ErrorHandler = {
 };
 
 // Helper function to make the external API call
-function getStopPointPassage() {
+async function getStopPointPassage() {
     const options = {
         hostname: 'api.swu.de',
         path: '/mobility/v1/stoppoint/passage/Departures?StopPointCode=105802',
         method: 'GET'
     };
 
-    return await new Promise((resolve, reject) => {
+    return new Promise((resolve, reject) => {
         const req = https.request(options, (res) => {
             let data = '';
 
