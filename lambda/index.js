@@ -28,7 +28,7 @@ const HelloWorldIntentHandler = {
     handle(handlerInput) {
         try {
             // Call the API and wait for the result
-            const apiResponse = getStopPointPassage();
+            const apiResponse = await getStopPointPassage();
             
             // Parse the JSON response
             const stopPointName = apiResponse.StopPointPassage.StopPointName;
