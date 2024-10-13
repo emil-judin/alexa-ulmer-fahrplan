@@ -20,10 +20,10 @@ const LaunchRequestHandler = {
     }
 };
 
-const HelloWorldIntentHandler = {
+const NextCityBusIntentHandler = {
     canHandle(handlerInput) {
         return Alexa.getRequestType(handlerInput.requestEnvelope) === 'IntentRequest'
-            && Alexa.getIntentName(handlerInput.requestEnvelope) === 'HelloWorldIntent';
+            && Alexa.getIntentName(handlerInput.requestEnvelope) === 'NextCityBusIntent';
     },
     async handle(handlerInput) {
         try {
@@ -43,40 +43,25 @@ const HelloWorldIntentHandler = {
             const departureDeviation = firstDeparture.DepartureDeviation;
     
             // Create a response for Alexa
-            const speechText = `At ${stopPointName}, the next departure is vehicle number ${vehicleNumber}, route ${routeName} towards ${departureDirection}. It is scheduled to depart at ${departureTimeScheduled}, with a delay of ${departureDeviation} seconds.`;
+            const speechText = `Der nächste Bus in die Stadt kommt um ${departureTimeScheduled}, mit einer Verspätung von ${departureDeviation} Sekunden.`;
             
             return handlerInput.responseBuilder
             .speak(speechText)
             //.reprompt('add a reprompt if you want to keep the session open for the user to respond')
             .getResponse();
-                
+        } catch (error) {
+            console.error('API call failed:', error);
             return {
                 version: '1.0',
                 response: {
                     outputSpeech: {
                         type: 'PlainText',
-                        text: speechText
+                        text: 'Sorry, I could not get the departure information at this time.'
                     },
                     shouldEndSession: true
                 }
             };
-            } catch (error) {
-                console.error('API call failed:', error);
-                return {
-                    version: '1.0',
-                    response: {
-                        outputSpeech: {
-                            type: 'PlainText',
-                            text: 'Sorry, I could not get the departure information at this time.'
-                        },
-                        shouldEndSession: true
-                    }
-                };
-            }
-        //return handlerInput.responseBuilder
-        //    .speak(speechText)
-            //.reprompt('add a reprompt if you want to keep the session open for the user to respond')
-        //    .getResponse();
+        }
     }
 };
 
