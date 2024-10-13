@@ -40,10 +40,13 @@ const NextCityBusIntentHandler = {
             const routeName = firstDeparture.RouteName;
             const departureDirection = firstDeparture.DepartureDirectionText;
             const departureTimeScheduled = new Date(firstDeparture.DepartureTimeScheduled);
+            const departureTimeActual = new Date(firstDeparture.DepartureTimeActual);
+            const departureCountdown = firstDeparture.DepartureCountdown;
             const departureDeviation = firstDeparture.DepartureDeviation;
     
             // Create a response for Alexa
-            const speechText = `Der nächste Bus in die Stadt kommt um ${departureTimeScheduled.getHours()} Uhr ${departureTimeScheduled.getMinutes()}, mit einer Verspätung von ${departureDeviation} Minuten.`;
+            // const speechText = `Der nächste Bus in die Stadt kommt um ${departureTimeScheduled.getHours()} Uhr ${departureTimeScheduled.getMinutes()}, mit einer Verspätung von ${departureDeviation} Minuten.`;
+            const speechText = `Der nächste Bus in die Stadt kommt in ${departureCountdown / 60} Minuten.`;
             
             return handlerInput.responseBuilder
             .speak(speechText)
