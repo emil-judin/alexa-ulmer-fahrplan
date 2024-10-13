@@ -14,7 +14,7 @@ const LaunchRequestHandler = {
         const speakOutput = 'Welcome, you can say Hello or Help. Which would you like to try?';
 
         return handlerInput.responseBuilder
-            .speak(speakOutput)
+            //.speak(speakOutput)
             .reprompt(speakOutput)
             .getResponse();
     }
