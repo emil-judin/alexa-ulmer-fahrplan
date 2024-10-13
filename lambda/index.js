@@ -39,7 +39,7 @@ const NextCityBusIntentHandler = {
             const vehicleNumber = firstDeparture.VehicleNumber;
             const routeName = firstDeparture.RouteName;
             const departureDirection = firstDeparture.DepartureDirectionText;
-            const departureTimeScheduled = new Date(firstDeparture.DepartureTimeScheduled).toLocaleTimeString();
+            const departureTimeScheduled = new Date(firstDeparture.DepartureTimeScheduled);
             const departureDeviation = firstDeparture.DepartureDeviation;
     
             // Create a response for Alexa
