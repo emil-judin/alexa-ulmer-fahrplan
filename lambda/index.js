@@ -46,7 +46,7 @@ const NextCityBusIntentHandler = {
     
             // Create a response for Alexa
             // const speechText = `Der nächste Bus in die Stadt kommt um ${departureTimeScheduled.getHours()} Uhr ${departureTimeScheduled.getMinutes()}, mit einer Verspätung von ${departureDeviation} Minuten.`;
-            const speechText = `Der nächste Bus in die Stadt kommt in ${Math.trunc(departureCountdown / 60)} Minuten um ${departureTimeActual.getUTCHours()} Uhr ${departureTimeActual.getUTCMinutes()}. hehe`;
+            const speechText = `Der nächste Bus in die Stadt kommt in ${Math.trunc(departureCountdown / 60)} Minuten um ${departureTimeActual.getHours()} Uhr ${departureTimeActual.getMinutes()}. hehe`;
             
             return handlerInput.responseBuilder
             .speak(speechText)
