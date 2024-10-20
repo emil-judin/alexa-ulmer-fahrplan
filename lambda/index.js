@@ -45,7 +45,7 @@ const NextCityBusIntentHandler = {
             const departureDeviation = firstDeparture.DepartureDeviation;
     
             console.log(departureTimeActual)
-            console.log(departureTimeActual.toLocalString())
+            console.log(departureTimeActual.toLocaleString())
             console.log(departureTimeActual.toString())
     
             // Create a response for Alexa
