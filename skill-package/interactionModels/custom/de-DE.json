@@ -1,0 +1,46 @@
+{
+  "interactionModel": {
+    "languageModel": {
+      "intents": [
+        {
+          "name": "AMAZON.CancelIntent",
+          "samples": []
+        },
+        {
+          "name": "AMAZON.HelpIntent",
+          "samples": []
+        },
+        {
+          "name": "AMAZON.StopIntent",
+          "samples": []
+        },
+        {
+          "name": "AMAZON.NavigateHomeIntent",
+          "samples": []
+        },
+        {
+          "name": "AMAZON.FallbackIntent",
+          "samples": []
+        },
+        {
+          "slots": [],
+          "name": "NextCityBusIntent",
+          "samples": [
+            "wann kommt der nächste bus",
+            "wann kommt der nächste bus in die stadt"
+          ]
+        },
+        {
+          "slots": [],
+          "name": "NextCityBusesIntent",
+          "samples": [
+            "wann kommen die nächsten busse in die stadt",
+            "wann kommen die nächsten busse"
+          ]
+        }
+      ],
+      "types": [],
+      "invocationName": "ding fahrplan"
+    }
+  }
+}
