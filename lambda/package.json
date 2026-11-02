@@ -1,16 +1,15 @@
 {
-  "name": "hello-world",
-  "version": "1.2.0",
-  "description": "alexa utility for quickly building skills",
+  "name": "ding-fahrplan",
+  "version": "2.0.0",
+  "description": "Alexa-Skill: nächste Busabfahrt in die Stadt (SWU Ulm)",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "node ../test/local-test.js"
   },
-  "author": "Amazon Alexa",
-  "license": "Apache License",
+  "license": "UNLICENSED",
+  "private": true,
   "dependencies": {
     "ask-sdk-core": "^2.7.0",
-    "ask-sdk-model": "^1.19.0",
-    "aws-sdk": "^2.326.0"
+    "ask-sdk-model": "^1.19.0"
   }
 }
