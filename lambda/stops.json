@@ -1,0 +1,1607 @@
+{
+ "de:08421:1000": {
+  "name": "ZOB",
+  "town": "Ulm",
+  "swu": "ZOB"
+ },
+ "de:08421:1001": {
+  "name": "Steinerne Brücke",
+  "town": "Ulm",
+  "swu": "Steinerne Brücke"
+ },
+ "de:08421:1002": {
+  "name": "Rathaus Ulm",
+  "town": "Ulm",
+  "swu": "Rathaus Ulm"
+ },
+ "de:08421:1003": {
+  "name": "Rosengasse",
+  "town": "Ulm",
+  "swu": "Rosengasse"
+ },
+ "de:08421:1004": {
+  "name": "Pauluskirche",
+  "town": "Ulm",
+  "swu": "Pauluskirche"
+ },
+ "de:08421:1005": {
+  "name": "Haus der Begegnung",
+  "town": "Ulm",
+  "swu": "Haus der Begegnung"
+ },
+ "de:08421:1006": {
+  "name": "Gänsturm",
+  "town": "Ulm",
+  "swu": "Gänsturm"
+ },
+ "de:08421:1008": {
+  "name": "Hauptbahnhof",
+  "town": "Ulm",
+  "swu": "Hauptbahnhof"
+ },
+ "de:08421:1009": {
+  "name": "Hafengasse",
+  "town": "Ulm",
+  "swu": "Hafengasse"
+ },
+ "de:08421:1010": {
+  "name": "Theater",
+  "town": "Ulm",
+  "swu": "Theater"
+ },
+ "de:08421:1011": {
+  "name": "Justizgebäude",
+  "town": "Ulm",
+  "swu": "Justizgebäude"
+ },
+ "de:08421:1012": {
+  "name": "Keplerstraße",
+  "town": "Ulm",
+  "swu": "Keplerstraße"
+ },
+ "de:08421:1015": {
+  "name": "Herdbruckerstraße",
+  "town": "Ulm",
+  "swu": "Herdbruckerstraße"
+ },
+ "de:08421:1019": {
+  "name": "Stadtwerke",
+  "town": "Ulm",
+  "swu": "Stadtwerke"
+ },
+ "de:08421:1022": {
+  "name": "Ensingerstraße",
+  "town": "Ulm",
+  "swu": "Ensingerstraße"
+ },
+ "de:08421:1025": {
+  "name": "S-Bahnhalt Ulm-Ost",
+  "town": "Ulm",
+  "swu": "S-Bahnhalt Ulm-Ost"
+ },
+ "de:08421:1030": {
+  "name": "Kliniken Michelsberg",
+  "town": "Ulm",
+  "swu": "Kliniken Michelsberg"
+ },
+ "de:08421:1031": {
+  "name": "Frauensteige",
+  "town": "Ulm",
+  "swu": "Frauensteige"
+ },
+ "de:08421:1032": {
+  "name": "Schillerhöhe",
+  "town": "Ulm",
+  "swu": "Schillerhöhe"
+ },
+ "de:08421:1044": {
+  "name": "Neuer Friedhof",
+  "town": "Ulm",
+  "swu": "Neuer Friedhof"
+ },
+ "de:08421:1046": {
+  "name": "Wilhelmsburgkaserne",
+  "town": "Ulm",
+  "swu": "Wilhelmsburgkaserne"
+ },
+ "de:08421:1048": {
+  "name": "Örlinger Straße",
+  "town": "Ulm",
+  "swu": "Örlinger Straße"
+ },
+ "de:08421:1049": {
+  "name": "Congress Centrum",
+  "town": "Ulm",
+  "swu": "Congress Centrum"
+ },
+ "de:08421:1050": {
+  "name": "Willy-Brandt-Platz",
+  "town": "Ulm",
+  "swu": "Willy-Brandt-Platz"
+ },
+ "de:08421:1051": {
+  "name": "Staufenring",
+  "town": "Ulm",
+  "swu": "Staufenring"
+ },
+ "de:08421:1052": {
+  "name": "Donaustadion",
+  "town": "Ulm",
+  "swu": "Donaustadion"
+ },
+ "de:08421:1053": {
+  "name": "Wohnpark Friedrichsau",
+  "town": "Ulm",
+  "swu": "Wohnpark Friedrichsau"
+ },
+ "de:08421:1054": {
+  "name": "Donauhalle",
+  "town": "Ulm",
+  "swu": "Donauhalle"
+ },
+ "de:08421:1055": {
+  "name": "Wielandstraße",
+  "town": "Ulm",
+  "swu": "Wielandstraße"
+ },
+ "de:08421:1058": {
+  "name": "Ostplatz",
+  "town": "Ulm",
+  "swu": "Ostplatz"
+ },
+ "de:08421:1059": {
+  "name": "Steinhövelstraße",
+  "town": "Ulm",
+  "swu": "Steinhövelstraße"
+ },
+ "de:08421:1060": {
+  "name": "Safranberg",
+  "town": "Ulm",
+  "swu": "Safranberg"
+ },
+ "de:08421:1061": {
+  "name": "Albecker Steige",
+  "town": "Ulm",
+  "swu": "Albecker Steige"
+ },
+ "de:08421:1070": {
+  "name": "Ostpreußenweg",
+  "town": "Ulm",
+  "swu": "Ostpreußenweg"
+ },
+ "de:08421:1072": {
+  "name": "Mecklenburgweg",
+  "town": "Ulm",
+  "swu": "Mecklenburgweg"
+ },
+ "de:08421:1073": {
+  "name": "Thüringenweg",
+  "town": "Ulm",
+  "swu": "Thüringenweg"
+ },
+ "de:08421:1074": {
+  "name": "Haslacher Weg",
+  "town": "Ulm",
+  "swu": "Haslacher Weg"
+ },
+ "de:08421:1078": {
+  "name": "Ludwig-Beck-Straße",
+  "town": "Ulm",
+  "swu": "Ludwig-Beck-Straße"
+ },
+ "de:08421:1079": {
+  "name": "Eichenplatz",
+  "town": "Ulm",
+  "swu": "Eichenplatz"
+ },
+ "de:08421:1080": {
+  "name": "Eugen-Bolz-Straße",
+  "town": "Ulm",
+  "swu": "Eugen-Bolz-Straße"
+ },
+ "de:08421:1081": {
+  "name": "Eichberg",
+  "town": "Ulm",
+  "swu": "Eichberg"
+ },
+ "de:08421:1082": {
+  "name": "Eichberg Nord",
+  "town": "Ulm",
+  "swu": "Eichberg Nord"
+ },
+ "de:08421:1083": {
+  "name": "Alfred-Delp-Weg",
+  "town": "Ulm",
+  "swu": "Alfred-Delp-Weg"
+ },
+ "de:08421:1087": {
+  "name": "Egertweg",
+  "town": "Ulm",
+  "swu": "Egertweg"
+ },
+ "de:08421:1090": {
+  "name": "Eiselauer Weg",
+  "town": "Ulm",
+  "swu": "Eiselauer Weg"
+ },
+ "de:08421:1091": {
+  "name": "Im Lehrer Feld Nord",
+  "town": "Ulm",
+  "swu": "Im Lehrer Feld Nord"
+ },
+ "de:08421:1092": {
+  "name": "Im Lehrer Feld West",
+  "town": "Ulm",
+  "swu": "Im Lehrer Feld West"
+ },
+ "de:08421:1093": {
+  "name": "Im Lehrer Feld Süd",
+  "town": "Ulm",
+  "swu": "Im Lehrer Feld Süd"
+ },
+ "de:08421:1096": {
+  "name": "Ulm BMK Betriebshof",
+  "town": "Ulm",
+  "swu": "BMK Betriebshof"
+ },
+ "de:08421:1098": {
+  "name": "Ulm Hoher Steg",
+  "town": "Ulm",
+  "swu": "Hoher Steg"
+ },
+ "de:08421:1099": {
+  "name": "Ulm SWU Betriebshof",
+  "town": "Ulm",
+  "swu": "SWU Betriebshof"
+ },
+ "de:08421:1102": {
+  "name": "Loherstraße",
+  "town": "Ulm",
+  "swu": "Loherstraße"
+ },
+ "de:08421:1103": {
+  "name": "Junginger Straße",
+  "town": "Ulm",
+  "swu": "Junginger Straße"
+ },
+ "de:08421:1104": {
+  "name": "Rührweg",
+  "town": "Ulm",
+  "swu": "Rührweg"
+ },
+ "de:08421:1105": {
+  "name": "Mariusweg",
+  "town": "Ulm",
+  "swu": "Mariusweg"
+ },
+ "de:08421:1106": {
+  "name": "Industriestraße",
+  "town": "Ulm",
+  "swu": "Industriestraße"
+ },
+ "de:08421:1107": {
+  "name": "Wengenholz",
+  "town": "Ulm",
+  "swu": "Wengenholz"
+ },
+ "de:08421:1108": {
+  "name": "Sportpark Nord",
+  "town": "Ulm",
+  "swu": "Sportpark Nord"
+ },
+ "de:08421:1131": {
+  "name": "Ulmer Steige",
+  "town": "Ulm",
+  "swu": "Ulmer Steige"
+ },
+ "de:08421:1132": {
+  "name": "Alte Straße",
+  "town": "Ulm",
+  "swu": "Alte Straße"
+ },
+ "de:08421:1133": {
+  "name": "Rathaus Mähringen",
+  "town": "Ulm",
+  "swu": "Rathaus Mähringen"
+ },
+ "de:08421:1134": {
+  "name": "Wendeschleife Mähringen",
+  "town": "Ulm",
+  "swu": "Wendeschleife Mähringen"
+ },
+ "de:08421:1160": {
+  "name": "Hörvelsinger Weg",
+  "town": "Ulm",
+  "swu": "Hörvelsinger Weg"
+ },
+ "de:08421:1161": {
+  "name": "Franzenhauserweg",
+  "town": "Ulm",
+  "swu": "Franzenhauserweg"
+ },
+ "de:08421:1162": {
+  "name": "Albstraße",
+  "town": "Ulm",
+  "swu": "Albstraße"
+ },
+ "de:08421:1163": {
+  "name": "Rathaus Jungingen",
+  "town": "Ulm",
+  "swu": "Rathaus Jungingen"
+ },
+ "de:08421:1164": {
+  "name": "Schwarzenbergstraße",
+  "town": "Ulm",
+  "swu": "Schwarzenbergstraße"
+ },
+ "de:08421:1165": {
+  "name": "Fichtenstraße",
+  "town": "Ulm",
+  "swu": "Fichtenstraße"
+ },
+ "de:08421:1166": {
+  "name": "Gehrnstraße",
+  "town": "Ulm",
+  "swu": "Gehrnstraße"
+ },
+ "de:08421:1167": {
+  "name": "Donau-Iller-Werkstätten",
+  "town": "Ulm",
+  "swu": "Donau-Iller-Werkstätten"
+ },
+ "de:08421:1170": {
+  "name": "Edith-Stein-Ring",
+  "town": "Ulm",
+  "swu": "Edith-Stein-Ring"
+ },
+ "de:08421:1171": {
+  "name": "Margarete-Steiff-Straße",
+  "town": "Ulm",
+  "swu": "Margarete-Steiff-Straße"
+ },
+ "de:08421:1173": {
+  "name": "Auf dem Hart",
+  "town": "Ulm",
+  "swu": "Auf dem Hart"
+ },
+ "de:08421:1174": {
+  "name": "Beimerstetter Straße",
+  "town": "Ulm",
+  "swu": "Beimerstetter Straße"
+ },
+ "de:08421:1199": {
+  "name": "Ulm SWU Albstraße",
+  "town": "Ulm",
+  "swu": "SWU Albstraße"
+ },
+ "de:08421:1200": {
+  "name": "Eselsberg Hasenkopf",
+  "town": "Ulm",
+  "swu": "Eselsberg Hasenkopf"
+ },
+ "de:08421:1202": {
+  "name": "Multscherschule",
+  "town": "Ulm",
+  "swu": "Multscherschule"
+ },
+ "de:08421:1210": {
+  "name": "Burgunderweg",
+  "town": "Ulm",
+  "swu": "Burgunderweg"
+ },
+ "de:08421:1218": {
+  "name": "Lupferbrücke",
+  "town": "Ulm",
+  "swu": "Lupferbrücke"
+ },
+ "de:08421:1220": {
+  "name": "S-Bahnhalt Ulm-Söflingen",
+  "town": "Ulm",
+  "swu": "S-Bahnhalt Ulm-Söflingen"
+ },
+ "de:08421:1222": {
+  "name": "Am Hetzenbäumle",
+  "town": "Ulm",
+  "swu": "Am Hetzenbäumle"
+ },
+ "de:08421:1225": {
+  "name": "Bleicher Hag",
+  "town": "Ulm",
+  "swu": "Bleicher Hag"
+ },
+ "de:08421:1232": {
+  "name": "Lehrer Tal",
+  "town": "Ulm",
+  "swu": "Lehrer Tal"
+ },
+ "de:08421:1240": {
+  "name": "Universität Süd",
+  "town": "Ulm",
+  "swu": "Universität Süd"
+ },
+ "de:08421:1241": {
+  "name": "Botanischer Garten",
+  "town": "Ulm",
+  "swu": "Botanischer Garten"
+ },
+ "de:08421:1245": {
+  "name": "Kliniken Wissenschaftsstadt",
+  "town": "Ulm",
+  "swu": "Kliniken Wissenschaftsstadt"
+ },
+ "de:08421:1246": {
+  "name": "Universität West",
+  "town": "Ulm",
+  "swu": "Universität West"
+ },
+ "de:08421:1247": {
+  "name": "Manfred-Börner-Straße",
+  "town": "Ulm",
+  "swu": "Manfred-Börner-Straße"
+ },
+ "de:08421:1248": {
+  "name": "Technische Hochschule",
+  "town": "Ulm",
+  "swu": "Technische Hochschule"
+ },
+ "de:08421:1249": {
+  "name": "Science Park III",
+  "town": "Ulm",
+  "swu": "Science Park III"
+ },
+ "de:08421:1250": {
+  "name": "Science Park II",
+  "town": "Ulm",
+  "swu": "Science Park II"
+ },
+ "de:08421:1251": {
+  "name": "Kelternweg",
+  "town": "Ulm",
+  "swu": "Kelternweg"
+ },
+ "de:08421:1254": {
+  "name": "Lise-Meitner-Straße",
+  "town": "Ulm",
+  "swu": "Lise-Meitner-Straße"
+ },
+ "de:08421:1255": {
+  "name": "Eselsbergsteige",
+  "town": "Ulm",
+  "swu": "Eselsbergsteige"
+ },
+ "de:08421:1256": {
+  "name": "Virchowstraße",
+  "town": "Ulm",
+  "swu": "Virchowstraße"
+ },
+ "de:08421:1257": {
+  "name": "Söflinger Weinberge",
+  "town": "Ulm",
+  "swu": "Söflinger Weinberge"
+ },
+ "de:08421:1258": {
+  "name": "Sonnenfeld",
+  "town": "Ulm",
+  "swu": "Sonnenfeld"
+ },
+ "de:08421:1260": {
+  "name": "Ruländerweg",
+  "town": "Ulm",
+  "swu": "Ruländerweg"
+ },
+ "de:08421:1261": {
+  "name": "Traminerweg",
+  "town": "Ulm",
+  "swu": "Traminerweg"
+ },
+ "de:08421:1265": {
+  "name": "Veltlinerweg",
+  "town": "Ulm",
+  "swu": "Veltlinerweg"
+ },
+ "de:08421:1266": {
+  "name": "Ehrensteiner Feld",
+  "town": "Ulm",
+  "swu": "Ehrensteiner Feld"
+ },
+ "de:08421:1280": {
+  "name": "Beim Türmle",
+  "town": "Ulm",
+  "swu": "Beim Türmle"
+ },
+ "de:08421:1297": {
+  "name": "Sulzbachweg",
+  "town": "Ulm",
+  "swu": "Sulzbachweg"
+ },
+ "de:08421:1299": {
+  "name": "Sedanstraße",
+  "town": "Ulm",
+  "swu": "Sedanstraße"
+ },
+ "de:08421:1300": {
+  "name": "Söflingen",
+  "town": "Ulm",
+  "swu": "Söflingen"
+ },
+ "de:08421:1301": {
+  "name": "Ottiliengasse",
+  "town": "Ulm",
+  "swu": "Ottiliengasse"
+ },
+ "de:08421:1310": {
+  "name": "Sonnenstraße",
+  "town": "Ulm",
+  "swu": "Sonnenstraße"
+ },
+ "de:08421:1311": {
+  "name": "Königstraße",
+  "town": "Ulm",
+  "swu": "Königstraße"
+ },
+ "de:08421:1321": {
+  "name": "Schongauer Weg",
+  "town": "Ulm",
+  "swu": "Schongauer Weg"
+ },
+ "de:08421:1322": {
+  "name": "Leonberger Weg",
+  "town": "Ulm",
+  "swu": "Leonberger Weg"
+ },
+ "de:08421:1323": {
+  "name": "Gleißelstetten",
+  "town": "Ulm",
+  "swu": "Gleißelstetten"
+ },
+ "de:08421:1324": {
+  "name": "Fünf-Bäume-Weg Mitte",
+  "town": "Ulm",
+  "swu": "Fünf-Bäume-Weg Mitte"
+ },
+ "de:08421:1325": {
+  "name": "Maienweg Nord",
+  "town": "Ulm",
+  "swu": "Maienweg Nord"
+ },
+ "de:08421:1329": {
+  "name": "Oberer Roter Berg",
+  "town": "Ulm",
+  "swu": "Oberer Roter Berg"
+ },
+ "de:08421:1331": {
+  "name": "Auf der Laue",
+  "town": "Ulm",
+  "swu": "Auf der Laue"
+ },
+ "de:08421:1332": {
+  "name": "Maienweg",
+  "town": "Ulm",
+  "swu": "Maienweg"
+ },
+ "de:08421:1333": {
+  "name": "Torstraße",
+  "town": "Ulm",
+  "swu": "Torstraße"
+ },
+ "de:08421:1339": {
+  "name": "Am Roten Berg",
+  "town": "Ulm",
+  "swu": "Am Roten Berg"
+ },
+ "de:08421:1340": {
+  "name": "Riedwiesenweg",
+  "town": "Ulm",
+  "swu": "Riedwiesenweg"
+ },
+ "de:08421:1341": {
+  "name": "St.-Jakob-Straße",
+  "town": "Ulm",
+  "swu": "St.-Jakob-Straße"
+ },
+ "de:08421:1342": {
+  "name": "Clarissenstraße",
+  "town": "Ulm",
+  "swu": "Clarissenstraße"
+ },
+ "de:08421:1343": {
+  "name": "Sportzentrum TSG",
+  "town": "Ulm",
+  "swu": "Sportzentrum TSG"
+ },
+ "de:08421:1345": {
+  "name": "Fünf-Bäume-Weg",
+  "town": "Ulm",
+  "swu": "Fünf-Bäume-Weg"
+ },
+ "de:08421:1346": {
+  "name": "Franz-Wiedemeier-Straße",
+  "town": "Ulm",
+  "swu": "Franz-Wiedemeier-Straße"
+ },
+ "de:08421:1349": {
+  "name": "Jägerstraße",
+  "town": "Ulm",
+  "swu": "Jägerstraße"
+ },
+ "de:08421:1350": {
+  "name": "Ehinger Tor",
+  "town": "Ulm",
+  "swu": "Ehinger Tor"
+ },
+ "de:08421:1351": {
+  "name": "Blücherstraße",
+  "town": "Ulm",
+  "swu": "Blücherstraße"
+ },
+ "de:08421:1352": {
+  "name": "Theodor-Heuss-Platz",
+  "town": "Ulm",
+  "swu": "Theodor-Heuss-Platz"
+ },
+ "de:08421:1353": {
+  "name": "Magirusstraße",
+  "town": "Ulm",
+  "swu": "Magirusstraße"
+ },
+ "de:08421:1354": {
+  "name": "Blautal-Center",
+  "town": "Ulm",
+  "swu": "Blautal-Center"
+ },
+ "de:08421:1359": {
+  "name": "Haßlerstraße",
+  "town": "Ulm",
+  "swu": "Haßlerstraße"
+ },
+ "de:08421:1360": {
+  "name": "Römerplatz",
+  "town": "Ulm",
+  "swu": "Römerplatz"
+ },
+ "de:08421:1361": {
+  "name": "Martin-Luther-Kirche",
+  "town": "Ulm",
+  "swu": "Martin-Luther-Kirche"
+ },
+ "de:08421:1362": {
+  "name": "St.-Elisabeth-Kirche",
+  "town": "Ulm",
+  "swu": "St.-Elisabeth-Kirche"
+ },
+ "de:08421:1364": {
+  "name": "Ulm Einstein-/Magirusstraße",
+  "town": "Ulm",
+  "swu": "Einstein-/Magirusstraße"
+ },
+ "de:08421:1366": {
+  "name": "Beim B'scheid",
+  "town": "Ulm",
+  "swu": "Beim B'scheid"
+ },
+ "de:08421:1367": {
+  "name": "Auf der Gölde",
+  "town": "Ulm",
+  "swu": "Auf der Gölde"
+ },
+ "de:08421:1380": {
+  "name": "Saarlandstraße",
+  "town": "Ulm",
+  "swu": "Saarlandstraße"
+ },
+ "de:08421:1383": {
+  "name": "Gewerbeschulen Königstraße",
+  "town": "Ulm",
+  "swu": "Gewerbeschulen Königstraße"
+ },
+ "de:08421:1390": {
+  "name": "Schulzentrum Kuhberg",
+  "town": "Ulm",
+  "swu": "Kuhberg Schulzentrum"
+ },
+ "de:08421:1391": {
+  "name": "Oberer Kuhberg",
+  "town": "Ulm",
+  "swu": "Oberer Kuhberg"
+ },
+ "de:08421:1393": {
+  "name": "Grimmelfinger Weg",
+  "town": "Ulm",
+  "swu": "Grimmelfinger Weg"
+ },
+ "de:08421:1395": {
+  "name": "Barbaralinde",
+  "town": "Ulm",
+  "swu": "Barbaralinde"
+ },
+ "de:08421:1396": {
+  "name": "Lindenhöhe",
+  "town": "Ulm",
+  "swu": "Lindenhöhe"
+ },
+ "de:08421:1400": {
+  "name": "Rathausstraße",
+  "town": "Ulm",
+  "swu": "Rathausstraße"
+ },
+ "de:08421:1401": {
+  "name": "Häberlinweg",
+  "town": "Ulm",
+  "swu": "Häberlinweg"
+ },
+ "de:08421:1403": {
+  "name": "Eisenbahnstraße",
+  "town": "Ulm",
+  "swu": "Eisenbahnstraße"
+ },
+ "de:08421:1404": {
+  "name": "S-Bahnhalt Ulm-Donautal",
+  "town": "Ulm",
+  "swu": "S-Bahnhalt Ulm-Donautal"
+ },
+ "de:08421:1411": {
+  "name": "Bahnübergang Einsingen",
+  "town": "Ulm",
+  "swu": "Bahnübergang Einsingen"
+ },
+ "de:08421:1412": {
+  "name": "Ensostraße",
+  "town": "Ulm",
+  "swu": "Ensostraße"
+ },
+ "de:08421:1413": {
+  "name": "Lachhaustraße",
+  "town": "Ulm",
+  "swu": "Lachhaustraße"
+ },
+ "de:08421:1414": {
+  "name": "Kirche Einsingen",
+  "town": "Ulm",
+  "swu": "Kirche Einsingen"
+ },
+ "de:08421:1416": {
+  "name": "Hohe Steige",
+  "town": "Ulm",
+  "swu": "Hohe Steige"
+ },
+ "de:08421:1421": {
+  "name": "Ringinger Straße",
+  "town": "Ulm",
+  "swu": "Ringinger Straße"
+ },
+ "de:08421:1422": {
+  "name": "Rathaus Eggingen",
+  "town": "Ulm",
+  "swu": "Rathaus Eggingen"
+ },
+ "de:08421:1431": {
+  "name": "Allewind",
+  "town": "Ulm",
+  "swu": "Allewind"
+ },
+ "de:08421:1432": {
+  "name": "Panoramastraße",
+  "town": "Ulm",
+  "swu": "Panoramastraße"
+ },
+ "de:08421:1433": {
+  "name": "Waldstraße",
+  "town": "Ulm",
+  "swu": "Waldstraße"
+ },
+ "de:08421:1451": {
+  "name": "Kirche Harthausen",
+  "town": "Ulm",
+  "swu": "Kirche Harthausen"
+ },
+ "de:08421:1452": {
+  "name": "Schönstatt-Kapelle",
+  "town": "Ulm",
+  "swu": "Schönstatt-Kapelle"
+ },
+ "de:08421:1453": {
+  "name": "Harthauser Straße",
+  "town": "Ulm",
+  "swu": "Harthauser Straße"
+ },
+ "de:08421:1500": {
+  "name": "Steinbeisstraße",
+  "town": "Ulm",
+  "swu": "Steinbeisstraße"
+ },
+ "de:08421:1501": {
+  "name": "Liststraße",
+  "town": "Ulm",
+  "swu": "Liststraße"
+ },
+ "de:08421:1502": {
+  "name": "Daimlerstraße",
+  "town": "Ulm",
+  "swu": "Daimlerstraße"
+ },
+ "de:08421:1503": {
+  "name": "Heuweg",
+  "town": "Ulm",
+  "swu": "Heuweg"
+ },
+ "de:08421:1504": {
+  "name": "Maybachstraße",
+  "town": "Ulm",
+  "swu": "Maybachstraße"
+ },
+ "de:08421:1505": {
+  "name": "Dornierstraße",
+  "town": "Ulm",
+  "swu": "Dornierstraße"
+ },
+ "de:08421:1507": {
+  "name": "Boschstraße",
+  "town": "Ulm",
+  "swu": "Boschstraße"
+ },
+ "de:08421:1528": {
+  "name": "Hans-Reyhing-Weg",
+  "town": "Ulm",
+  "swu": "Hans-Reyhing-Weg"
+ },
+ "de:08421:1532": {
+  "name": "Siemensstraße",
+  "town": "Ulm",
+  "swu": "Siemensstraße"
+ },
+ "de:08421:1540": {
+  "name": "Donautal",
+  "town": "Ulm",
+  "swu": "Donautal"
+ },
+ "de:08421:1549": {
+  "name": "Graf-Arco-Straße",
+  "town": "Ulm",
+  "swu": "Graf-Arco-Straße"
+ },
+ "de:08421:1554": {
+  "name": "Ernst-Abbe-Straße",
+  "town": "Ulm",
+  "swu": "Ernst-Abbe-Straße"
+ },
+ "de:08421:1555": {
+  "name": "Hans-Lorenser-Straße",
+  "town": "Ulm",
+  "swu": "Hans-Lorenser-Straße"
+ },
+ "de:08421:1586": {
+  "name": "Nicolaus-Otto-Straße",
+  "town": "Ulm",
+  "swu": "Nicolaus-Otto-Straße"
+ },
+ "de:08421:1590": {
+  "name": "Kastbrücke",
+  "town": "Ulm",
+  "swu": "Kastbrücke"
+ },
+ "de:08421:1594": {
+  "name": "Lichternsee",
+  "town": "Ulm",
+  "swu": "Lichternsee"
+ },
+ "de:08421:1600": {
+  "name": "Kloster Wiblingen",
+  "town": "Ulm",
+  "swu": "Kloster Wiblingen"
+ },
+ "de:08421:1601": {
+  "name": "Oberer Wirt",
+  "town": "Ulm",
+  "swu": "Oberer Wirt"
+ },
+ "de:08421:1602": {
+  "name": "Friedhof Wiblingen",
+  "town": "Ulm",
+  "swu": "Friedhof Wiblingen"
+ },
+ "de:08421:1603": {
+  "name": "Ulm Meersburger Straße",
+  "town": "Ulm",
+  "swu": "Meersburger Straße"
+ },
+ "de:08421:1605": {
+  "name": "Kapelle Wiblingen",
+  "town": "Ulm",
+  "swu": "Kapelle"
+ },
+ "de:08421:1608": {
+  "name": "Ostermahdweg",
+  "town": "Ulm",
+  "swu": "Ostermahdweg"
+ },
+ "de:08421:1620": {
+  "name": "Erenlauh",
+  "town": "Ulm",
+  "swu": "Erenlauh"
+ },
+ "de:08421:1621": {
+  "name": "Fischerhauser Weg",
+  "town": "Ulm",
+  "swu": "Fischerhauser Weg"
+ },
+ "de:08421:1631": {
+  "name": "St.-Gallener-Straße",
+  "town": "Ulm",
+  "swu": "St.-Gallener-Straße"
+ },
+ "de:08421:1632": {
+  "name": "Kemptener Straße",
+  "town": "Ulm",
+  "swu": "Kemptener Straße"
+ },
+ "de:08421:1633": {
+  "name": "Saulgauer Straße",
+  "town": "Ulm",
+  "swu": "Saulgauer Straße"
+ },
+ "de:08421:1634": {
+  "name": "Tannenplatz Zentrum",
+  "town": "Ulm",
+  "swu": "Tannenplatz Zentrum"
+ },
+ "de:08421:1635": {
+  "name": "Reutlinger Straße",
+  "town": "Ulm",
+  "swu": "Reutlinger Straße"
+ },
+ "de:08421:1636": {
+  "name": "Schulzentrum Wiblingen",
+  "town": "Ulm",
+  "swu": "Schulzentrum Wiblingen"
+ },
+ "de:08421:1651": {
+  "name": "Zollbrücke",
+  "town": "Ulm",
+  "swu": "Zollbrücke"
+ },
+ "de:08421:1652": {
+  "name": "Hoher Berg",
+  "town": "Ulm",
+  "swu": "Hoher Berg"
+ },
+ "de:08421:1653": {
+  "name": "Riedlenstraße",
+  "town": "Ulm",
+  "swu": "Riedlenstraße"
+ },
+ "de:08421:1654": {
+  "name": "Wollgrasweg",
+  "town": "Ulm",
+  "swu": "Wollgrasweg"
+ },
+ "de:08421:1655": {
+  "name": "Am Hohen Rain",
+  "town": "Ulm",
+  "swu": "Am Hohen Rain"
+ },
+ "de:08421:1656": {
+  "name": "Halde",
+  "town": "Ulm",
+  "swu": "Halde"
+ },
+ "de:08421:1671": {
+  "name": "Wasserturm",
+  "town": "Ulm",
+  "swu": "Wasserturm"
+ },
+ "de:08421:1672": {
+  "name": "Illerkirchberger Straße",
+  "town": "Ulm",
+  "swu": "Illerkirchberger Straße"
+ },
+ "de:08421:1673": {
+  "name": "Am Kraftwerk",
+  "town": "Ulm",
+  "swu": "Am Kraftwerk"
+ },
+ "de:08421:1676": {
+  "name": "Beim Brückle",
+  "town": "Ulm",
+  "swu": "Beim Brückle"
+ },
+ "de:08421:1692": {
+  "name": "Rathaus Unterweiler",
+  "town": "Ulm",
+  "swu": "Rathaus Unterweiler"
+ },
+ "de:08421:1693": {
+  "name": "Breite Ost",
+  "town": "Ulm",
+  "swu": "Breite Ost"
+ },
+ "de:08421:1694": {
+  "name": "Hartstraße",
+  "town": "Ulm",
+  "swu": "Hartstraße"
+ },
+ "de:08425:3672": {
+  "name": "Kirche",
+  "town": "Dellmensingen",
+  "swu": "Kirche Dellmensingen"
+ },
+ "de:08425:3673": {
+  "name": "Lange Straße",
+  "town": "Dellmensingen",
+  "swu": "Lange Straße"
+ },
+ "de:08425:3675": {
+  "name": "Ulmer Straße",
+  "town": "Dellmensingen",
+  "swu": "Ulmer Straße"
+ },
+ "de:08425:3676": {
+  "name": "Hirsch",
+  "town": "Dellmensingen",
+  "swu": "Hirsch Dellmensingen"
+ },
+ "de:08425:3677": {
+  "name": "Schule",
+  "town": "Dellmensingen",
+  "swu": "Schule Dellmensingen"
+ },
+ "de:08425:3678": {
+  "name": "Ulmer Straße 7",
+  "town": "Dellmensingen",
+  "swu": "Ulmer Straße 7"
+ },
+ "de:09775:1700": {
+  "name": "ZUP",
+  "town": "Neu-Ulm",
+  "swu": "ZUP"
+ },
+ "de:09775:1701": {
+  "name": "Adenauerbrücke",
+  "town": "Neu-Ulm",
+  "swu": "Adenauerbrücke"
+ },
+ "de:09775:1702": {
+  "name": "Donaubad",
+  "town": "Neu-Ulm",
+  "swu": "Donaubad"
+ },
+ "de:09775:1703": {
+  "name": "Jakobsruhe",
+  "town": "Neu-Ulm",
+  "swu": "Jakobsruhe"
+ },
+ "de:09775:1704": {
+  "name": "Illerbrücke",
+  "town": "Neu-Ulm",
+  "swu": "Illerbrücke"
+ },
+ "de:09775:1705": {
+  "name": "Amtsgericht",
+  "town": "Neu-Ulm",
+  "swu": "Amtsgericht"
+ },
+ "de:09775:1706": {
+  "name": "Schützenstraße",
+  "town": "Neu-Ulm",
+  "swu": "Schützenstraße"
+ },
+ "de:09775:1707": {
+  "name": "Donaucenter",
+  "town": "Neu-Ulm",
+  "swu": "Donaucenter"
+ },
+ "de:09775:1708": {
+  "name": "Petrusplatz",
+  "town": "Neu-Ulm",
+  "swu": "Petrusplatz"
+ },
+ "de:09775:1709": {
+  "name": "Maximilianstraße",
+  "town": "Neu-Ulm",
+  "swu": "Maximilianstraße"
+ },
+ "de:09775:1710": {
+  "name": "Neu-Ulm Rathaus",
+  "town": "Neu-Ulm",
+  "swu": "Rathaus Neu-Ulm"
+ },
+ "de:09775:1711": {
+  "name": "Bahnhof Neu-Ulm",
+  "town": "Neu-Ulm",
+  "swu": "Bahnhof Neu-Ulm"
+ },
+ "de:09775:1712": {
+  "name": "Heiner-Metzger-Platz",
+  "town": "Neu-Ulm",
+  "swu": "Heiner-Metzger-Platz"
+ },
+ "de:09775:1713": {
+  "name": "Augsburger Tor",
+  "town": "Neu-Ulm",
+  "swu": "Augsburger Tor"
+ },
+ "de:09775:1714": {
+  "name": "Kasernstraße",
+  "town": "Neu-Ulm",
+  "swu": "Kasernstraße"
+ },
+ "de:09775:1717": {
+  "name": "Glacisstraße",
+  "town": "Neu-Ulm",
+  "swu": "Gabelsbergerstraße"
+ },
+ "de:09775:1718": {
+  "name": "Hallenbad",
+  "town": "Neu-Ulm",
+  "swu": "Hallenbad"
+ },
+ "de:09775:1720": {
+  "name": "Friedhof Neu-Ulm",
+  "town": "Neu-Ulm",
+  "swu": "Friedhof Neu-Ulm"
+ },
+ "de:09775:1722": {
+  "name": "Neu-Ulm Wiblinger Steig",
+  "town": "Neu-Ulm",
+  "swu": "Filchnerstraße"
+ },
+ "de:09775:1723": {
+  "name": "Gartenstraße",
+  "town": "Neu-Ulm",
+  "swu": "Gartenstraße"
+ },
+ "de:09775:1724": {
+  "name": "Memminger Straße",
+  "town": "Neu-Ulm",
+  "swu": "Memminger Straße"
+ },
+ "de:09775:1725": {
+  "name": "Edisoncenter",
+  "town": "Neu-Ulm",
+  "swu": "Edisoncenter"
+ },
+ "de:09775:1726": {
+  "name": "Realschule Neu-Ulm",
+  "town": "Neu-Ulm",
+  "swu": "Real-/Hauptschule"
+ },
+ "de:09775:1727": {
+  "name": "Wiley Süd",
+  "town": "Neu-Ulm",
+  "swu": "Wiley Süd"
+ },
+ "de:09775:1729": {
+  "name": "Meininger Allee",
+  "town": "Neu-Ulm",
+  "swu": "Meininger Allee"
+ },
+ "de:09775:1731": {
+  "name": "Steubenstraße",
+  "town": "Neu-Ulm",
+  "swu": "Steubenstraße"
+ },
+ "de:09775:1732": {
+  "name": "Escheugraben",
+  "town": "Neu-Ulm",
+  "swu": "Escheugraben"
+ },
+ "de:09775:1733": {
+  "name": "Riedstraße",
+  "town": "Neu-Ulm",
+  "swu": "Riedstraße"
+ },
+ "de:09775:1734": {
+  "name": "Bradleystraße",
+  "town": "Neu-Ulm",
+  "swu": "Bradleystraße"
+ },
+ "de:09775:1735": {
+  "name": "Grethe-Weiser-Straße",
+  "town": "Neu-Ulm",
+  "swu": "Grethe-Weiser-Straße"
+ },
+ "de:09775:1736": {
+  "name": "Neu-Ulm Wiley Club",
+  "town": "Neu-Ulm",
+  "swu": "Wiley Club"
+ },
+ "de:09775:1737": {
+  "name": "Landratsamt",
+  "town": "Neu-Ulm",
+  "swu": "Landratsamt"
+ },
+ "de:09775:1738": {
+  "name": "Lessinggymnasium",
+  "town": "Neu-Ulm",
+  "swu": "Glacisstraße"
+ },
+ "de:09775:1739": {
+  "name": "Neu-Ulm Donauklinik",
+  "town": "Neu-Ulm",
+  "swu": "Donauklinik"
+ },
+ "de:09775:1741": {
+  "name": "Fachoberschule",
+  "town": "Neu-Ulm",
+  "swu": "Fachoberschule"
+ },
+ "de:09775:1743": {
+  "name": "Hochschule Neu-Ulm",
+  "town": "Neu-Ulm",
+  "swu": "Hochschule Neu-Ulm"
+ },
+ "de:09775:1744": {
+  "name": "Neu-Ulm Washingtonallee",
+  "town": "Neu-Ulm",
+  "swu": "Washingtonallee"
+ },
+ "de:09775:1745": {
+  "name": "Arena",
+  "town": "Neu-Ulm",
+  "swu": "Arena"
+ },
+ "de:09775:1746": {
+  "name": "Kantstraße",
+  "town": "Neu-Ulm",
+  "swu": "Humboldtstraße"
+ },
+ "de:09775:1747": {
+  "name": "Neu-Ulm Wallstraße",
+  "town": "Neu-Ulm",
+  "swu": "Wallstraße"
+ },
+ "de:09775:1761": {
+  "name": "Breslauer Straße",
+  "town": "Neu-Ulm",
+  "swu": "Breslauer Straße"
+ },
+ "de:09775:1762": {
+  "name": "Illerholzweg",
+  "town": "Neu-Ulm",
+  "swu": "Illerholzweg"
+ },
+ "de:09775:1765": {
+  "name": "Hasenweg",
+  "town": "Neu-Ulm",
+  "swu": "Hasenweg"
+ },
+ "de:09775:1766": {
+  "name": "Katholische Kirche Ludwigsfeld",
+  "town": "Neu-Ulm",
+  "swu": "Katholische Kirche"
+ },
+ "de:09775:1767": {
+  "name": "Allgäuer Straße",
+  "town": "Neu-Ulm",
+  "swu": "Allgäuer Straße"
+ },
+ "de:09775:1768": {
+  "name": "Hafnerweg",
+  "town": "Neu-Ulm",
+  "swu": "Hafnerweg"
+ },
+ "de:09775:1769": {
+  "name": "Reichenberger Straße",
+  "town": "Neu-Ulm",
+  "swu": "Reichenberger Straße"
+ },
+ "de:09775:1771": {
+  "name": "Oberfeld",
+  "town": "Neu-Ulm",
+  "swu": "Oberfeld"
+ },
+ "de:09775:1772": {
+  "name": "Danziger Straße",
+  "town": "Neu-Ulm",
+  "swu": "Danziger Straße"
+ },
+ "de:09775:1781": {
+  "name": "Bahnhof Gerlenhofen",
+  "town": "Neu-Ulm",
+  "swu": "S-Bahnhalt Gerlenhofen"
+ },
+ "de:09775:1808": {
+  "name": "Teile-Center",
+  "town": "Neu-Ulm",
+  "swu": "Schwaighofen"
+ },
+ "de:09775:1821": {
+  "name": "Auweg/Marbacher Straße",
+  "town": "Neu-Ulm",
+  "swu": "Marbacher Straße"
+ },
+ "de:09775:1823": {
+  "name": "Schule Reutti",
+  "town": "Neu-Ulm",
+  "swu": "Pfarrer-Meier-Weg"
+ },
+ "de:09775:1824": {
+  "name": "Pfarrer-Meier-Weg",
+  "town": "Neu-Ulm",
+  "swu": "Jedelhauser Straße"
+ },
+ "de:09775:1831": {
+  "name": "Mühleweg",
+  "town": "Neu-Ulm",
+  "swu": "Mühleweg"
+ },
+ "de:09775:1832": {
+  "name": "Erlenäckerstraße",
+  "town": "Neu-Ulm",
+  "swu": "Erlenäckerstraße"
+ },
+ "de:09775:1841": {
+  "name": "Von-Halle-Straße",
+  "town": "Neu-Ulm",
+  "swu": "Von-Halle-Straße"
+ },
+ "de:09775:1842": {
+  "name": "Weiherstraße",
+  "town": "Neu-Ulm",
+  "swu": "Weiherstraße"
+ },
+ "de:09775:1851": {
+  "name": "Weidachstraße",
+  "town": "Neu-Ulm",
+  "swu": "Weidachstraße"
+ },
+ "de:09775:1852": {
+  "name": "Weiler Weg",
+  "town": "Neu-Ulm",
+  "swu": "Weiler Weg"
+ },
+ "de:09775:1863": {
+  "name": "Bahnhalt Finninger Straße Süd",
+  "town": "Neu-Ulm",
+  "swu": "S-Bahnhalt Finninger Straße"
+ },
+ "de:09775:1864": {
+  "name": "Borsigstraße",
+  "town": "Neu-Ulm",
+  "swu": "Borsigstraße"
+ },
+ "de:09775:1866": {
+  "name": "Pfaffenweg",
+  "town": "Neu-Ulm",
+  "swu": "Pfaffenweg"
+ },
+ "de:09775:1870": {
+  "name": "Bahnhalt Finningerstraße",
+  "town": "Neu-Ulm",
+  "swu": "Max-Eyth-Straße"
+ },
+ "de:09775:1871": {
+  "name": "Lessingstraße",
+  "town": "Neu-Ulm",
+  "swu": "Lessingstraße"
+ },
+ "de:09775:1875": {
+  "name": "Otto-Hahn-Straße/Nord",
+  "town": "Neu-Ulm",
+  "swu": "Otto-Hahn-Straße"
+ },
+ "de:09775:1878": {
+  "name": "Carl-Zeiss-Straße",
+  "town": "Neu-Ulm",
+  "swu": "Carl-Zeiss-Straße"
+ },
+ "de:09775:1880": {
+  "name": "Briefzentrum",
+  "town": "Neu-Ulm",
+  "swu": "Von-Liebig-Straße"
+ },
+ "de:09775:1891": {
+  "name": "Breitenhof",
+  "town": "Neu-Ulm",
+  "swu": "Breitenhof"
+ },
+ "de:09775:1901": {
+  "name": "Schwabenstraße",
+  "town": "Neu-Ulm",
+  "swu": "Schwabenstraße"
+ },
+ "de:09775:1902": {
+  "name": "Heinrich-Heine-Straße",
+  "town": "Neu-Ulm",
+  "swu": "Heinrich-Heine-Straße"
+ },
+ "de:09775:1903": {
+  "name": "Ortsstraße",
+  "town": "Neu-Ulm",
+  "swu": "Ortsstraße"
+ },
+ "de:09775:1904": {
+  "name": "Grundweg",
+  "town": "Neu-Ulm",
+  "swu": "Grundweg"
+ },
+ "de:09775:1906": {
+  "name": "Roseggerstraße",
+  "town": "Neu-Ulm",
+  "swu": "Roseggerstraße"
+ },
+ "de:09775:1908": {
+  "name": "Milchweg",
+  "town": "Neu-Ulm",
+  "swu": "Milchweg"
+ },
+ "de:09775:1911": {
+  "name": "St. Albert",
+  "town": "Neu-Ulm",
+  "swu": "Schubertstraße"
+ },
+ "de:09775:1931": {
+  "name": "Adlerstraße",
+  "town": "Neu-Ulm",
+  "swu": "Adlerstraße"
+ },
+ "de:09775:1933": {
+  "name": "Leipheimer Straße",
+  "town": "Neu-Ulm",
+  "swu": "Leipheimer Straße"
+ },
+ "de:09775:1934": {
+  "name": "Kirchstraße",
+  "town": "Neu-Ulm",
+  "swu": "Kirchstraße"
+ },
+ "de:09775:1936": {
+  "name": "Altes Rathaus Pfuhl",
+  "town": "Neu-Ulm",
+  "swu": "Altes Rathaus"
+ },
+ "de:09775:1937": {
+  "name": "Platzgasse",
+  "town": "Neu-Ulm",
+  "swu": "Platzgasse"
+ },
+ "de:09775:1938": {
+  "name": "Stauffenbergstraße",
+  "town": "Neu-Ulm",
+  "swu": "Stauffenbergstraße"
+ },
+ "de:09775:1939": {
+  "name": "Trissinoplatz",
+  "town": "Neu-Ulm",
+  "swu": "Trissinoplatz"
+ },
+ "de:09775:1940": {
+  "name": "Winterstraße",
+  "town": "Pfuhl",
+  "swu": "Winterstraße"
+ },
+ "de:09775:1941": {
+  "name": "Falchenstraße",
+  "town": "Pfuhl",
+  "swu": "Falchenstraße"
+ },
+ "de:09775:1942": {
+  "name": "Schulzentrum",
+  "town": "Pfuhl",
+  "swu": "Schulzentrum Pfuhl"
+ },
+ "de:09775:1943": {
+  "name": "Steinhäule",
+  "town": "Pfuhl",
+  "swu": "Reinzstraße"
+ },
+ "de:09775:1944": {
+  "name": "Seehalle",
+  "town": "Pfuhl",
+  "swu": "Seehalle"
+ },
+ "de:09775:1945": {
+  "name": "Lausitzer Straße",
+  "town": "Pfuhl",
+  "swu": "Lausitzer Straße"
+ },
+ "de:09775:1946": {
+  "name": "Saalbaustraße",
+  "town": "Pfuhl",
+  "swu": "Saalbaustraße"
+ },
+ "de:09775:1961": {
+  "name": "Bahnhof",
+  "town": "Burlafingen",
+  "swu": "Bahnhof Burlafingen"
+ },
+ "de:09775:1962": {
+  "name": "Dorfplatz",
+  "town": "Burlafingen",
+  "swu": "Dorfplatz Burlafingen"
+ },
+ "de:09775:1964": {
+  "name": "Glöcklerstraße",
+  "town": "Burlafingen",
+  "swu": "Glöcklerstraße"
+ },
+ "de:09775:1991": {
+  "name": "Kirche",
+  "town": "Steinheim",
+  "swu": "Kirche Steinheim"
+ },
+ "de:09775:1992": {
+  "name": "Fahlheimer Weg",
+  "town": "Steinheim",
+  "swu": "Fahlheimer Weg"
+ },
+ "de:09775:1993": {
+  "name": "Bauernstraße",
+  "town": "Steinheim",
+  "swu": "Bauernstraße"
+ },
+ "de:09775:1994": {
+  "name": "Waage",
+  "town": "Steinheim",
+  "swu": "Wendestelle (Steinheim)"
+ },
+ "de:09775:1995": {
+  "name": "Feuerwehr",
+  "town": "Steinheim",
+  "swu": "Steinheim"
+ },
+ "de:09775:4101": {
+  "name": "Bahnhof",
+  "town": "Senden",
+  "swu": "Bahnhof Senden"
+ },
+ "de:09775:4102": {
+  "name": "Paul-Gerhardt-Haus",
+  "town": "Senden",
+  "swu": "Waldfriedhof"
+ },
+ "de:09775:4105": {
+  "name": "Kirche St. Josef",
+  "town": "Senden",
+  "swu": "Kirche St. Josef"
+ },
+ "de:09775:4106": {
+  "name": "Schulzentrum",
+  "town": "Senden",
+  "swu": "Erlenweg"
+ },
+ "de:09775:4107": {
+  "name": "Engelhartschule",
+  "town": "Senden",
+  "swu": "Schulzentrum Senden"
+ },
+ "de:09775:4108": {
+  "name": "Waldfriedhof",
+  "town": "Senden",
+  "swu": "Max-Planck-Straße"
+ },
+ "de:09775:4110": {
+  "name": "Berliner Straße",
+  "town": "Senden",
+  "swu": "Friedrich-List-Straße"
+ },
+ "de:09775:4111": {
+  "name": "Trollingerstraße",
+  "town": "Senden",
+  "swu": "Berliner Straße"
+ },
+ "de:09775:4141": {
+  "name": "Uffholtzer Straße",
+  "town": "Aufheim",
+  "swu": "Uffholtzer Straße"
+ },
+ "de:09775:4151": {
+  "name": "Kirche Mariä Verkündigung",
+  "town": "Wullenstetten",
+  "swu": "Kirche Mariä Verkündigung"
+ },
+ "de:09775:4152": {
+  "name": "Hirschweihe",
+  "town": "Wullenstetten",
+  "swu": "Hirschweihe"
+ },
+ "de:09775:4171": {
+  "name": "Kapelle",
+  "town": "Hittistetten",
+  "swu": "Kapelle Hittistetten"
+ },
+ "de:09775:4172": {
+  "name": "Hofackergasse",
+  "town": "Hittistetten",
+  "swu": "Hofackergasse"
+ }
+}

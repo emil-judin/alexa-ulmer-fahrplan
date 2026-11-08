@@ -1,7 +1,7 @@
 {
-  "name": "ding-fahrplan",
-  "version": "2.0.0",
-  "description": "Alexa-Skill: nächste Busabfahrt in die Stadt (SWU Ulm)",
+  "name": "spatzenbus",
+  "version": "3.0.0",
+  "description": "Alexa-Skill Spatzenbus: Bus- und Straßenbahnverbindungen in Ulm/Neu-Ulm",
   "main": "index.js",
   "scripts": {
     "test": "node ../test/local-test.js"
@@ -9,7 +9,9 @@
   "license": "UNLICENSED",
   "private": true,
   "dependencies": {
-    "ask-sdk-core": "^2.7.0",
-    "ask-sdk-model": "^1.19.0"
+    "@aws-sdk/client-dynamodb": "^3.1161.0",
+    "@aws-sdk/lib-dynamodb": "^3.1161.0",
+    "ask-sdk-core": "^2.14.0",
+    "ask-sdk-model": "^1.86.0"
   }
 }

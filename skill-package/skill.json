@@ -32,25 +32,26 @@
       "isAvailableWorldwide": true,
       "locales": {
         "de-DE": {
-          "description": "DING Fahrplan sagt dir, wann der nächste Bus von der Haltestelle Ostplatz in Ulm in die Innenstadt fährt – mit Linie, Richtung, Abfahrtszeit und aktueller Verspätung. Auf Wunsch nennt der Skill auch die nächsten drei Abfahrten. Die Daten stammen in Echtzeit aus der offenen Mobilitäts-Schnittstelle der Stadtwerke Ulm/Neu-Ulm (SWU).",
+          "description": "Der Spatzenbus sagt dir, wann du losmusst und wie du von deiner Haltestelle zu Hause zu deinen Orten kommst – zur Arbeit, zur Uni, in die Stadt und mehr. Du speicherst dein Zuhause und deine Orte einfach per Sprache. Der Skill nennt Linie, Abfahrtszeit und Verspätung oder auf Wunsch die ganze Verbindung mit Umstiegen. Unterstützt werden alle Haltestellen im Netz der Stadtwerke Ulm/Neu-Ulm. Fahrplandaten: NVBW / MobiData BW (EFA-BW), Datenlizenz Deutschland – Namensnennung 2.0. Haltestellenliste: SWU Mobility API (CC-0).",
           "examplePhrases": [
-            "Alexa, öffne ding fahrplan",
-            "Alexa, frag ding fahrplan wann der nächste bus kommt",
-            "Alexa, frag ding fahrplan nach den nächsten bussen"
+            "Alexa, öffne spatzen bus",
+            "Alexa, frag spatzen bus wann muss ich los zur arbeit",
+            "Alexa, frag spatzen bus wie komme ich zur uni"
           ],
           "keywords": [
             "Bus",
+            "Straßenbahn",
             "Fahrplan",
             "Ulm",
-            "SWU",
-            "DING",
-            "Abfahrt"
+            "Neu-Ulm",
+            "Abfahrt",
+            "Spatzenbus"
           ],
-          "name": "DING",
-          "summary": "Nächste Busabfahrt in die Ulmer Innenstadt in Echtzeit."
+          "name": "Spatzenbus",
+          "summary": "Wann muss ich los? Bus- und Straßenbahn-Verbindungen in Ulm und Neu-Ulm in Echtzeit."
         }
       },
-      "testingInstructions": "Privater Skill. Sag \"Alexa, öffne ding fahrplan\" für die nächste Abfahrt oder \"Alexa, frag ding fahrplan nach den nächsten bussen\" für die nächsten drei Abfahrten. Die Daten kommen live von https://api.swu.de/mobility/ (ohne Anmeldung)."
+      "testingInstructions": "Privater Skill. Beim ersten Start fragt der Skill nach der Haltestelle zu Hause und dem Fußweg. Danach z. B. \"meine Arbeit ist Rathaus Ulm\" sagen und fragen: \"wann muss ich los zur Arbeit\" oder \"wie komme ich zur Arbeit\". Daten live von EFA-BW (https://www.efa-bw.de/mobidata-bw/), ohne Anmeldung."
     }
   }
 }

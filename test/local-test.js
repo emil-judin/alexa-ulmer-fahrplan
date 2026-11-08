@@ -1,76 +1,195 @@
 /* *
- * Lokaler Test: ruft den Skill-Handler mit nachgebauten Request-Envelopes auf.
+ * Lokale Tests für den Spatzenbus: ruft den Skill mit nachgebauten Request-Envelopes auf.
  *
- *   cd lambda && npm install      (einmalig)
- *   node test/local-test.js       (aus dem Projektordner)
+ *   cd lambda && npm install          (einmalig)
+ *   node test/local-test.js           (aus dem Projektordner; alle Tests)
+ *   node test/local-test.js --offline (ohne Live-Abfragen bei EFA-BW)
  *
- * Teil 1 nutzt die echte SWU-API, Teil 2 simuliert API-Fehler, indem https.get ersetzt wird.
+ * Debug-Modus: Statt DynamoDB wird ein In-Memory-Speicher mit fertigem Testprofil verwendet,
+ * so dass keine Einrichtung per Sprache nötig ist.
+ *   1. Live gegen EFA-BW mit dem Testprofil
+ *   2. Simulierte EFA-Antworten (feste Uhrzeit) und Fehlerfälle
+ *   3. Dialoge: Einrichtung, Spitznamen, Rückfragen, Löschen
+ * Exit-Code 1, wenn ein Test fehlschlägt.
  * */
 const https = require('https');
 const { EventEmitter } = require('events');
-const { handler } = require('../lambda/index.js');
+const { createSkill } = require('../lambda/index.js');
+const { MemoryStore } = require('../lambda/store.js');
 
-function buildEnvelope(request) {
-    const application = { applicationId: 'amzn1.ask.skill.local-test' };
-    const user = { userId: 'amzn1.ask.account.local-test' };
+const USER_ID = 'amzn1.ask.account.local-test';
+const SKILL_ID = 'amzn1.ask.skill.local-test';
+
+const TEST_PROFILE = {
+    version: 1,
+    home: { stopId: 'de:08421:1058', name: 'Ostplatz', town: 'Ulm', walkMinutes: 4 },
+    places: {
+        stadt: { stopId: 'de:08421:1002', name: 'Rathaus Ulm', town: 'Ulm', nicknames: [] },
+        uni: { stopId: 'de:08421:1240', name: 'Universität Süd', town: 'Ulm', nicknames: ['campus'] },
+        arbeit: { stopId: 'de:09775:1743', name: 'Hochschule Neu-Ulm', town: 'Neu-Ulm', nicknames: [] }
+    }
+};
+
+// ---------- Request-Envelopes ----------
+
+function envelope(request, sessionAttributes, isNew) {
+    const application = { applicationId: SKILL_ID };
+    const user = { userId: USER_ID };
     return {
         version: '1.0',
-        session: { new: true, sessionId: 'amzn1.echo-api.session.local-test', application, user },
+        session: { new: isNew, sessionId: 'amzn1.echo-api.session.local-test', application, user, attributes: sessionAttributes },
         context: {
             System: {
-                application,
-                user,
+                application, user,
                 device: { deviceId: 'local-test-device', supportedInterfaces: {} },
                 apiEndpoint: 'https://api.eu.amazonalexa.com'
             }
         },
-        request: {
-            requestId: `amzn1.echo-api.request.${Date.now()}`,
-            timestamp: new Date().toISOString(),
-            locale: 'de-DE',
-            ...request
-        }
+        request: { requestId: `amzn1.echo-api.request.${Date.now()}`, timestamp: new Date().toISOString(), locale: 'de-DE', ...request }
     };
 }
 
-function intent(name) {
-    return buildEnvelope({ type: 'IntentRequest', intent: { name, confirmationStatus: 'NONE', slots: {} } });
+function resolutions(type, ids) {
+    const authority = `amzn1.er-authority.echo-sdk.${SKILL_ID}.${type}`;
+    return {
+        resolutionsPerAuthority: [ids && ids.length
+            ? { authority, status: { code: 'ER_SUCCESS_MATCH' }, values: ids.map((id) => ({ value: { name: id, id } })) }
+            : { authority, status: { code: 'ER_SUCCESS_NO_MATCH' } }]
+    };
 }
 
-function invoke(envelope) {
-    return new Promise((resolve, reject) => {
-        handler(envelope, {}, (err, result) => (err ? reject(err) : resolve(result)));
-    });
+// place('arbeit') = erkannter Ort, place('werkstatt', null) = unbekanntes Wort
+function place(value, id = value) {
+    return { name: 'place', value, confirmationStatus: 'NONE', resolutions: resolutions('PLACE', id ? [id] : []) };
 }
 
-async function run(label, envelope) {
-    const result = await invoke(envelope);
-    const { outputSpeech, reprompt, shouldEndSession } = result.response;
-    console.log(`\n▶ ${label}`);
-    console.log(`  Alexa: ${outputSpeech ? outputSpeech.ssml : '(keine Ausgabe)'}`);
-    if (reprompt) {
-        console.log(`  Reprompt: ${reprompt.outputSpeech.ssml}`);
+function stop(value, ...stopIds) {
+    return { name: 'stop', value, confirmationStatus: 'NONE', resolutions: resolutions('STOP', stopIds.map((s) => s.replace(/:/g, '_'))) };
+}
+
+function plain(name, value) {
+    return { name, value, confirmationStatus: 'NONE' };
+}
+
+function intent(name, ...slots) {
+    const slotMap = {};
+    for (const s of slots) {
+        slotMap[s.name] = s;
     }
-    console.log(`  shouldEndSession: ${shouldEndSession}`);
+    return { type: 'IntentRequest', dialogState: 'STARTED', intent: { name, confirmationStatus: 'NONE', slots: slotMap } };
 }
 
-// Ersetzt https.get für einen Aufruf durch eine simulierte Antwort.
-function mockHttpsGet({ statusCode = 200, body = '', networkError = null }) {
+const LAUNCH = { type: 'LaunchRequest' };
+
+// Eine Sitzung: trägt Session-Attribute von Antwort zu Anfrage weiter
+class Conversation {
+    constructor(skill) {
+        this.skill = skill;
+        this.attributes = {};
+        this.isNew = true;
+    }
+
+    async send(request) {
+        const response = await this.skill.invoke(envelope(request, this.attributes, this.isNew), {});
+        this.isNew = false;
+        this.attributes = response.sessionAttributes || {};
+        return response;
+    }
+}
+
+// ---------- Prüfungen ----------
+
+let passed = 0;
+const failures = [];
+
+function text(res) {
+    const speech = res.response.outputSpeech;
+    return speech ? speech.ssml.replace(/^<speak>|<\/speak>$/g, '').replace(/&amp;/g, '&') : '';
+}
+
+function directive(res, type) {
+    return (res.response.directives || []).find((d) => d.type === type);
+}
+
+async function step(label, conversation, request, checks) {
+    let res;
+    const problems = [];
+    try {
+        res = await conversation.send(request);
+        const said = text(res);
+        if (/undefined|NaN|null|\[object/.test(said)) {
+            problems.push('Antwort enthält undefined/NaN/null');
+        }
+        if (checks.text instanceof RegExp && !checks.text.test(said)) {
+            problems.push(`erwartet Muster ${checks.text}`);
+        }
+        if (typeof checks.text === 'string' && said !== checks.text) {
+            problems.push(`erwartet: "${checks.text}"`);
+        }
+        if (checks.elicit) {
+            const d = directive(res, 'Dialog.ElicitSlot');
+            const [intentName, slotName] = checks.elicit.split('.');
+            if (!d || d.slotToElicit !== slotName || d.updatedIntent.name !== intentName) {
+                problems.push(`erwartet Rückfrage nach ${checks.elicit}`);
+            }
+        }
+        if (checks.end !== undefined && Boolean(res.response.shouldEndSession) !== checks.end) {
+            problems.push(`shouldEndSession sollte ${checks.end} sein`);
+        }
+        if (checks.extra) {
+            const extra = checks.extra(res);
+            if (extra) {
+                problems.push(extra);
+            }
+        }
+    } catch (error) {
+        problems.push(`Ausnahme: ${error.stack}`);
+    }
+    const ok = problems.length === 0;
+    if (ok) {
+        passed += 1;
+    } else {
+        failures.push(label);
+    }
+    console.log(`${ok ? '✔' : '✘'} ${label}`);
+    if (res) {
+        console.log(`    Alexa: ${text(res) || '(keine Ausgabe)'}`);
+    }
+    for (const p of problems) {
+        console.log(`    FEHLER: ${p}`);
+    }
+    return res;
+}
+
+function check(label, condition, detail) {
+    if (condition) {
+        passed += 1;
+        console.log(`✔ ${label}`);
+    } else {
+        failures.push(label);
+        console.log(`✘ ${label}${detail ? `\n    FEHLER: ${detail}` : ''}`);
+    }
+}
+
+// ---------- EFA-Simulation ----------
+
+function mockHttps(route) {
     const original = https.get;
     https.get = (url, options, callback) => {
         const req = new EventEmitter();
         req.setTimeout = () => req;
         req.destroy = (e) => req.emit('error', e);
         process.nextTick(() => {
-            if (networkError) {
-                req.emit('error', new Error(networkError));
+            const answer = route(String(url));
+            if (answer.networkError) {
+                req.emit('error', new Error(answer.networkError));
                 return;
             }
             const res = new EventEmitter();
-            res.statusCode = statusCode;
+            res.statusCode = answer.statusCode || 200;
             res.setEncoding = () => {};
             callback(res);
-            res.emit('data', body);
+            res.emit('data', typeof answer.body === 'string' ? answer.body : JSON.stringify(answer.body));
             res.emit('end');
         });
         return req;
@@ -78,53 +197,260 @@ function mockHttpsGet({ statusCode = 200, body = '', networkError = null }) {
     return () => { https.get = original; };
 }
 
-async function runMocked(label, mock) {
-    const restore = mockHttpsGet(mock);
+function ride({ line, mode = 5, direction, fromId, from, platform, dep, depEst, to, arr }) {
+    return {
+        duration: (new Date(arr) - new Date(depEst || dep)) / 1000,
+        origin: {
+            name: `Ulm ${from}`, type: 'platform', id: `${fromId}:0:${platform}`,
+            parent: { id: fromId, disassembledName: from },
+            departureTimePlanned: dep, departureTimeEstimated: depEst || dep,
+            properties: { platform }
+        },
+        destination: { name: `Ulm ${to}`, parent: { disassembledName: to }, arrivalTimePlanned: arr, arrivalTimeEstimated: arr },
+        transportation: { disassembledName: line, product: { class: mode }, destination: { name: direction } }
+    };
+}
+
+function walk({ from, to, dep, arr }) {
+    return {
+        duration: (new Date(arr) - new Date(dep)) / 1000,
+        origin: { name: from, type: 'stop', id: 'x', disassembledName: from, departureTimePlanned: dep },
+        destination: { name: to, disassembledName: to, arrivalTimePlanned: arr },
+        transportation: { product: { class: 100 } }
+    };
+}
+
+// Jetzt = 07:35 Uhr Berlin (06:35 UTC), Fußweg 4 Minuten
+const FIXED_NOW = new Date('2026-11-04T06:35:00Z');
+const OSTPLATZ = 'de:08421:1058';
+const TRIP_FIXTURE = {
+    journeys: [
+        // fährt vor "jetzt + Fußweg" ab -> wird aussortiert
+        { legs: [ride({ line: '4', direction: 'Wiblingen', fromId: OSTPLATZ, from: 'Ostplatz', platform: 'A', dep: '2026-11-04T06:30:00Z', to: 'Universität Süd', arr: '2026-11-04T06:59:00Z' })] },
+        // erste Fahrt Bus 4 mit 2 Minuten Verspätung, Umstieg in die Straßenbahn 2
+        {
+            legs: [
+                ride({ line: '4', direction: 'Wiblingen', fromId: OSTPLATZ, from: 'Ostplatz', platform: 'A', dep: '2026-11-04T06:45:00Z', depEst: '2026-11-04T06:47:00Z', to: 'Ehinger Tor', arr: '2026-11-04T06:58:00Z' }),
+                ride({ line: '2', mode: 4, direction: 'Science Park II', fromId: 'de:08421:1350', from: 'Ehinger Tor', platform: 'C', dep: '2026-11-04T07:02:00Z', to: 'Universität Süd', arr: '2026-11-04T07:14:00Z' })
+            ]
+        },
+        // gleicher erster Bus, aber zwei Umstiege und Fußweg -> Duplikat, wird aussortiert
+        {
+            legs: [
+                ride({ line: '4', direction: 'Wiblingen', fromId: OSTPLATZ, from: 'Ostplatz', platform: 'A', dep: '2026-11-04T06:45:00Z', depEst: '2026-11-04T06:47:00Z', to: 'Willy-Brandt-Platz', arr: '2026-11-04T06:50:00Z' }),
+                walk({ from: 'Willy-Brandt-Platz', to: 'Willy-Brandt-Platz', dep: '2026-11-04T06:50:00Z', arr: '2026-11-04T06:52:00Z' }),
+                ride({ line: '1', mode: 4, direction: 'Söflingen', fromId: 'de:08421:1050', from: 'Willy-Brandt-Platz', platform: 'A', dep: '2026-11-04T06:55:00Z', to: 'Theater', arr: '2026-11-04T06:59:00Z' }),
+                ride({ line: '2', mode: 4, direction: 'Science Park II', fromId: 'de:08421:1010', from: 'Theater', platform: 'B', dep: '2026-11-04T07:04:00Z', to: 'Universität Süd', arr: '2026-11-04T07:14:00Z' })
+            ]
+        },
+        // Linie 15 direkt, fährt an Steig B ab
+        { legs: [ride({ line: '15', direction: 'Science Park III', fromId: OSTPLATZ, from: 'Ostplatz', platform: 'B', dep: '2026-11-04T06:55:00Z', to: 'Universität Süd', arr: '2026-11-04T07:20:00Z' })] }
+    ]
+};
+
+function fixedSkill(profile) {
+    const store = new MemoryStore(profile ? { [USER_ID]: profile } : {});
+    return { store, skill: createSkill({ store, now: () => FIXED_NOW }) };
+}
+
+// ---------- 1. Live ----------
+
+async function efaKnowsStop(id) {
+    return new Promise((resolve) => {
+        https.get(`https://www.efa-bw.de/mobidata-bw/XML_STOPFINDER_REQUEST?outputFormat=rapidJSON&type_sf=stop&name_sf=${encodeURIComponent(id)}`, (res) => {
+            let data = '';
+            res.on('data', (c) => { data += c; });
+            res.on('end', () => {
+                try {
+                    resolve((JSON.parse(data).locations || []).some((l) => l.id === id));
+                } catch (e) {
+                    resolve(false);
+                }
+            });
+        }).on('error', () => resolve(false));
+    });
+}
+
+async function liveTests() {
+    console.log('\n=== 1. Live gegen EFA-BW (Testprofil: Ostplatz, 4 Minuten Fußweg) ===');
+    for (const [label, stopId] of [['Zuhause', TEST_PROFILE.home.stopId], ...Object.entries(TEST_PROFILE.places).map(([k, p]) => [k, p.stopId])]) {
+        check(`Health-Check: EFA-BW kennt ${label} (${stopId})`, await efaKnowsStop(stopId));
+    }
+    const skill = createSkill({ store: new MemoryStore({ [USER_ID]: TEST_PROFILE }), now: () => new Date() });
+    const line = '(Linie \\S+)';
+    await step('Nächster Bus in die Stadt', new Conversation(skill), intent('NextDepartureIntent', place('stadt')), {
+        text: new RegExp(`^(Der nächste Bus|Die nächste Straßenbahn) in die Stadt, ${line}, fährt (jetzt gleich|in .+), um \\d\\d:\\d\\d Uhr`), end: true
+    });
+    await step('Wann muss ich los zur Arbeit (Neu-Ulm)', new Conversation(skill), intent('LeaveTimeIntent', place('arbeit')), {
+        text: /^Du musst (jetzt sofort|in einer Minute|in \d+ Minuten) los zur Arbeit\. Die Linie \S+ fährt um \d\d:\d\d Uhr/, end: true
+    });
+    await step('Nächste Verbindungen zur Uni', new Conversation(skill), intent('NextDeparturesIntent', place('uni')), {
+        text: /^(Die nächsten Verbindungen zur Uni|Ich habe nur eine Verbindung zur Uni gefunden): Linie/, end: true
+    });
+    await step('Wie komme ich zum Campus (eigener Spitzname)', new Conversation(skill), intent('RouteIntent', place('campus', null)), {
+        text: /^Geh (jetzt sofort|in \d+ Minuten) los\. Nimm um \d\d:\d\d Uhr .+ Du bist um \d\d:\d\d Uhr an der Haltestelle Universität Süd\. Die Fahrt dauert/, end: true
+    });
+}
+
+// ---------- 2. Simuliert ----------
+
+async function simulatedTests() {
+    console.log('\n=== 2. Simulierte EFA-Antworten (jetzt = 07:35 Uhr) ===');
+    let restore = mockHttps(() => ({ body: TRIP_FIXTURE }));
     try {
-        await run(`[simuliert] ${label}`, intent('NextCityBusIntent'));
+        const { skill } = fixedSkill(TEST_PROFILE);
+        await step('Kurzantwort mit Verspätung und Umstieg', new Conversation(skill), intent('NextDepartureIntent', place('uni')), {
+            text: 'Der nächste Bus zur Uni, Linie 4, fährt in 12 Minuten, um 07:47 Uhr, 2 Minuten verspätet, mit einem Umstieg.', end: true
+        });
+        await step('Wann muss ich los (Fußweg abgezogen)', new Conversation(skill), intent('LeaveTimeIntent', place('uni')), {
+            text: 'Du musst in 8 Minuten los zur Uni. Die Linie 4 fährt um 07:47 Uhr, 2 Minuten verspätet, mit einem Umstieg.', end: true
+        });
+        await step('Nächste Verbindungen (verpasste und doppelte aussortiert)', new Conversation(skill), intent('NextDeparturesIntent', place('uni')), {
+            text: 'Die nächsten Verbindungen zur Uni: Linie 4 um 07:47 Uhr, in 12 Minuten, 2 Minuten verspätet, mit einem Umstieg; '
+                + 'und Linie 15 um 07:55 Uhr, in 20 Minuten.',
+            end: true
+        });
+        await step('Ganze Verbindung', new Conversation(skill), intent('RouteIntent', place('uni')), {
+            text: 'Geh in 8 Minuten los. Nimm um 07:47 Uhr den Bus Linie 4 Richtung Wiblingen, Steig A, 2 Minuten verspätet, bis Ehinger Tor. '
+                + 'Dort steigst du um in die Straßenbahn Linie 2 Richtung Science Park II, ab 08:02 Uhr, Steig C, bis Universität Süd. '
+                + 'Du bist um 08:14 Uhr an der Haltestelle Universität Süd. Die Fahrt dauert 27 Minuten.',
+            end: true
+        });
+    } finally {
+        restore();
+    }
+
+    let calls = 0;
+    restore = mockHttps(() => (++calls === 1 ? { networkError: 'socket hang up' } : { body: TRIP_FIXTURE }));
+    try {
+        const { skill } = fixedSkill(TEST_PROFILE);
+        await step('Verbindungsabbruch wird einmal wiederholt', new Conversation(skill), intent('NextDepartureIntent', place('uni')), {
+            text: /^Der nächste Bus zur Uni, Linie 4/, extra: () => (calls === 2 ? null : `${calls} Anfragen statt 2`)
+        });
+    } finally {
+        restore();
+    }
+
+    const errorCases = [
+        ['HTTP 503', { statusCode: 503, body: 'Service Unavailable' }, 'Ich kann die Fahrplandaten gerade nicht abrufen. Bitte versuch es gleich noch einmal.'],
+        ['Netzwerkfehler', { networkError: 'getaddrinfo ENOTFOUND www.efa-bw.de' }, 'Ich kann die Fahrplandaten gerade nicht abrufen. Bitte versuch es gleich noch einmal.'],
+        ['Kaputtes JSON', { body: '<html>' }, 'Ich kann die Fahrplandaten gerade nicht abrufen. Bitte versuch es gleich noch einmal.'],
+        ['Keine Verbindung', { body: { systemMessages: [{ type: 'error', code: -4000 }] } }, 'Ich habe gerade keine Verbindung zur Uni gefunden.']
+    ];
+    for (const [label, answer, expected] of errorCases) {
+        restore = mockHttps(() => answer);
+        try {
+            const { skill } = fixedSkill(TEST_PROFILE);
+            await step(`Fehlerfall: ${label}`, new Conversation(skill), intent('NextDepartureIntent', place('uni')), { text: expected, end: true });
+        } finally {
+            restore();
+        }
+    }
+}
+
+// ---------- 3. Dialoge ----------
+
+async function dialogTests() {
+    console.log('\n=== 3. Dialoge (leeres Profil, Erreichbarkeit simuliert) ===');
+    const restore = mockHttps(() => ({ body: TRIP_FIXTURE }));
+    try {
+        const { store, skill } = fixedSkill(null);
+        let c = new Conversation(skill);
+        await step('Erster Start fragt nach Zuhause', c, LAUNCH, { text: /^Willkommen beim Spatzenbus!.*An welcher Haltestelle wohnst du\?$/, elicit: 'SetHomeIntent.stop', end: false });
+        await step('Mehrdeutig: "Rathaus"', c, intent('SetHomeIntent', stop('rathaus', 'de:08421:1002', 'de:09775:1710')), {
+            text: 'Meinst du Rathaus Ulm oder Neu-Ulm Rathaus?', elicit: 'SetHomeIntent.stop'
+        });
+        await step('Unbekannte Haltestelle', c, intent('SetHomeIntent', stop('uni süd dortmund')), {
+            text: 'Die Haltestelle uni süd dortmund kenne ich nicht. An welcher Haltestelle wohnst du?', elicit: 'SetHomeIntent.stop'
+        });
+        await step('Eindeutig: Ostplatz -> Bestätigung mit Ort', c, intent('SetHomeIntent', stop('ostplatz', 'de:08421:1058')), {
+            text: 'Ich speichere dein Zuhause: Ostplatz in Ulm. Richtig?', end: false
+        });
+        await step('Ja -> fragt nach Fußweg', c, intent('AMAZON.YesIntent'), { text: /^Gespeichert\. Wie viele Minuten/, elicit: 'SetWalkTimeIntent.minutes' });
+        await step('Ungültiger Fußweg', c, intent('SetWalkTimeIntent', plain('minutes', '99')), { text: /^Bitte sag eine Zahl zwischen 0 und 60/, elicit: 'SetWalkTimeIntent.minutes' });
+        await step('Fußweg 4 -> bietet Ort an', c, intent('SetWalkTimeIntent', plain('minutes', '4')), {
+            text: 'Gespeichert: 4 Minuten Fußweg. Möchtest du jetzt einen Ort speichern, zum Beispiel deine Arbeit?', end: false
+        });
+        await step('Ja -> fragt nach Ort', c, intent('AMAZON.YesIntent'), { elicit: 'SetPlaceIntent.place' });
+        await step('Arbeit ohne Haltestelle -> fragt nach Haltestelle', c, intent('SetPlaceIntent', place('arbeit')), {
+            text: 'Welche Haltestelle soll ich für Arbeit speichern?', elicit: 'SetPlaceIntent.stop',
+            extra: (r) => (directive(r, 'Dialog.ElicitSlot').updatedIntent.slots.place.value === 'Arbeit' ? null : 'Ort geht verloren')
+        });
+        await step('Haltestelle aus Rückfrage (Ort nur als Text)', c, intent('SetPlaceIntent', plain('place', 'Arbeit'), stop('hochschule neu ulm', 'de:09775:1743')), {
+            text: 'Ich speichere Arbeit: Hochschule Neu-Ulm. Richtig?', end: false
+        });
+        await step('Ja -> gespeichert, noch einen?', c, intent('AMAZON.YesIntent'), {
+            text: 'Gespeichert: Arbeit ist Hochschule Neu-Ulm. Möchtest du noch einen Ort speichern?', end: false
+        });
+        await step('Nein -> Beispielfrage', c, intent('AMAZON.NoIntent'), { text: 'Alles klar. Frag mich zum Beispiel: wann muss ich los zur Arbeit?', end: true });
+        const saved = store.data[USER_ID];
+        check('Profil gespeichert', saved && saved.home.stopId === 'de:08421:1058' && saved.home.walkMinutes === 4
+            && saved.places.arbeit.stopId === 'de:09775:1743', JSON.stringify(saved));
+
+        c = new Conversation(skill);
+        await step('Spitzname hinzufügen', c, intent('AddNicknameIntent', plain('nickname', 'Werkstatt'), place('arbeit')), {
+            text: 'Okay, ab jetzt verstehe ich werkstatt als Arbeit.', end: true
+        });
+        await step('Fester Name als Spitzname abgelehnt', new Conversation(skill), intent('AddNicknameIntent', plain('nickname', 'büro'), place('arbeit')), {
+            text: 'büro verstehe ich schon als Arbeit.'
+        });
+        await step('Start sendet Spitznamen als dynamische Entitäten', new Conversation(skill), LAUNCH, {
+            elicit: 'NextDepartureIntent.place',
+            extra: (r) => {
+                const d = directive(r, 'Dialog.UpdateDynamicEntities');
+                return d && d.types[0].values[0].name.synonyms.includes('werkstatt') ? null : 'Dialog.UpdateDynamicEntities fehlt';
+            }
+        });
+        await step('Frage mit Spitzname (ohne Entity-Match)', new Conversation(skill), intent('LeaveTimeIntent', place('werkstatt', null)), {
+            text: /^Du musst in 8 Minuten los zur Arbeit\./
+        });
+        await step('Frage ohne Ort -> "Wohin möchtest du?"', new Conversation(skill), intent('NextDepartureIntent'), {
+            text: 'Wohin möchtest du?', elicit: 'NextDepartureIntent.place'
+        });
+        await step('Unbekannter Ort', new Conversation(skill), intent('NextDepartureIntent', place('kino', null)), {
+            text: 'kino kenne ich nicht. Gespeichert sind Arbeit. Wohin möchtest du?', elicit: 'NextDepartureIntent.place'
+        });
+        await step('Ort nicht gespeichert', new Conversation(skill), intent('RouteIntent', place('stadt')), {
+            text: 'Stadt hast du noch nicht gespeichert. Sag zum Beispiel: speichere Stadt als Rathaus Ulm.', end: true
+        });
+        await step('Welche Orte kennst du', new Conversation(skill), intent('ListPlacesIntent'), {
+            text: 'Dein Zuhause ist Ostplatz in Ulm, mit 4 Minuten Fußweg. Deine Orte: Arbeit: Hochschule Neu-Ulm, auch genannt werkstatt.'
+        });
+
+        c = new Conversation(skill);
+        await step('Ort = Zuhause -> Warnung', c, intent('SetPlaceIntent', place('uni'), stop('ostplatz', 'de:08421:1058')), {
+            text: 'Ich speichere Uni: Ostplatz in Ulm. Achtung: Das ist deine Haltestelle zu Hause. Trotzdem speichern?'
+        });
+        await step('Anderer Intent verwirft die Rückfrage', c, intent('AMAZON.HelpIntent'), { text: /^Frag mich zum Beispiel/, end: false });
+        await step('Ja ohne offene Rückfrage', c, intent('AMAZON.YesIntent'), { text: /^Wobei soll ich ja sagen\?/ });
+        check('Uni nicht gespeichert', !store.data[USER_ID].places.uni);
+
+        await step('Ort löschen', new Conversation(skill), intent('DeletePlaceIntent', place('arbeit')), { text: 'Arbeit ist gelöscht.', end: true });
+        c = new Conversation(skill);
+        await step('Alle Daten löschen: Rückfrage', c, intent('DeleteProfileIntent'), { text: 'Soll ich wirklich dein Zuhause und alle Orte löschen?', end: false });
+        await step('Ja -> gelöscht', c, intent('AMAZON.YesIntent'), { text: 'Erledigt. Ich habe dein Zuhause und alle Orte gelöscht.', end: true });
+        check('Profil ist leer', !store.data[USER_ID]);
+
+        await step('Hilfe', new Conversation(skill), intent('AMAZON.HelpIntent'), { text: /^Frag mich zum Beispiel/, end: false });
+        await step('Fallback', new Conversation(skill), intent('AMAZON.FallbackIntent'), { text: /^Das habe ich leider nicht verstanden/, end: false });
+        await step('Stopp', new Conversation(skill), intent('AMAZON.StopIntent'), { text: 'Tschüss!', end: true });
     } finally {
         restore();
     }
 }
 
 (async () => {
-    console.log('=== Live gegen api.swu.de ===');
-    await run('LaunchRequest', buildEnvelope({ type: 'LaunchRequest' }));
-    await run('NextCityBusIntent', intent('NextCityBusIntent'));
-    await run('NextCityBusesIntent', intent('NextCityBusesIntent'));
-    await run('AMAZON.HelpIntent', intent('AMAZON.HelpIntent'));
-    await run('AMAZON.FallbackIntent', intent('AMAZON.FallbackIntent'));
-    await run('AMAZON.StopIntent', intent('AMAZON.StopIntent'));
-
-    console.log('\n=== Fehlerfälle ===');
-    await runMocked('HTTP 503', { statusCode: 503, body: 'Service Unavailable' });
-    await runMocked('Netzwerkfehler', { networkError: 'getaddrinfo ENOTFOUND api.swu.de' });
-    await runMocked('Kaputtes JSON', { body: '<html>' });
-    await runMocked('State: no Stop found', {
-        body: JSON.stringify({ StopPassage: { State: 'no Stop found' } })
-    });
-    await runMocked('Keine Abfahrten', {
-        body: JSON.stringify({ StopPassage: { State: 'ok', DepartureData: [] } })
-    });
-    await runMocked('Verspätung + Abkürzungen', {
-        body: JSON.stringify({
-            StopPassage: {
-                State: 'ok',
-                DepartureData: [
-                    { StopPointCode: 'de:08421:1058:0:2', RouteName: '4', Status: 3, DepartureDirectionText: 'Wiblingen',
-                        DepartureTimeScheduled: '2026-10-31T07:17:00+01:00', DepartureTimeActual: '2026-10-31T07:17:40+01:00',
-                        DepartureCountdown: -5, DepartureDeviation: 40 },
-                    { StopPointCode: 'de:08421:1058:0:1', RouteName: '4', Status: 1, DepartureDirectionText: 'Böf. Süd ü. Eichberg',
-                        DepartureTimeScheduled: '2026-10-31T07:38:00+01:00', DepartureTimeActual: '2026-10-31T07:38:00+01:00',
-                        DepartureCountdown: 1200, DepartureDeviation: 0 },
-                    { StopPointCode: 'de:08421:1058:0:2', RouteName: '15', Status: 1, DepartureDirectionText: 'Hbf & Kuhberg',
-                        DepartureTimeScheduled: '2026-10-31T23:45:00+01:00', DepartureTimeActual: '2026-10-31T23:49:10+01:00',
-                        DepartureCountdown: 75, DepartureDeviation: 250 }
-                ]
-            }
-        })
-    });
+    if (!process.argv.includes('--offline')) {
+        await liveTests();
+    }
+    await simulatedTests();
+    await dialogTests();
+    console.log(`\n${passed} bestanden, ${failures.length} fehlgeschlagen`);
+    if (failures.length) {
+        console.log(`Fehlgeschlagen: ${failures.join('; ')}`);
+        process.exit(1);
+    }
 })().catch((err) => {
-    console.error('Test fehlgeschlagen:', err);
+    console.error('Test abgebrochen:', err);
     process.exit(1);
 });

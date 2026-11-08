@@ -1,6 +1,7 @@
 {
   "interactionModel": {
     "languageModel": {
+      "invocationName": "spatzen bus",
       "intents": [
         {
           "name": "AMAZON.CancelIntent",
@@ -23,70 +24,4641 @@
           "samples": []
         },
         {
-          "slots": [],
-          "name": "NextCityBusIntent",
+          "name": "AMAZON.YesIntent",
+          "samples": []
+        },
+        {
+          "name": "AMAZON.NoIntent",
+          "samples": []
+        },
+        {
+          "name": "NextDepartureIntent",
+          "slots": [
+            {
+              "name": "place",
+              "type": "PLACE",
+              "samples": [
+                "{place}",
+                "zur {place}",
+                "zum {place}",
+                "in die {place}",
+                "ins {place}",
+                "nach {place}",
+                "zu {place}",
+                "zu den {place}",
+                "zu meiner {place}",
+                "zu meinem {place}",
+                "zu meinen {place}"
+              ]
+            }
+          ],
           "samples": [
+            "wann kommt der nächste bus zur {place}",
+            "wann kommt der nächste bus zum {place}",
+            "wann kommt der nächste bus in die {place}",
+            "wann kommt der nächste bus ins {place}",
+            "wann kommt der nächste bus nach {place}",
+            "wann kommt der nächste bus zu {place}",
+            "wann kommt der nächste bus zu den {place}",
+            "wann kommt der nächste bus zu meiner {place}",
+            "wann kommt der nächste bus zu meinem {place}",
+            "wann kommt der nächste bus zu meinen {place}",
+            "wann fährt der nächste bus zur {place}",
+            "wann fährt der nächste bus zum {place}",
+            "wann fährt der nächste bus in die {place}",
+            "wann fährt der nächste bus ins {place}",
+            "wann fährt der nächste bus nach {place}",
+            "wann fährt der nächste bus zu {place}",
+            "wann fährt der nächste bus zu den {place}",
+            "wann fährt der nächste bus zu meiner {place}",
+            "wann fährt der nächste bus zu meinem {place}",
+            "wann fährt der nächste bus zu meinen {place}",
+            "wann geht der nächste bus zur {place}",
+            "wann geht der nächste bus zum {place}",
+            "wann geht der nächste bus in die {place}",
+            "wann geht der nächste bus ins {place}",
+            "wann geht der nächste bus nach {place}",
+            "wann geht der nächste bus zu {place}",
+            "wann geht der nächste bus zu den {place}",
+            "wann geht der nächste bus zu meiner {place}",
+            "wann geht der nächste bus zu meinem {place}",
+            "wann geht der nächste bus zu meinen {place}",
+            "wann fährt die nächste straßenbahn zur {place}",
+            "wann fährt die nächste straßenbahn zum {place}",
+            "wann fährt die nächste straßenbahn in die {place}",
+            "wann fährt die nächste straßenbahn ins {place}",
+            "wann fährt die nächste straßenbahn nach {place}",
+            "wann fährt die nächste straßenbahn zu {place}",
+            "wann fährt die nächste straßenbahn zu den {place}",
+            "wann fährt die nächste straßenbahn zu meiner {place}",
+            "wann fährt die nächste straßenbahn zu meinem {place}",
+            "wann fährt die nächste straßenbahn zu meinen {place}",
+            "wann fährt die nächste bahn zur {place}",
+            "wann fährt die nächste bahn zum {place}",
+            "wann fährt die nächste bahn in die {place}",
+            "wann fährt die nächste bahn ins {place}",
+            "wann fährt die nächste bahn nach {place}",
+            "wann fährt die nächste bahn zu {place}",
+            "wann fährt die nächste bahn zu den {place}",
+            "wann fährt die nächste bahn zu meiner {place}",
+            "wann fährt die nächste bahn zu meinem {place}",
+            "wann fährt die nächste bahn zu meinen {place}",
+            "nächster bus zur {place}",
+            "nächster bus zum {place}",
+            "nächster bus in die {place}",
+            "nächster bus ins {place}",
+            "nächster bus nach {place}",
+            "nächster bus zu {place}",
+            "nächster bus zu den {place}",
+            "nächster bus zu meiner {place}",
+            "nächster bus zu meinem {place}",
+            "nächster bus zu meinen {place}",
+            "wann der nächste bus zur {place} fährt",
+            "wann der nächste bus zum {place} fährt",
+            "wann der nächste bus in die {place} fährt",
+            "wann der nächste bus ins {place} fährt",
+            "wann der nächste bus nach {place} fährt",
+            "wann der nächste bus zu {place} fährt",
+            "wann der nächste bus zu den {place} fährt",
+            "wann der nächste bus zu meiner {place} fährt",
+            "wann der nächste bus zu meinem {place} fährt",
+            "wann der nächste bus zu meinen {place} fährt",
+            "wann der nächste bus zur {place} kommt",
+            "wann der nächste bus zum {place} kommt",
+            "wann der nächste bus in die {place} kommt",
+            "wann der nächste bus ins {place} kommt",
+            "wann der nächste bus nach {place} kommt",
+            "wann der nächste bus zu {place} kommt",
+            "wann der nächste bus zu den {place} kommt",
+            "wann der nächste bus zu meiner {place} kommt",
+            "wann der nächste bus zu meinem {place} kommt",
+            "wann der nächste bus zu meinen {place} kommt",
+            "nach dem nächsten bus zur {place}",
+            "nach dem nächsten bus zum {place}",
+            "nach dem nächsten bus in die {place}",
+            "nach dem nächsten bus ins {place}",
+            "nach dem nächsten bus nach {place}",
+            "nach dem nächsten bus zu {place}",
+            "nach dem nächsten bus zu den {place}",
+            "nach dem nächsten bus zu meiner {place}",
+            "nach dem nächsten bus zu meinem {place}",
+            "nach dem nächsten bus zu meinen {place}",
+            "wann fährt was zur {place}",
+            "wann fährt was zum {place}",
+            "wann fährt was in die {place}",
+            "wann fährt was ins {place}",
+            "wann fährt was nach {place}",
+            "wann fährt was zu {place}",
+            "wann fährt was zu den {place}",
+            "wann fährt was zu meiner {place}",
+            "wann fährt was zu meinem {place}",
+            "wann fährt was zu meinen {place}",
+            "der nächste bus zur {place}",
+            "der nächste bus zum {place}",
+            "der nächste bus in die {place}",
+            "der nächste bus ins {place}",
+            "der nächste bus nach {place}",
+            "der nächste bus zu {place}",
+            "der nächste bus zu den {place}",
+            "der nächste bus zu meiner {place}",
+            "der nächste bus zu meinem {place}",
+            "der nächste bus zu meinen {place}",
             "wann kommt der nächste bus",
-            "wann kommt der nächste bus in die stadt",
-            "wann der nächste bus kommt",
-            "wann der nächste bus in die stadt kommt",
             "wann fährt der nächste bus",
-            "wann fährt der nächste bus in die stadt",
-            "wann der nächste bus fährt",
-            "wann der nächste bus in die stadt fährt",
-            "nach dem nächsten bus",
-            "nach dem nächsten bus in die stadt",
             "nächster bus",
-            "nächster bus in die stadt",
-            "der nächste bus",
-            "wann geht der nächste bus",
-            "wann geht der nächste bus in die stadt",
-            "wann muss ich los",
-            "wann muss ich zum bus",
-            "wann kommt der bus",
-            "wann fährt der bus",
-            "wann fährt mein bus",
-            "wann kommt mein bus",
-            "wie lange dauert es bis zum nächsten bus",
-            "in wie vielen minuten kommt der nächste bus",
-            "wie spät fährt der nächste bus",
-            "um wie viel uhr fährt der nächste bus"
+            "wann der nächste bus kommt"
           ]
         },
         {
-          "slots": [],
-          "name": "NextCityBusesIntent",
+          "name": "LeaveTimeIntent",
+          "slots": [
+            {
+              "name": "place",
+              "type": "PLACE",
+              "samples": [
+                "{place}",
+                "zur {place}",
+                "zum {place}",
+                "in die {place}",
+                "ins {place}",
+                "nach {place}",
+                "zu {place}",
+                "zu den {place}",
+                "zu meiner {place}",
+                "zu meinem {place}",
+                "zu meinen {place}"
+              ]
+            }
+          ],
           "samples": [
-            "wann kommen die nächsten busse",
-            "wann kommen die nächsten busse in die stadt",
-            "wann die nächsten busse kommen",
-            "wann die nächsten busse in die stadt kommen",
+            "wann muss ich los zur {place}",
+            "wann muss ich los zum {place}",
+            "wann muss ich los in die {place}",
+            "wann muss ich los ins {place}",
+            "wann muss ich los nach {place}",
+            "wann muss ich los zu {place}",
+            "wann muss ich los zu den {place}",
+            "wann muss ich los zu meiner {place}",
+            "wann muss ich los zu meinem {place}",
+            "wann muss ich los zu meinen {place}",
+            "wann muss ich zur {place} los",
+            "wann muss ich zum {place} los",
+            "wann muss ich in die {place} los",
+            "wann muss ich ins {place} los",
+            "wann muss ich nach {place} los",
+            "wann muss ich zu {place} los",
+            "wann muss ich zu den {place} los",
+            "wann muss ich zu meiner {place} los",
+            "wann muss ich zu meinem {place} los",
+            "wann muss ich zu meinen {place} los",
+            "wann soll ich los zur {place}",
+            "wann soll ich los zum {place}",
+            "wann soll ich los in die {place}",
+            "wann soll ich los ins {place}",
+            "wann soll ich los nach {place}",
+            "wann soll ich los zu {place}",
+            "wann soll ich los zu den {place}",
+            "wann soll ich los zu meiner {place}",
+            "wann soll ich los zu meinem {place}",
+            "wann soll ich los zu meinen {place}",
+            "wann muss ich losgehen zur {place}",
+            "wann muss ich losgehen zum {place}",
+            "wann muss ich losgehen in die {place}",
+            "wann muss ich losgehen ins {place}",
+            "wann muss ich losgehen nach {place}",
+            "wann muss ich losgehen zu {place}",
+            "wann muss ich losgehen zu den {place}",
+            "wann muss ich losgehen zu meiner {place}",
+            "wann muss ich losgehen zu meinem {place}",
+            "wann muss ich losgehen zu meinen {place}",
+            "wann muss ich aus dem haus zur {place}",
+            "wann muss ich aus dem haus zum {place}",
+            "wann muss ich aus dem haus in die {place}",
+            "wann muss ich aus dem haus ins {place}",
+            "wann muss ich aus dem haus nach {place}",
+            "wann muss ich aus dem haus zu {place}",
+            "wann muss ich aus dem haus zu den {place}",
+            "wann muss ich aus dem haus zu meiner {place}",
+            "wann muss ich aus dem haus zu meinem {place}",
+            "wann muss ich aus dem haus zu meinen {place}",
+            "wann ich los muss zur {place}",
+            "wann ich los muss zum {place}",
+            "wann ich los muss in die {place}",
+            "wann ich los muss ins {place}",
+            "wann ich los muss nach {place}",
+            "wann ich los muss zu {place}",
+            "wann ich los muss zu den {place}",
+            "wann ich los muss zu meiner {place}",
+            "wann ich los muss zu meinem {place}",
+            "wann ich los muss zu meinen {place}",
+            "wann ich zur {place} los muss",
+            "wann ich zum {place} los muss",
+            "wann ich in die {place} los muss",
+            "wann ich ins {place} los muss",
+            "wann ich nach {place} los muss",
+            "wann ich zu {place} los muss",
+            "wann ich zu den {place} los muss",
+            "wann ich zu meiner {place} los muss",
+            "wann ich zu meinem {place} los muss",
+            "wann ich zu meinen {place} los muss",
+            "wann ich losgehen muss zur {place}",
+            "wann ich losgehen muss zum {place}",
+            "wann ich losgehen muss in die {place}",
+            "wann ich losgehen muss ins {place}",
+            "wann ich losgehen muss nach {place}",
+            "wann ich losgehen muss zu {place}",
+            "wann ich losgehen muss zu den {place}",
+            "wann ich losgehen muss zu meiner {place}",
+            "wann ich losgehen muss zu meinem {place}",
+            "wann ich losgehen muss zu meinen {place}",
+            "wann muss ich los",
+            "wann ich los muss",
+            "wann muss ich aus dem haus"
+          ]
+        },
+        {
+          "name": "NextDeparturesIntent",
+          "slots": [
+            {
+              "name": "place",
+              "type": "PLACE",
+              "samples": [
+                "{place}",
+                "zur {place}",
+                "zum {place}",
+                "in die {place}",
+                "ins {place}",
+                "nach {place}",
+                "zu {place}",
+                "zu den {place}",
+                "zu meiner {place}",
+                "zu meinem {place}",
+                "zu meinen {place}"
+              ]
+            }
+          ],
+          "samples": [
+            "wann fahren die nächsten busse zur {place}",
+            "wann fahren die nächsten busse zum {place}",
+            "wann fahren die nächsten busse in die {place}",
+            "wann fahren die nächsten busse ins {place}",
+            "wann fahren die nächsten busse nach {place}",
+            "wann fahren die nächsten busse zu {place}",
+            "wann fahren die nächsten busse zu den {place}",
+            "wann fahren die nächsten busse zu meiner {place}",
+            "wann fahren die nächsten busse zu meinem {place}",
+            "wann fahren die nächsten busse zu meinen {place}",
+            "wann kommen die nächsten busse zur {place}",
+            "wann kommen die nächsten busse zum {place}",
+            "wann kommen die nächsten busse in die {place}",
+            "wann kommen die nächsten busse ins {place}",
+            "wann kommen die nächsten busse nach {place}",
+            "wann kommen die nächsten busse zu {place}",
+            "wann kommen die nächsten busse zu den {place}",
+            "wann kommen die nächsten busse zu meiner {place}",
+            "wann kommen die nächsten busse zu meinem {place}",
+            "wann kommen die nächsten busse zu meinen {place}",
+            "die nächsten busse zur {place}",
+            "die nächsten busse zum {place}",
+            "die nächsten busse in die {place}",
+            "die nächsten busse ins {place}",
+            "die nächsten busse nach {place}",
+            "die nächsten busse zu {place}",
+            "die nächsten busse zu den {place}",
+            "die nächsten busse zu meiner {place}",
+            "die nächsten busse zu meinem {place}",
+            "die nächsten busse zu meinen {place}",
+            "die nächsten verbindungen zur {place}",
+            "die nächsten verbindungen zum {place}",
+            "die nächsten verbindungen in die {place}",
+            "die nächsten verbindungen ins {place}",
+            "die nächsten verbindungen nach {place}",
+            "die nächsten verbindungen zu {place}",
+            "die nächsten verbindungen zu den {place}",
+            "die nächsten verbindungen zu meiner {place}",
+            "die nächsten verbindungen zu meinem {place}",
+            "die nächsten verbindungen zu meinen {place}",
+            "welche busse fahren zur {place}",
+            "welche busse fahren zum {place}",
+            "welche busse fahren in die {place}",
+            "welche busse fahren ins {place}",
+            "welche busse fahren nach {place}",
+            "welche busse fahren zu {place}",
+            "welche busse fahren zu den {place}",
+            "welche busse fahren zu meiner {place}",
+            "welche busse fahren zu meinem {place}",
+            "welche busse fahren zu meinen {place}",
+            "nach den nächsten bussen zur {place}",
+            "nach den nächsten bussen zum {place}",
+            "nach den nächsten bussen in die {place}",
+            "nach den nächsten bussen ins {place}",
+            "nach den nächsten bussen nach {place}",
+            "nach den nächsten bussen zu {place}",
+            "nach den nächsten bussen zu den {place}",
+            "nach den nächsten bussen zu meiner {place}",
+            "nach den nächsten bussen zu meinem {place}",
+            "nach den nächsten bussen zu meinen {place}",
+            "wann die nächsten busse zur {place} fahren",
+            "wann die nächsten busse zum {place} fahren",
+            "wann die nächsten busse in die {place} fahren",
+            "wann die nächsten busse ins {place} fahren",
+            "wann die nächsten busse nach {place} fahren",
+            "wann die nächsten busse zu {place} fahren",
+            "wann die nächsten busse zu den {place} fahren",
+            "wann die nächsten busse zu meiner {place} fahren",
+            "wann die nächsten busse zu meinem {place} fahren",
+            "wann die nächsten busse zu meinen {place} fahren",
+            "die nächsten abfahrten zur {place}",
+            "die nächsten abfahrten zum {place}",
+            "die nächsten abfahrten in die {place}",
+            "die nächsten abfahrten ins {place}",
+            "die nächsten abfahrten nach {place}",
+            "die nächsten abfahrten zu {place}",
+            "die nächsten abfahrten zu den {place}",
+            "die nächsten abfahrten zu meiner {place}",
+            "die nächsten abfahrten zu meinem {place}",
+            "die nächsten abfahrten zu meinen {place}",
+            "nach den nächsten verbindungen zur {place}",
+            "nach den nächsten verbindungen zum {place}",
+            "nach den nächsten verbindungen in die {place}",
+            "nach den nächsten verbindungen ins {place}",
+            "nach den nächsten verbindungen nach {place}",
+            "nach den nächsten verbindungen zu {place}",
+            "nach den nächsten verbindungen zu den {place}",
+            "nach den nächsten verbindungen zu meiner {place}",
+            "nach den nächsten verbindungen zu meinem {place}",
+            "nach den nächsten verbindungen zu meinen {place}",
             "wann fahren die nächsten busse",
-            "wann fahren die nächsten busse in die stadt",
-            "wann die nächsten busse fahren",
-            "nach den nächsten bussen",
-            "nach den nächsten bussen in die stadt",
-            "nach den nächsten abfahrten",
             "die nächsten busse",
-            "die nächsten drei busse",
-            "nächste busse",
-            "nächste abfahrten",
-            "die nächsten abfahrten",
-            "welche busse fahren als nächstes",
-            "welche busse fahren in die stadt",
-            "was fährt als nächstes",
-            "gib mir die nächsten abfahrten",
-            "sag mir die nächsten busse",
-            "zeig mir die nächsten busse",
-            "wann fahren die nächsten drei busse",
-            "abfahrtszeiten",
-            "fahrplan",
-            "wie ist der fahrplan"
+            "die nächsten verbindungen"
+          ]
+        },
+        {
+          "name": "RouteIntent",
+          "slots": [
+            {
+              "name": "place",
+              "type": "PLACE",
+              "samples": [
+                "{place}",
+                "zur {place}",
+                "zum {place}",
+                "in die {place}",
+                "ins {place}",
+                "nach {place}",
+                "zu {place}",
+                "zu den {place}",
+                "zu meiner {place}",
+                "zu meinem {place}",
+                "zu meinen {place}"
+              ]
+            }
+          ],
+          "samples": [
+            "wie komme ich zur {place}",
+            "wie komme ich zum {place}",
+            "wie komme ich in die {place}",
+            "wie komme ich ins {place}",
+            "wie komme ich nach {place}",
+            "wie komme ich zu {place}",
+            "wie komme ich zu den {place}",
+            "wie komme ich zu meiner {place}",
+            "wie komme ich zu meinem {place}",
+            "wie komme ich zu meinen {place}",
+            "wie komm ich zur {place}",
+            "wie komm ich zum {place}",
+            "wie komm ich in die {place}",
+            "wie komm ich ins {place}",
+            "wie komm ich nach {place}",
+            "wie komm ich zu {place}",
+            "wie komm ich zu den {place}",
+            "wie komm ich zu meiner {place}",
+            "wie komm ich zu meinem {place}",
+            "wie komm ich zu meinen {place}",
+            "wie fahre ich zur {place}",
+            "wie fahre ich zum {place}",
+            "wie fahre ich in die {place}",
+            "wie fahre ich ins {place}",
+            "wie fahre ich nach {place}",
+            "wie fahre ich zu {place}",
+            "wie fahre ich zu den {place}",
+            "wie fahre ich zu meiner {place}",
+            "wie fahre ich zu meinem {place}",
+            "wie fahre ich zu meinen {place}",
+            "wie ich zur {place} komme",
+            "wie ich zum {place} komme",
+            "wie ich in die {place} komme",
+            "wie ich ins {place} komme",
+            "wie ich nach {place} komme",
+            "wie ich zu {place} komme",
+            "wie ich zu den {place} komme",
+            "wie ich zu meiner {place} komme",
+            "wie ich zu meinem {place} komme",
+            "wie ich zu meinen {place} komme",
+            "wie komme ich am besten zur {place}",
+            "wie komme ich am besten zum {place}",
+            "wie komme ich am besten in die {place}",
+            "wie komme ich am besten ins {place}",
+            "wie komme ich am besten nach {place}",
+            "wie komme ich am besten zu {place}",
+            "wie komme ich am besten zu den {place}",
+            "wie komme ich am besten zu meiner {place}",
+            "wie komme ich am besten zu meinem {place}",
+            "wie komme ich am besten zu meinen {place}",
+            "welche verbindung zur {place}",
+            "welche verbindung zum {place}",
+            "welche verbindung in die {place}",
+            "welche verbindung ins {place}",
+            "welche verbindung nach {place}",
+            "welche verbindung zu {place}",
+            "welche verbindung zu den {place}",
+            "welche verbindung zu meiner {place}",
+            "welche verbindung zu meinem {place}",
+            "welche verbindung zu meinen {place}",
+            "wie ist die verbindung zur {place}",
+            "wie ist die verbindung zum {place}",
+            "wie ist die verbindung in die {place}",
+            "wie ist die verbindung ins {place}",
+            "wie ist die verbindung nach {place}",
+            "wie ist die verbindung zu {place}",
+            "wie ist die verbindung zu den {place}",
+            "wie ist die verbindung zu meiner {place}",
+            "wie ist die verbindung zu meinem {place}",
+            "wie ist die verbindung zu meinen {place}",
+            "zeig mir den weg zur {place}",
+            "zeig mir den weg zum {place}",
+            "zeig mir den weg in die {place}",
+            "zeig mir den weg ins {place}",
+            "zeig mir den weg nach {place}",
+            "zeig mir den weg zu {place}",
+            "zeig mir den weg zu den {place}",
+            "zeig mir den weg zu meiner {place}",
+            "zeig mir den weg zu meinem {place}",
+            "zeig mir den weg zu meinen {place}",
+            "route zur {place}",
+            "route zum {place}",
+            "route in die {place}",
+            "route ins {place}",
+            "route nach {place}",
+            "route zu {place}",
+            "route zu den {place}",
+            "route zu meiner {place}",
+            "route zu meinem {place}",
+            "route zu meinen {place}",
+            "nach der verbindung zur {place}",
+            "nach der verbindung zum {place}",
+            "nach der verbindung in die {place}",
+            "nach der verbindung ins {place}",
+            "nach der verbindung nach {place}",
+            "nach der verbindung zu {place}",
+            "nach der verbindung zu den {place}",
+            "nach der verbindung zu meiner {place}",
+            "nach der verbindung zu meinem {place}",
+            "nach der verbindung zu meinen {place}",
+            "wie komme ich dahin",
+            "wie komme ich hin"
+          ]
+        },
+        {
+          "name": "SetHomeIntent",
+          "slots": [
+            {
+              "name": "stop",
+              "type": "STOP",
+              "samples": [
+                "{stop}",
+                "an der {stop}",
+                "am {stop}",
+                "haltestelle {stop}",
+                "an der haltestelle {stop}"
+              ]
+            }
+          ],
+          "samples": [
+            "mein zuhause ist {stop}",
+            "meine haltestelle ist {stop}",
+            "meine haltestelle zu hause ist {stop}",
+            "ich wohne an der haltestelle {stop}",
+            "ich wohne an der {stop}",
+            "ich wohne am {stop}",
+            "setze mein zuhause auf {stop}",
+            "ändere mein zuhause auf {stop}",
+            "mein zuhause ändern",
+            "ändere mein zuhause",
+            "ändere meine haltestelle",
+            "zuhause einrichten",
+            "ich bin umgezogen"
+          ]
+        },
+        {
+          "name": "SetWalkTimeIntent",
+          "slots": [
+            {
+              "name": "minutes",
+              "type": "AMAZON.NUMBER",
+              "samples": [
+                "{minutes}",
+                "{minutes} minuten",
+                "ungefähr {minutes} minuten",
+                "etwa {minutes} minuten"
+              ]
+            }
+          ],
+          "samples": [
+            "ich laufe {minutes} minuten zur haltestelle",
+            "ich brauche {minutes} minuten zur haltestelle",
+            "ich brauche {minutes} minuten bis zur haltestelle",
+            "mein fußweg ist {minutes} minuten",
+            "mein fußweg dauert {minutes} minuten",
+            "setze den fußweg auf {minutes} minuten",
+            "fußweg {minutes} minuten",
+            "ändere meinen fußweg",
+            "fußweg ändern"
+          ]
+        },
+        {
+          "name": "SetPlaceIntent",
+          "slots": [
+            {
+              "name": "place",
+              "type": "PLACE",
+              "samples": [
+                "{place}",
+                "zur {place}",
+                "zum {place}",
+                "in die {place}",
+                "ins {place}",
+                "nach {place}",
+                "zu {place}",
+                "zu den {place}",
+                "zu meiner {place}",
+                "zu meinem {place}",
+                "zu meinen {place}"
+              ]
+            },
+            {
+              "name": "stop",
+              "type": "STOP",
+              "samples": [
+                "{stop}",
+                "an der {stop}",
+                "am {stop}",
+                "haltestelle {stop}",
+                "an der haltestelle {stop}"
+              ]
+            }
+          ],
+          "samples": [
+            "meine {place} ist {stop}",
+            "mein {place} ist {stop}",
+            "meine {place} ist an der haltestelle {stop}",
+            "mein {place} ist an der haltestelle {stop}",
+            "{place} ist an der haltestelle {stop}",
+            "speichere {place} als {stop}",
+            "speichere {place} mit der haltestelle {stop}",
+            "setze {place} auf {stop}",
+            "ändere {place} auf {stop}",
+            "speichere {place}",
+            "ändere {place}",
+            "füge {place} hinzu",
+            "ort speichern",
+            "neuen ort speichern",
+            "speichere einen ort",
+            "ich möchte einen ort speichern"
+          ]
+        },
+        {
+          "name": "DeletePlaceIntent",
+          "slots": [
+            {
+              "name": "place",
+              "type": "PLACE",
+              "samples": [
+                "{place}",
+                "zur {place}",
+                "zum {place}",
+                "in die {place}",
+                "ins {place}",
+                "nach {place}",
+                "zu {place}",
+                "zu den {place}",
+                "zu meiner {place}",
+                "zu meinem {place}",
+                "zu meinen {place}"
+              ]
+            }
+          ],
+          "samples": [
+            "lösche {place}",
+            "lösche den ort {place}",
+            "entferne {place}",
+            "vergiss {place}",
+            "einen ort löschen"
+          ]
+        },
+        {
+          "name": "ListPlacesIntent",
+          "samples": [
+            "welche orte kennst du",
+            "welche orte habe ich gespeichert",
+            "was hast du gespeichert",
+            "meine orte",
+            "meine einstellungen",
+            "wo wohne ich",
+            "was ist mein zuhause",
+            "sag mir meine orte"
+          ]
+        },
+        {
+          "name": "AddNicknameIntent",
+          "slots": [
+            {
+              "name": "nickname",
+              "type": "NICKNAME",
+              "samples": [
+                "{nickname}"
+              ]
+            },
+            {
+              "name": "place",
+              "type": "PLACE",
+              "samples": [
+                "{place}",
+                "zur {place}",
+                "zum {place}",
+                "in die {place}",
+                "ins {place}",
+                "nach {place}",
+                "zu {place}",
+                "zu den {place}",
+                "zu meiner {place}",
+                "zu meinem {place}",
+                "zu meinen {place}"
+              ]
+            }
+          ],
+          "samples": [
+            "{nickname} heißt auch {place}",
+            "{nickname} bedeutet {place}",
+            "nenne {place} auch {nickname}",
+            "füge den spitznamen {nickname} zu {place} hinzu",
+            "spitzname {nickname} für {place}",
+            "neuer spitzname für {place}",
+            "spitznamen hinzufügen"
+          ]
+        },
+        {
+          "name": "DeleteProfileIntent",
+          "samples": [
+            "lösche alle meine daten",
+            "lösche meine daten",
+            "alle daten löschen",
+            "setze alles zurück",
+            "vergiss alles"
           ]
         }
       ],
-      "types": [],
-      "invocationName": "ding fahrplan"
-    }
+      "types": [
+        {
+          "name": "PLACE",
+          "values": [
+            {
+              "id": "arbeit",
+              "name": {
+                "value": "Arbeit",
+                "synonyms": [
+                  "Büro",
+                  "Job",
+                  "Firma",
+                  "Arbeitsplatz"
+                ]
+              }
+            },
+            {
+              "id": "uni",
+              "name": {
+                "value": "Uni",
+                "synonyms": [
+                  "Universität",
+                  "Hochschule",
+                  "Vorlesung"
+                ]
+              }
+            },
+            {
+              "id": "schule",
+              "name": {
+                "value": "Schule",
+                "synonyms": [
+                  "Berufsschule"
+                ]
+              }
+            },
+            {
+              "id": "stadt",
+              "name": {
+                "value": "Stadt",
+                "synonyms": [
+                  "Innenstadt",
+                  "Zentrum",
+                  "Stadtmitte",
+                  "City"
+                ]
+              }
+            },
+            {
+              "id": "bahnhof",
+              "name": {
+                "value": "Bahnhof",
+                "synonyms": [
+                  "Hauptbahnhof",
+                  "Zug"
+                ]
+              }
+            },
+            {
+              "id": "sport",
+              "name": {
+                "value": "Sport",
+                "synonyms": [
+                  "Training",
+                  "Fitnessstudio",
+                  "Gym",
+                  "Verein"
+                ]
+              }
+            },
+            {
+              "id": "einkaufen",
+              "name": {
+                "value": "Einkaufen",
+                "synonyms": [
+                  "Supermarkt",
+                  "Shopping",
+                  "Einkauf"
+                ]
+              }
+            },
+            {
+              "id": "arzt",
+              "name": {
+                "value": "Arzt",
+                "synonyms": [
+                  "Doktor",
+                  "Praxis"
+                ]
+              }
+            },
+            {
+              "id": "freunde",
+              "name": {
+                "value": "Freunde",
+                "synonyms": [
+                  "Kumpels"
+                ]
+              }
+            },
+            {
+              "id": "familie",
+              "name": {
+                "value": "Familie",
+                "synonyms": [
+                  "Eltern",
+                  "Oma",
+                  "Opa"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "STOP",
+          "values": [
+            {
+              "id": "de_08421_1000",
+              "name": {
+                "value": "ZOB",
+                "synonyms": [
+                  "Ulm ZOB",
+                  "ZOB Ulm"
+                ]
+              }
+            },
+            {
+              "id": "de_08421_1001",
+              "name": {
+                "value": "Steinerne Brücke",
+                "synonyms": [
+                  "Steinerne Brücke Ulm",
+                  "Ulm Steinerne Brücke"
+                ]
+              }
+            },
+            {
+              "id": "de_08421_1002",
+              "name": {
+                "value": "Rathaus Ulm",
+                "synonyms": [
+                  "Rathaus"
+                ]
+              }
+            },
+            {
+              "id": "de_08421_1003",
+              "name": {
+                "value": "Rosengasse",
+                "synonyms": [
+                  "Rosengasse Ulm",
+                  "Ulm Rosengasse"
+                ]
+              }
+            },
+            {
+              "id": "de_08421_1004",
+              "name": {
+                "value": "Pauluskirche",
+                "synonyms": [
+                  "Pauluskirche Ulm",
+                  "Ulm Pauluskirche"
+                ]
+              }
+            },
+            {
+              "id": "de_08421_1005",
+              "name": {
+                "value": "Haus der Begegnung",
+                "synonyms": [
+                  "Haus der Begegnung Ulm",
+                  "Ulm Haus der Begegnung"
+                ]
+              }
+            },
+            {
+              "id": "de_08421_1006",
+              "name": {
+                "value": "Gänsturm",
+                "synonyms": [
+                  "Gänsturm Ulm",
+                  "Ulm Gänsturm"
+                ]
+              }
+            },
+            {
+              "id": "de_08421_1008",
+              "name": {
+                "value": "Hauptbahnhof",
+                "synonyms": [
+                  "Bahnhof",
+                  "Bahnhof Ulm",
+                  "Hauptbahnhof Ulm",
+                  "Hbf",
+                  "Ulm Hauptbahnhof"
+                ]
+              }
+            },
+            {
+              "id": "de_08421_1009",
+              "name": {
+                "value": "Hafengasse",
+                "synonyms": [
+                  "Hafengasse Ulm",
+                  "Ulm Hafengasse"
+                ]
+              }
+            },
+            {
+              "id": "de_08421_1010",
+              "name": {
+                "value": "Theater",
+                "synonyms": [
+                  "Theater Ulm",
+                  "Ulm Theater"
+                ]
+              }
+            },
+            {
+              "id": "de_08421_1011",
+              "name": {
+                "value": "Justizgebäude",
+                "synonyms": [
+                  "Justizgebäude Ulm",
+                  "Ulm Justizgebäude"
+                ]
+              }
+            },
+            {
+              "id": "de_08421_1012",
+              "name": {
+                "value": "Keplerstraße",
+                "synonyms": [
+                  "Keplerstraße Ulm",
+                  "Ulm Keplerstraße"
+                ]
+              }
+            },
+            {
+              "id": "de_08421_1015",
+              "name": {
+                "value": "Herdbruckerstraße",
+                "synonyms": [
+                  "Herdbruckerstraße Ulm",
+                  "Ulm Herdbruckerstraße"
+                ]
+              }
+            },
+            {
+              "id": "de_08421_1019",
+              "name": {
+                "value": "Stadtwerke",
+                "synonyms": [
+                  "Stadtwerke Ulm",
+                  "Ulm Stadtwerke"
+                ]
+              }
+            },
+            {
+              "id": "de_08421_1022",
+              "name": {
+                "value": "Ensingerstraße",
+                "synonyms": [
+                  "Ensingerstraße Ulm",
+                  "Ulm Ensingerstraße"
+                ]
+              }
+            },
+            {
+              "id": "de_08421_1025",
+              "name": {
+                "value": "S-Bahnhalt Ulm-Ost",
+                "synonyms": [
+                  "S Bahnhalt Ulm Ost"
+                ]
+              }
+            },
+            {
+              "id": "de_08421_1030",
+              "name": {
+                "value": "Kliniken Michelsberg",
+                "synonyms": [
+                  "Kliniken Michelsberg Ulm",
+                  "Ulm Kliniken Michelsberg"
+                ]
+              }
+            },
+            {
+              "id": "de_08421_1031",
+              "name": {
+                "value": "Frauensteige",
+                "synonyms": [
+                  "Frauensteige Ulm",
+                  "Ulm Frauensteige"
+                ]
+              }
+            },
+            {
+              "id": "de_08421_1032",
+              "name": {
+                "value": "Schillerhöhe",
+                "synonyms": [
+                  "Schillerhöhe Ulm",
+                  "Ulm Schillerhöhe"
+                ]
+              }
+            },
+            {
+              "id": "de_08421_1044",
+              "name": {
+                "value": "Neuer Friedhof",
+                "synonyms": [
+                  "Neuer Friedhof Ulm",
+                  "Ulm Neuer Friedhof"
+                ]
+              }
+            },
+            {
+              "id": "de_08421_1046",
+              "name": {
+                "value": "Wilhelmsburgkaserne",
+                "synonyms": [
+                  "Ulm Wilhelmsburgkaserne",
+                  "Wilhelmsburgkaserne Ulm"
+                ]
+              }
+            },
+            {
+              "id": "de_08421_1048",
+              "name": {
+                "value": "Örlinger Straße",
+                "synonyms": [
+                  "Ulm Örlinger Straße",
+                  "Örlinger Straße Ulm"
+                ]
+              }
+            },
+            {
+              "id": "de_08421_1049",
+              "name": {
+                "value": "Congress Centrum",
+                "synonyms": [
+                  "Congress Centrum Ulm",
+                  "Ulm Congress Centrum"
+                ]
+              }
+            },
+            {
+              "id": "de_08421_1050",
+              "name": {
+                "value": "Willy-Brandt-Platz",
+                "synonyms": [
+                  "Ulm Willy Brandt Platz",
+                  "Ulm Willy-Brandt-Platz",
+                  "Willy Brandt Platz",
+                  "Willy Brandt Platz Ulm",
+                  "Willy-Brandt-Platz Ulm"
+                ]
+              }
+            },
+            {
+              "id": "de_08421_1051",
+              "name": {
+                "value": "Staufenring",
+                "synonyms": [
+                  "Staufenring Ulm",
+                  "Ulm Staufenring"
+                ]
+              }
+            },
+            {
+              "id": "de_08421_1052",
+              "name": {
+                "value": "Donaustadion",
+                "synonyms": [
+                  "Donaustadion Ulm",
+                  "Ulm Donaustadion"
+                ]
+              }
+            },
+            {
+              "id": "de_08421_1053",
+              "name": {
+                "value": "Wohnpark Friedrichsau",
+                "synonyms": [
+                  "Ulm Wohnpark Friedrichsau",
+                  "Wohnpark Friedrichsau Ulm"
+                ]
+              }
+            },
+            {
+              "id": "de_08421_1054",
+              "name": {
+                "value": "Donauhalle",
+                "synonyms": [
+                  "Donauhalle Ulm",
+                  "Ulm Donauhalle"
+                ]
+              }
+            },
+            {
+              "id": "de_08421_1055",
+              "name": {
+                "value": "Wielandstraße",
+                "synonyms": [
+                  "Ulm Wielandstraße",
+                  "Wielandstraße Ulm"
+                ]
+              }
+            },
+            {
+              "id": "de_08421_1058",
+              "name": {
+                "value": "Ostplatz",
+                "synonyms": [
+                  "Ostplatz Ulm",
+                  "Ulm Ostplatz"
+                ]
+              }
+            },
+            {
+              "id": "de_08421_1059",
+              "name": {
+                "value": "Steinhövelstraße",
+                "synonyms": [
+                  "Steinhövelstraße Ulm",
+                  "Ulm Steinhövelstraße"
+                ]
+              }
+            },
+            {
+              "id": "de_08421_1060",
+              "name": {
+                "value": "Safranberg",
+                "synonyms": [
+                  "Safranberg Ulm",
+                  "Ulm Safranberg"
+                ]
+              }
+            },
+            {
+              "id": "de_08421_1061",
+              "name": {
+                "value": "Albecker Steige",
+                "synonyms": [
+                  "Albecker Steige Ulm",
+                  "Ulm Albecker Steige"
+                ]
+              }
+            },
+            {
+              "id": "de_08421_1070",
+              "name": {
+                "value": "Ostpreußenweg",
+                "synonyms": [
+                  "Ostpreußenweg Ulm",
+                  "Ulm Ostpreußenweg"
+                ]
+              }
+            },
+            {
+              "id": "de_08421_1072",
+              "name": {
+                "value": "Mecklenburgweg",
+                "synonyms": [
+                  "Mecklenburgweg Ulm",
+                  "Ulm Mecklenburgweg"
+                ]
+              }
+            },
+            {
+              "id": "de_08421_1073",
+              "name": {
+                "value": "Thüringenweg",
+                "synonyms": [
+                  "Thüringenweg Ulm",
+                  "Ulm Thüringenweg"
+                ]
+              }
+            },
+            {
+              "id": "de_08421_1074",
+              "name": {
+                "value": "Haslacher Weg",
+                "synonyms": [
+                  "Haslacher Weg Ulm",
+                  "Ulm Haslacher Weg"
+                ]
+              }
+            },
+            {
+              "id": "de_08421_1078",
+              "name": {
+                "value": "Ludwig-Beck-Straße",
+                "synonyms": [
+                  "Ludwig Beck Straße",
+                  "Ludwig Beck Straße Ulm",
+                  "Ludwig-Beck-Straße Ulm",
+                  "Ulm Ludwig Beck Straße",
+                  "Ulm Ludwig-Beck-Straße"
+                ]
+              }
+            },
+            {
+              "id": "de_08421_1079",
+              "name": {
+                "value": "Eichenplatz",
+                "synonyms": [
+                  "Eichenplatz Ulm",
+                  "Ulm Eichenplatz"
+                ]
+              }
+            },
+            {
+              "id": "de_08421_1080",
+              "name": {
+                "value": "Eugen-Bolz-Straße",
+                "synonyms": [
+                  "Eugen Bolz Straße",
+                  "Eugen Bolz Straße Ulm",
+                  "Eugen-Bolz-Straße Ulm",
+                  "Ulm Eugen Bolz Straße",
+                  "Ulm Eugen-Bolz-Straße"
+                ]
+              }
+            },
+            {
+              "id": "de_08421_1081",
+              "name": {
+                "value": "Eichberg",
+                "synonyms": [
+                  "Eichberg Ulm",
+                  "Ulm Eichberg"
+                ]
+              }
+            },
+            {
+              "id": "de_08421_1082",
+              "name": {
+                "value": "Eichberg Nord",
+                "synonyms": [
+                  "Eichberg Nord Ulm",
+                  "Ulm Eichberg Nord"
+                ]
+              }
+            },
+            {
+              "id": "de_08421_1083",
+              "name": {
+                "value": "Alfred-Delp-Weg",
+                "synonyms": [
+                  "Alfred Delp Weg",
+                  "Alfred Delp Weg Ulm",
+                  "Alfred-Delp-Weg Ulm",
+                  "Ulm Alfred Delp Weg",
+                  "Ulm Alfred-Delp-Weg"
+                ]
+              }
+            },
+            {
+              "id": "de_08421_1087",
+              "name": {
+                "value": "Egertweg",
+                "synonyms": [
+                  "Egertweg Ulm",
+                  "Ulm Egertweg"
+                ]
+              }
+            },
+            {
+              "id": "de_08421_1090",
+              "name": {
+                "value": "Eiselauer Weg",
+                "synonyms": [
+                  "Eiselauer Weg Ulm",
+                  "Ulm Eiselauer Weg"
+                ]
+              }
+            },
+            {
+              "id": "de_08421_1091",
+              "name": {
+                "value": "Im Lehrer Feld Nord",
+                "synonyms": [
+                  "Im Lehrer Feld Nord Ulm",
+                  "Ulm Im Lehrer Feld Nord"
+                ]
+              }
+            },
+            {
+              "id": "de_08421_1092",
+              "name": {
+                "value": "Im Lehrer Feld West",
+                "synonyms": [
+                  "Im Lehrer Feld West Ulm",
+                  "Ulm Im Lehrer Feld West"
+                ]
+              }
+            },
+            {
+              "id": "de_08421_1093",
+              "name": {
+                "value": "Im Lehrer Feld Süd",
+                "synonyms": [
+                  "Im Lehrer Feld Süd Ulm",
+                  "Ulm Im Lehrer Feld Süd"
+                ]
+              }
+            },
+            {
+              "id": "de_08421_1096",
+              "name": {
+                "value": "Ulm BMK Betriebshof",
+                "synonyms": [
+                  "BMK Betriebshof"
+                ]
+              }
+            },
+            {
+              "id": "de_08421_1098",
+              "name": {
+                "value": "Ulm Hoher Steg",
+                "synonyms": [
+                  "Hoher Steg"
+                ]
+              }
+            },
+            {
+              "id": "de_08421_1099",
+              "name": {
+                "value": "Ulm SWU Betriebshof",
+                "synonyms": [
+                  "SWU Betriebshof"
+                ]
+              }
+            },
+            {
+              "id": "de_08421_1102",
+              "name": {
+                "value": "Loherstraße",
+                "synonyms": [
+                  "Loherstraße Ulm",
+                  "Ulm Loherstraße"
+                ]
+              }
+            },
+            {
+              "id": "de_08421_1103",
+              "name": {
+                "value": "Junginger Straße",
+                "synonyms": [
+                  "Junginger Straße Ulm",
+                  "Ulm Junginger Straße"
+                ]
+              }
+            },
+            {
+              "id": "de_08421_1104",
+              "name": {
+                "value": "Rührweg",
+                "synonyms": [
+                  "Rührweg Ulm",
+                  "Ulm Rührweg"
+                ]
+              }
+            },
+            {
+              "id": "de_08421_1105",
+              "name": {
+                "value": "Mariusweg",
+                "synonyms": [
+                  "Mariusweg Ulm",
+                  "Ulm Mariusweg"
+                ]
+              }
+            },
+            {
+              "id": "de_08421_1106",
+              "name": {
+                "value": "Industriestraße",
+                "synonyms": [
+                  "Industriestraße Ulm",
+                  "Ulm Industriestraße"
+                ]
+              }
+            },
+            {
+              "id": "de_08421_1107",
+              "name": {
+                "value": "Wengenholz",
+                "synonyms": [
+                  "Ulm Wengenholz",
+                  "Wengenholz Ulm"
+                ]
+              }
+            },
+            {
+              "id": "de_08421_1108",
+              "name": {
+                "value": "Sportpark Nord",
+                "synonyms": [
+                  "Sportpark Nord Ulm",
+                  "Ulm Sportpark Nord"
+                ]
+              }
+            },
+            {
+              "id": "de_08421_1131",
+              "name": {
+                "value": "Ulmer Steige",
+                "synonyms": []
+              }
+            },
+            {
+              "id": "de_08421_1132",
+              "name": {
+                "value": "Alte Straße",
+                "synonyms": [
+                  "Alte Straße Ulm",
+                  "Ulm Alte Straße"
+                ]
+              }
+            },
+            {
+              "id": "de_08421_1133",
+              "name": {
+                "value": "Rathaus Mähringen",
+                "synonyms": [
+                  "Rathaus Mähringen Ulm",
+                  "Ulm Rathaus Mähringen"
+                ]
+              }
+            },
+            {
+              "id": "de_08421_1134",
+              "name": {
+                "value": "Wendeschleife Mähringen",
+                "synonyms": [
+                  "Ulm Wendeschleife Mähringen",
+                  "Wendeschleife Mähringen Ulm"
+                ]
+              }
+            },
+            {
+              "id": "de_08421_1160",
+              "name": {
+                "value": "Hörvelsinger Weg",
+                "synonyms": [
+                  "Hörvelsinger Weg Ulm",
+                  "Ulm Hörvelsinger Weg"
+                ]
+              }
+            },
+            {
+              "id": "de_08421_1161",
+              "name": {
+                "value": "Franzenhauserweg",
+                "synonyms": [
+                  "Franzenhauserweg Ulm",
+                  "Ulm Franzenhauserweg"
+                ]
+              }
+            },
+            {
+              "id": "de_08421_1162",
+              "name": {
+                "value": "Albstraße",
+                "synonyms": [
+                  "Albstraße Ulm",
+                  "Ulm Albstraße"
+                ]
+              }
+            },
+            {
+              "id": "de_08421_1163",
+              "name": {
+                "value": "Rathaus Jungingen",
+                "synonyms": [
+                  "Rathaus Jungingen Ulm",
+                  "Ulm Rathaus Jungingen"
+                ]
+              }
+            },
+            {
+              "id": "de_08421_1164",
+              "name": {
+                "value": "Schwarzenbergstraße",
+                "synonyms": [
+                  "Schwarzenbergstraße Ulm",
+                  "Ulm Schwarzenbergstraße"
+                ]
+              }
+            },
+            {
+              "id": "de_08421_1165",
+              "name": {
+                "value": "Fichtenstraße",
+                "synonyms": [
+                  "Fichtenstraße Ulm",
+                  "Ulm Fichtenstraße"
+                ]
+              }
+            },
+            {
+              "id": "de_08421_1166",
+              "name": {
+                "value": "Gehrnstraße",
+                "synonyms": [
+                  "Gehrnstraße Ulm",
+                  "Ulm Gehrnstraße"
+                ]
+              }
+            },
+            {
+              "id": "de_08421_1167",
+              "name": {
+                "value": "Donau-Iller-Werkstätten",
+                "synonyms": [
+                  "Donau Iller Werkstätten",
+                  "Donau Iller Werkstätten Ulm",
+                  "Donau-Iller-Werkstätten Ulm",
+                  "Ulm Donau Iller Werkstätten",
+                  "Ulm Donau-Iller-Werkstätten"
+                ]
+              }
+            },
+            {
+              "id": "de_08421_1170",
+              "name": {
+                "value": "Edith-Stein-Ring",
+                "synonyms": [
+                  "Edith Stein Ring",
+                  "Edith Stein Ring Ulm",
+                  "Edith-Stein-Ring Ulm",
+                  "Ulm Edith Stein Ring",
+                  "Ulm Edith-Stein-Ring"
+                ]
+              }
+            },
+            {
+              "id": "de_08421_1171",
+              "name": {
+                "value": "Margarete-Steiff-Straße",
+                "synonyms": [
+                  "Margarete Steiff Straße",
+                  "Margarete Steiff Straße Ulm",
+                  "Margarete-Steiff-Straße Ulm",
+                  "Ulm Margarete Steiff Straße",
+                  "Ulm Margarete-Steiff-Straße"
+                ]
+              }
+            },
+            {
+              "id": "de_08421_1173",
+              "name": {
+                "value": "Auf dem Hart",
+                "synonyms": [
+                  "Auf dem Hart Ulm",
+                  "Ulm Auf dem Hart"
+                ]
+              }
+            },
+            {
+              "id": "de_08421_1174",
+              "name": {
+                "value": "Beimerstetter Straße",
+                "synonyms": [
+                  "Beimerstetter Straße Ulm",
+                  "Ulm Beimerstetter Straße"
+                ]
+              }
+            },
+            {
+              "id": "de_08421_1199",
+              "name": {
+                "value": "Ulm SWU Albstraße",
+                "synonyms": [
+                  "SWU Albstraße"
+                ]
+              }
+            },
+            {
+              "id": "de_08421_1200",
+              "name": {
+                "value": "Eselsberg Hasenkopf",
+                "synonyms": [
+                  "Eselsberg Hasenkopf Ulm",
+                  "Ulm Eselsberg Hasenkopf"
+                ]
+              }
+            },
+            {
+              "id": "de_08421_1202",
+              "name": {
+                "value": "Multscherschule",
+                "synonyms": [
+                  "Multscherschule Ulm",
+                  "Ulm Multscherschule"
+                ]
+              }
+            },
+            {
+              "id": "de_08421_1210",
+              "name": {
+                "value": "Burgunderweg",
+                "synonyms": [
+                  "Burgunderweg Ulm",
+                  "Ulm Burgunderweg"
+                ]
+              }
+            },
+            {
+              "id": "de_08421_1218",
+              "name": {
+                "value": "Lupferbrücke",
+                "synonyms": [
+                  "Lupferbrücke Ulm",
+                  "Ulm Lupferbrücke"
+                ]
+              }
+            },
+            {
+              "id": "de_08421_1220",
+              "name": {
+                "value": "S-Bahnhalt Ulm-Söflingen",
+                "synonyms": [
+                  "S Bahnhalt Ulm Söflingen"
+                ]
+              }
+            },
+            {
+              "id": "de_08421_1222",
+              "name": {
+                "value": "Am Hetzenbäumle",
+                "synonyms": [
+                  "Am Hetzenbäumle Ulm",
+                  "Ulm Am Hetzenbäumle"
+                ]
+              }
+            },
+            {
+              "id": "de_08421_1225",
+              "name": {
+                "value": "Bleicher Hag",
+                "synonyms": [
+                  "Bleicher Hag Ulm",
+                  "Ulm Bleicher Hag"
+                ]
+              }
+            },
+            {
+              "id": "de_08421_1232",
+              "name": {
+                "value": "Lehrer Tal",
+                "synonyms": [
+                  "Lehrer Tal Ulm",
+                  "Ulm Lehrer Tal"
+                ]
+              }
+            },
+            {
+              "id": "de_08421_1240",
+              "name": {
+                "value": "Universität Süd",
+                "synonyms": [
+                  "Ulm Uni Süd",
+                  "Ulm Universität Süd",
+                  "Uni Süd",
+                  "Uni Süd Ulm",
+                  "Universität Süd Ulm"
+                ]
+              }
+            },
+            {
+              "id": "de_08421_1241",
+              "name": {
+                "value": "Botanischer Garten",
+                "synonyms": [
+                  "Botanischer Garten Ulm",
+                  "Ulm Botanischer Garten"
+                ]
+              }
+            },
+            {
+              "id": "de_08421_1245",
+              "name": {
+                "value": "Kliniken Wissenschaftsstadt",
+                "synonyms": [
+                  "Kliniken Wissenschaftsstadt Ulm",
+                  "Ulm Kliniken Wissenschaftsstadt"
+                ]
+              }
+            },
+            {
+              "id": "de_08421_1246",
+              "name": {
+                "value": "Universität West",
+                "synonyms": [
+                  "Ulm Uni West",
+                  "Ulm Universität West",
+                  "Uni West",
+                  "Uni West Ulm",
+                  "Universität West Ulm"
+                ]
+              }
+            },
+            {
+              "id": "de_08421_1247",
+              "name": {
+                "value": "Manfred-Börner-Straße",
+                "synonyms": [
+                  "Manfred Börner Straße",
+                  "Manfred Börner Straße Ulm",
+                  "Manfred-Börner-Straße Ulm",
+                  "Ulm Manfred Börner Straße",
+                  "Ulm Manfred-Börner-Straße"
+                ]
+              }
+            },
+            {
+              "id": "de_08421_1248",
+              "name": {
+                "value": "Technische Hochschule",
+                "synonyms": [
+                  "Technische Hochschule Ulm",
+                  "Ulm Technische Hochschule"
+                ]
+              }
+            },
+            {
+              "id": "de_08421_1249",
+              "name": {
+                "value": "Science Park III",
+                "synonyms": [
+                  "Science Park III Ulm",
+                  "Science Park drei",
+                  "Science Park drei Ulm",
+                  "Ulm Science Park III",
+                  "Ulm Science Park drei"
+                ]
+              }
+            },
+            {
+              "id": "de_08421_1250",
+              "name": {
+                "value": "Science Park II",
+                "synonyms": [
+                  "Science Park II Ulm",
+                  "Science Park zwei",
+                  "Science Park zwei Ulm",
+                  "Ulm Science Park II",
+                  "Ulm Science Park zwei"
+                ]
+              }
+            },
+            {
+              "id": "de_08421_1251",
+              "name": {
+                "value": "Kelternweg",
+                "synonyms": [
+                  "Kelternweg Ulm",
+                  "Ulm Kelternweg"
+                ]
+              }
+            },
+            {
+              "id": "de_08421_1254",
+              "name": {
+                "value": "Lise-Meitner-Straße",
+                "synonyms": [
+                  "Lise Meitner Straße",
+                  "Lise Meitner Straße Ulm",
+                  "Lise-Meitner-Straße Ulm",
+                  "Ulm Lise Meitner Straße",
+                  "Ulm Lise-Meitner-Straße"
+                ]
+              }
+            },
+            {
+              "id": "de_08421_1255",
+              "name": {
+                "value": "Eselsbergsteige",
+                "synonyms": [
+                  "Eselsbergsteige Ulm",
+                  "Ulm Eselsbergsteige"
+                ]
+              }
+            },
+            {
+              "id": "de_08421_1256",
+              "name": {
+                "value": "Virchowstraße",
+                "synonyms": [
+                  "Ulm Virchowstraße",
+                  "Virchowstraße Ulm"
+                ]
+              }
+            },
+            {
+              "id": "de_08421_1257",
+              "name": {
+                "value": "Söflinger Weinberge",
+                "synonyms": [
+                  "Söflinger Weinberge Ulm",
+                  "Ulm Söflinger Weinberge"
+                ]
+              }
+            },
+            {
+              "id": "de_08421_1258",
+              "name": {
+                "value": "Sonnenfeld",
+                "synonyms": [
+                  "Sonnenfeld Ulm",
+                  "Ulm Sonnenfeld"
+                ]
+              }
+            },
+            {
+              "id": "de_08421_1260",
+              "name": {
+                "value": "Ruländerweg",
+                "synonyms": [
+                  "Ruländerweg Ulm",
+                  "Ulm Ruländerweg"
+                ]
+              }
+            },
+            {
+              "id": "de_08421_1261",
+              "name": {
+                "value": "Traminerweg",
+                "synonyms": [
+                  "Traminerweg Ulm",
+                  "Ulm Traminerweg"
+                ]
+              }
+            },
+            {
+              "id": "de_08421_1265",
+              "name": {
+                "value": "Veltlinerweg",
+                "synonyms": [
+                  "Ulm Veltlinerweg",
+                  "Veltlinerweg Ulm"
+                ]
+              }
+            },
+            {
+              "id": "de_08421_1266",
+              "name": {
+                "value": "Ehrensteiner Feld",
+                "synonyms": [
+                  "Ehrensteiner Feld Ulm",
+                  "Ulm Ehrensteiner Feld"
+                ]
+              }
+            },
+            {
+              "id": "de_08421_1280",
+              "name": {
+                "value": "Beim Türmle",
+                "synonyms": [
+                  "Beim Türmle Ulm",
+                  "Ulm Beim Türmle"
+                ]
+              }
+            },
+            {
+              "id": "de_08421_1297",
+              "name": {
+                "value": "Sulzbachweg",
+                "synonyms": [
+                  "Sulzbachweg Ulm",
+                  "Ulm Sulzbachweg"
+                ]
+              }
+            },
+            {
+              "id": "de_08421_1299",
+              "name": {
+                "value": "Sedanstraße",
+                "synonyms": [
+                  "Sedanstraße Ulm",
+                  "Ulm Sedanstraße"
+                ]
+              }
+            },
+            {
+              "id": "de_08421_1300",
+              "name": {
+                "value": "Söflingen",
+                "synonyms": [
+                  "Söflingen Ulm",
+                  "Ulm Söflingen"
+                ]
+              }
+            },
+            {
+              "id": "de_08421_1301",
+              "name": {
+                "value": "Ottiliengasse",
+                "synonyms": [
+                  "Ottiliengasse Ulm",
+                  "Ulm Ottiliengasse"
+                ]
+              }
+            },
+            {
+              "id": "de_08421_1310",
+              "name": {
+                "value": "Sonnenstraße",
+                "synonyms": [
+                  "Sonnenstraße Ulm",
+                  "Ulm Sonnenstraße"
+                ]
+              }
+            },
+            {
+              "id": "de_08421_1311",
+              "name": {
+                "value": "Königstraße",
+                "synonyms": [
+                  "Königstraße Ulm",
+                  "Ulm Königstraße"
+                ]
+              }
+            },
+            {
+              "id": "de_08421_1321",
+              "name": {
+                "value": "Schongauer Weg",
+                "synonyms": [
+                  "Schongauer Weg Ulm",
+                  "Ulm Schongauer Weg"
+                ]
+              }
+            },
+            {
+              "id": "de_08421_1322",
+              "name": {
+                "value": "Leonberger Weg",
+                "synonyms": [
+                  "Leonberger Weg Ulm",
+                  "Ulm Leonberger Weg"
+                ]
+              }
+            },
+            {
+              "id": "de_08421_1323",
+              "name": {
+                "value": "Gleißelstetten",
+                "synonyms": [
+                  "Gleißelstetten Ulm",
+                  "Ulm Gleißelstetten"
+                ]
+              }
+            },
+            {
+              "id": "de_08421_1324",
+              "name": {
+                "value": "Fünf-Bäume-Weg Mitte",
+                "synonyms": [
+                  "Fünf Bäume Weg Mitte",
+                  "Fünf Bäume Weg Mitte Ulm",
+                  "Fünf-Bäume-Weg Mitte Ulm",
+                  "Ulm Fünf Bäume Weg Mitte",
+                  "Ulm Fünf-Bäume-Weg Mitte"
+                ]
+              }
+            },
+            {
+              "id": "de_08421_1325",
+              "name": {
+                "value": "Maienweg Nord",
+                "synonyms": [
+                  "Maienweg Nord Ulm",
+                  "Ulm Maienweg Nord"
+                ]
+              }
+            },
+            {
+              "id": "de_08421_1329",
+              "name": {
+                "value": "Oberer Roter Berg",
+                "synonyms": [
+                  "Oberer Roter Berg Ulm",
+                  "Ulm Oberer Roter Berg"
+                ]
+              }
+            },
+            {
+              "id": "de_08421_1331",
+              "name": {
+                "value": "Auf der Laue",
+                "synonyms": [
+                  "Auf der Laue Ulm",
+                  "Ulm Auf der Laue"
+                ]
+              }
+            },
+            {
+              "id": "de_08421_1332",
+              "name": {
+                "value": "Maienweg",
+                "synonyms": [
+                  "Maienweg Ulm",
+                  "Ulm Maienweg"
+                ]
+              }
+            },
+            {
+              "id": "de_08421_1333",
+              "name": {
+                "value": "Torstraße",
+                "synonyms": [
+                  "Torstraße Ulm",
+                  "Ulm Torstraße"
+                ]
+              }
+            },
+            {
+              "id": "de_08421_1339",
+              "name": {
+                "value": "Am Roten Berg",
+                "synonyms": [
+                  "Am Roten Berg Ulm",
+                  "Ulm Am Roten Berg"
+                ]
+              }
+            },
+            {
+              "id": "de_08421_1340",
+              "name": {
+                "value": "Riedwiesenweg",
+                "synonyms": [
+                  "Riedwiesenweg Ulm",
+                  "Ulm Riedwiesenweg"
+                ]
+              }
+            },
+            {
+              "id": "de_08421_1341",
+              "name": {
+                "value": "St.-Jakob-Straße",
+                "synonyms": [
+                  "Sankt Jakob Straße",
+                  "Sankt Jakob Straße Ulm",
+                  "St.-Jakob-Straße Ulm",
+                  "Ulm Sankt Jakob Straße",
+                  "Ulm St.-Jakob-Straße"
+                ]
+              }
+            },
+            {
+              "id": "de_08421_1342",
+              "name": {
+                "value": "Clarissenstraße",
+                "synonyms": [
+                  "Clarissenstraße Ulm",
+                  "Ulm Clarissenstraße"
+                ]
+              }
+            },
+            {
+              "id": "de_08421_1343",
+              "name": {
+                "value": "Sportzentrum TSG",
+                "synonyms": [
+                  "Sportzentrum TSG Ulm",
+                  "Ulm Sportzentrum TSG"
+                ]
+              }
+            },
+            {
+              "id": "de_08421_1345",
+              "name": {
+                "value": "Fünf-Bäume-Weg",
+                "synonyms": [
+                  "Fünf Bäume Weg",
+                  "Fünf Bäume Weg Ulm",
+                  "Fünf-Bäume-Weg Ulm",
+                  "Ulm Fünf Bäume Weg",
+                  "Ulm Fünf-Bäume-Weg"
+                ]
+              }
+            },
+            {
+              "id": "de_08421_1346",
+              "name": {
+                "value": "Franz-Wiedemeier-Straße",
+                "synonyms": [
+                  "Franz Wiedemeier Straße",
+                  "Franz Wiedemeier Straße Ulm",
+                  "Franz-Wiedemeier-Straße Ulm",
+                  "Ulm Franz Wiedemeier Straße",
+                  "Ulm Franz-Wiedemeier-Straße"
+                ]
+              }
+            },
+            {
+              "id": "de_08421_1349",
+              "name": {
+                "value": "Jägerstraße",
+                "synonyms": [
+                  "Jägerstraße Ulm",
+                  "Ulm Jägerstraße"
+                ]
+              }
+            },
+            {
+              "id": "de_08421_1350",
+              "name": {
+                "value": "Ehinger Tor",
+                "synonyms": [
+                  "Ehinger Tor Ulm",
+                  "Ulm Ehinger Tor"
+                ]
+              }
+            },
+            {
+              "id": "de_08421_1351",
+              "name": {
+                "value": "Blücherstraße",
+                "synonyms": [
+                  "Blücherstraße Ulm",
+                  "Ulm Blücherstraße"
+                ]
+              }
+            },
+            {
+              "id": "de_08421_1352",
+              "name": {
+                "value": "Theodor-Heuss-Platz",
+                "synonyms": [
+                  "Theodor Heuss Platz",
+                  "Theodor Heuss Platz Ulm",
+                  "Theodor-Heuss-Platz Ulm",
+                  "Ulm Theodor Heuss Platz",
+                  "Ulm Theodor-Heuss-Platz"
+                ]
+              }
+            },
+            {
+              "id": "de_08421_1353",
+              "name": {
+                "value": "Magirusstraße",
+                "synonyms": [
+                  "Magirusstraße Ulm",
+                  "Ulm Magirusstraße"
+                ]
+              }
+            },
+            {
+              "id": "de_08421_1354",
+              "name": {
+                "value": "Blautal-Center",
+                "synonyms": [
+                  "Blautal Center",
+                  "Blautal Center Ulm",
+                  "Blautal-Center Ulm",
+                  "Ulm Blautal Center",
+                  "Ulm Blautal-Center"
+                ]
+              }
+            },
+            {
+              "id": "de_08421_1359",
+              "name": {
+                "value": "Haßlerstraße",
+                "synonyms": [
+                  "Haßlerstraße Ulm",
+                  "Ulm Haßlerstraße"
+                ]
+              }
+            },
+            {
+              "id": "de_08421_1360",
+              "name": {
+                "value": "Römerplatz",
+                "synonyms": [
+                  "Römerplatz Ulm",
+                  "Ulm Römerplatz"
+                ]
+              }
+            },
+            {
+              "id": "de_08421_1361",
+              "name": {
+                "value": "Martin-Luther-Kirche",
+                "synonyms": [
+                  "Martin Luther Kirche",
+                  "Martin Luther Kirche Ulm",
+                  "Martin-Luther-Kirche Ulm",
+                  "Ulm Martin Luther Kirche",
+                  "Ulm Martin-Luther-Kirche"
+                ]
+              }
+            },
+            {
+              "id": "de_08421_1362",
+              "name": {
+                "value": "St.-Elisabeth-Kirche",
+                "synonyms": [
+                  "Sankt Elisabeth Kirche",
+                  "Sankt Elisabeth Kirche Ulm",
+                  "St.-Elisabeth-Kirche Ulm",
+                  "Ulm Sankt Elisabeth Kirche",
+                  "Ulm St.-Elisabeth-Kirche"
+                ]
+              }
+            },
+            {
+              "id": "de_08421_1364",
+              "name": {
+                "value": "Ulm Einstein-/Magirusstraße",
+                "synonyms": [
+                  "Einstein Magirusstraße",
+                  "Einstein-/Magirusstraße",
+                  "Ulm Einstein Magirusstraße"
+                ]
+              }
+            },
+            {
+              "id": "de_08421_1366",
+              "name": {
+                "value": "Beim B'scheid",
+                "synonyms": [
+                  "Beim B'scheid Ulm",
+                  "Ulm Beim B'scheid"
+                ]
+              }
+            },
+            {
+              "id": "de_08421_1367",
+              "name": {
+                "value": "Auf der Gölde",
+                "synonyms": [
+                  "Auf der Gölde Ulm",
+                  "Ulm Auf der Gölde"
+                ]
+              }
+            },
+            {
+              "id": "de_08421_1380",
+              "name": {
+                "value": "Saarlandstraße",
+                "synonyms": [
+                  "Saarlandstraße Ulm",
+                  "Ulm Saarlandstraße"
+                ]
+              }
+            },
+            {
+              "id": "de_08421_1383",
+              "name": {
+                "value": "Gewerbeschulen Königstraße",
+                "synonyms": [
+                  "Gewerbeschulen Königstraße Ulm",
+                  "Ulm Gewerbeschulen Königstraße"
+                ]
+              }
+            },
+            {
+              "id": "de_08421_1390",
+              "name": {
+                "value": "Schulzentrum Kuhberg",
+                "synonyms": [
+                  "Kuhberg Schulzentrum",
+                  "Schulzentrum Kuhberg Ulm",
+                  "Ulm Schulzentrum Kuhberg"
+                ]
+              }
+            },
+            {
+              "id": "de_08421_1391",
+              "name": {
+                "value": "Oberer Kuhberg",
+                "synonyms": [
+                  "Oberer Kuhberg Ulm",
+                  "Ulm Oberer Kuhberg"
+                ]
+              }
+            },
+            {
+              "id": "de_08421_1393",
+              "name": {
+                "value": "Grimmelfinger Weg",
+                "synonyms": [
+                  "Grimmelfinger Weg Ulm",
+                  "Ulm Grimmelfinger Weg"
+                ]
+              }
+            },
+            {
+              "id": "de_08421_1395",
+              "name": {
+                "value": "Barbaralinde",
+                "synonyms": [
+                  "Barbaralinde Ulm",
+                  "Ulm Barbaralinde"
+                ]
+              }
+            },
+            {
+              "id": "de_08421_1396",
+              "name": {
+                "value": "Lindenhöhe",
+                "synonyms": [
+                  "Lindenhöhe Ulm",
+                  "Ulm Lindenhöhe"
+                ]
+              }
+            },
+            {
+              "id": "de_08421_1400",
+              "name": {
+                "value": "Rathausstraße",
+                "synonyms": [
+                  "Rathausstraße Ulm",
+                  "Ulm Rathausstraße"
+                ]
+              }
+            },
+            {
+              "id": "de_08421_1401",
+              "name": {
+                "value": "Häberlinweg",
+                "synonyms": [
+                  "Häberlinweg Ulm",
+                  "Ulm Häberlinweg"
+                ]
+              }
+            },
+            {
+              "id": "de_08421_1403",
+              "name": {
+                "value": "Eisenbahnstraße",
+                "synonyms": [
+                  "Eisenbahnstraße Ulm",
+                  "Ulm Eisenbahnstraße"
+                ]
+              }
+            },
+            {
+              "id": "de_08421_1404",
+              "name": {
+                "value": "S-Bahnhalt Ulm-Donautal",
+                "synonyms": [
+                  "S Bahnhalt Ulm Donautal"
+                ]
+              }
+            },
+            {
+              "id": "de_08421_1411",
+              "name": {
+                "value": "Bahnübergang Einsingen",
+                "synonyms": [
+                  "Bahnübergang Einsingen Ulm",
+                  "Ulm Bahnübergang Einsingen"
+                ]
+              }
+            },
+            {
+              "id": "de_08421_1412",
+              "name": {
+                "value": "Ensostraße",
+                "synonyms": [
+                  "Ensostraße Ulm",
+                  "Ulm Ensostraße"
+                ]
+              }
+            },
+            {
+              "id": "de_08421_1413",
+              "name": {
+                "value": "Lachhaustraße",
+                "synonyms": [
+                  "Lachhaustraße Ulm",
+                  "Ulm Lachhaustraße"
+                ]
+              }
+            },
+            {
+              "id": "de_08421_1414",
+              "name": {
+                "value": "Kirche Einsingen",
+                "synonyms": [
+                  "Kirche Einsingen Ulm",
+                  "Ulm Kirche Einsingen"
+                ]
+              }
+            },
+            {
+              "id": "de_08421_1416",
+              "name": {
+                "value": "Hohe Steige",
+                "synonyms": [
+                  "Hohe Steige Ulm",
+                  "Ulm Hohe Steige"
+                ]
+              }
+            },
+            {
+              "id": "de_08421_1421",
+              "name": {
+                "value": "Ringinger Straße",
+                "synonyms": [
+                  "Ringinger Straße Ulm",
+                  "Ulm Ringinger Straße"
+                ]
+              }
+            },
+            {
+              "id": "de_08421_1422",
+              "name": {
+                "value": "Rathaus Eggingen",
+                "synonyms": [
+                  "Rathaus Eggingen Ulm",
+                  "Ulm Rathaus Eggingen"
+                ]
+              }
+            },
+            {
+              "id": "de_08421_1431",
+              "name": {
+                "value": "Allewind",
+                "synonyms": [
+                  "Allewind Ulm",
+                  "Ulm Allewind"
+                ]
+              }
+            },
+            {
+              "id": "de_08421_1432",
+              "name": {
+                "value": "Panoramastraße",
+                "synonyms": [
+                  "Panoramastraße Ulm",
+                  "Ulm Panoramastraße"
+                ]
+              }
+            },
+            {
+              "id": "de_08421_1433",
+              "name": {
+                "value": "Waldstraße",
+                "synonyms": [
+                  "Ulm Waldstraße",
+                  "Waldstraße Ulm"
+                ]
+              }
+            },
+            {
+              "id": "de_08421_1451",
+              "name": {
+                "value": "Kirche Harthausen",
+                "synonyms": [
+                  "Kirche Harthausen Ulm",
+                  "Ulm Kirche Harthausen"
+                ]
+              }
+            },
+            {
+              "id": "de_08421_1452",
+              "name": {
+                "value": "Schönstatt-Kapelle",
+                "synonyms": [
+                  "Schönstatt Kapelle",
+                  "Schönstatt Kapelle Ulm",
+                  "Schönstatt-Kapelle Ulm",
+                  "Ulm Schönstatt Kapelle",
+                  "Ulm Schönstatt-Kapelle"
+                ]
+              }
+            },
+            {
+              "id": "de_08421_1453",
+              "name": {
+                "value": "Harthauser Straße",
+                "synonyms": [
+                  "Harthauser Straße Ulm",
+                  "Ulm Harthauser Straße"
+                ]
+              }
+            },
+            {
+              "id": "de_08421_1500",
+              "name": {
+                "value": "Steinbeisstraße",
+                "synonyms": [
+                  "Steinbeisstraße Ulm",
+                  "Ulm Steinbeisstraße"
+                ]
+              }
+            },
+            {
+              "id": "de_08421_1501",
+              "name": {
+                "value": "Liststraße",
+                "synonyms": [
+                  "Liststraße Ulm",
+                  "Ulm Liststraße"
+                ]
+              }
+            },
+            {
+              "id": "de_08421_1502",
+              "name": {
+                "value": "Daimlerstraße",
+                "synonyms": [
+                  "Daimlerstraße Ulm",
+                  "Ulm Daimlerstraße"
+                ]
+              }
+            },
+            {
+              "id": "de_08421_1503",
+              "name": {
+                "value": "Heuweg",
+                "synonyms": [
+                  "Heuweg Ulm",
+                  "Ulm Heuweg"
+                ]
+              }
+            },
+            {
+              "id": "de_08421_1504",
+              "name": {
+                "value": "Maybachstraße",
+                "synonyms": [
+                  "Maybachstraße Ulm",
+                  "Ulm Maybachstraße"
+                ]
+              }
+            },
+            {
+              "id": "de_08421_1505",
+              "name": {
+                "value": "Dornierstraße",
+                "synonyms": [
+                  "Dornierstraße Ulm",
+                  "Ulm Dornierstraße"
+                ]
+              }
+            },
+            {
+              "id": "de_08421_1507",
+              "name": {
+                "value": "Boschstraße",
+                "synonyms": [
+                  "Boschstraße Ulm",
+                  "Ulm Boschstraße"
+                ]
+              }
+            },
+            {
+              "id": "de_08421_1528",
+              "name": {
+                "value": "Hans-Reyhing-Weg",
+                "synonyms": [
+                  "Hans Reyhing Weg",
+                  "Hans Reyhing Weg Ulm",
+                  "Hans-Reyhing-Weg Ulm",
+                  "Ulm Hans Reyhing Weg",
+                  "Ulm Hans-Reyhing-Weg"
+                ]
+              }
+            },
+            {
+              "id": "de_08421_1532",
+              "name": {
+                "value": "Siemensstraße",
+                "synonyms": [
+                  "Siemensstraße Ulm",
+                  "Ulm Siemensstraße"
+                ]
+              }
+            },
+            {
+              "id": "de_08421_1540",
+              "name": {
+                "value": "Donautal",
+                "synonyms": [
+                  "Donautal Ulm",
+                  "Ulm Donautal"
+                ]
+              }
+            },
+            {
+              "id": "de_08421_1549",
+              "name": {
+                "value": "Graf-Arco-Straße",
+                "synonyms": [
+                  "Graf Arco Straße",
+                  "Graf Arco Straße Ulm",
+                  "Graf-Arco-Straße Ulm",
+                  "Ulm Graf Arco Straße",
+                  "Ulm Graf-Arco-Straße"
+                ]
+              }
+            },
+            {
+              "id": "de_08421_1554",
+              "name": {
+                "value": "Ernst-Abbe-Straße",
+                "synonyms": [
+                  "Ernst Abbe Straße",
+                  "Ernst Abbe Straße Ulm",
+                  "Ernst-Abbe-Straße Ulm",
+                  "Ulm Ernst Abbe Straße",
+                  "Ulm Ernst-Abbe-Straße"
+                ]
+              }
+            },
+            {
+              "id": "de_08421_1555",
+              "name": {
+                "value": "Hans-Lorenser-Straße",
+                "synonyms": [
+                  "Hans Lorenser Straße",
+                  "Hans Lorenser Straße Ulm",
+                  "Hans-Lorenser-Straße Ulm",
+                  "Ulm Hans Lorenser Straße",
+                  "Ulm Hans-Lorenser-Straße"
+                ]
+              }
+            },
+            {
+              "id": "de_08421_1586",
+              "name": {
+                "value": "Nicolaus-Otto-Straße",
+                "synonyms": [
+                  "Nicolaus Otto Straße",
+                  "Nicolaus Otto Straße Ulm",
+                  "Nicolaus-Otto-Straße Ulm",
+                  "Ulm Nicolaus Otto Straße",
+                  "Ulm Nicolaus-Otto-Straße"
+                ]
+              }
+            },
+            {
+              "id": "de_08421_1590",
+              "name": {
+                "value": "Kastbrücke",
+                "synonyms": [
+                  "Kastbrücke Ulm",
+                  "Ulm Kastbrücke"
+                ]
+              }
+            },
+            {
+              "id": "de_08421_1594",
+              "name": {
+                "value": "Lichternsee",
+                "synonyms": [
+                  "Lichternsee Ulm",
+                  "Ulm Lichternsee"
+                ]
+              }
+            },
+            {
+              "id": "de_08421_1600",
+              "name": {
+                "value": "Kloster Wiblingen",
+                "synonyms": [
+                  "Kloster Wiblingen Ulm",
+                  "Ulm Kloster Wiblingen"
+                ]
+              }
+            },
+            {
+              "id": "de_08421_1601",
+              "name": {
+                "value": "Oberer Wirt",
+                "synonyms": [
+                  "Oberer Wirt Ulm",
+                  "Ulm Oberer Wirt"
+                ]
+              }
+            },
+            {
+              "id": "de_08421_1602",
+              "name": {
+                "value": "Friedhof Wiblingen",
+                "synonyms": [
+                  "Friedhof Wiblingen Ulm",
+                  "Ulm Friedhof Wiblingen"
+                ]
+              }
+            },
+            {
+              "id": "de_08421_1603",
+              "name": {
+                "value": "Ulm Meersburger Straße",
+                "synonyms": [
+                  "Meersburger Straße"
+                ]
+              }
+            },
+            {
+              "id": "de_08421_1605",
+              "name": {
+                "value": "Kapelle Wiblingen",
+                "synonyms": [
+                  "Kapelle",
+                  "Kapelle Wiblingen Ulm",
+                  "Ulm Kapelle Wiblingen"
+                ]
+              }
+            },
+            {
+              "id": "de_08421_1608",
+              "name": {
+                "value": "Ostermahdweg",
+                "synonyms": [
+                  "Ostermahdweg Ulm",
+                  "Ulm Ostermahdweg"
+                ]
+              }
+            },
+            {
+              "id": "de_08421_1620",
+              "name": {
+                "value": "Erenlauh",
+                "synonyms": [
+                  "Erenlauh Ulm",
+                  "Ulm Erenlauh"
+                ]
+              }
+            },
+            {
+              "id": "de_08421_1621",
+              "name": {
+                "value": "Fischerhauser Weg",
+                "synonyms": [
+                  "Fischerhauser Weg Ulm",
+                  "Ulm Fischerhauser Weg"
+                ]
+              }
+            },
+            {
+              "id": "de_08421_1631",
+              "name": {
+                "value": "St.-Gallener-Straße",
+                "synonyms": [
+                  "Sankt Gallener Straße",
+                  "Sankt Gallener Straße Ulm",
+                  "St.-Gallener-Straße Ulm",
+                  "Ulm Sankt Gallener Straße",
+                  "Ulm St.-Gallener-Straße"
+                ]
+              }
+            },
+            {
+              "id": "de_08421_1632",
+              "name": {
+                "value": "Kemptener Straße",
+                "synonyms": [
+                  "Kemptener Straße Ulm",
+                  "Ulm Kemptener Straße"
+                ]
+              }
+            },
+            {
+              "id": "de_08421_1633",
+              "name": {
+                "value": "Saulgauer Straße",
+                "synonyms": [
+                  "Saulgauer Straße Ulm",
+                  "Ulm Saulgauer Straße"
+                ]
+              }
+            },
+            {
+              "id": "de_08421_1634",
+              "name": {
+                "value": "Tannenplatz Zentrum",
+                "synonyms": [
+                  "Tannenplatz Zentrum Ulm",
+                  "Ulm Tannenplatz Zentrum"
+                ]
+              }
+            },
+            {
+              "id": "de_08421_1635",
+              "name": {
+                "value": "Reutlinger Straße",
+                "synonyms": [
+                  "Reutlinger Straße Ulm",
+                  "Ulm Reutlinger Straße"
+                ]
+              }
+            },
+            {
+              "id": "de_08421_1636",
+              "name": {
+                "value": "Schulzentrum Wiblingen",
+                "synonyms": [
+                  "Schulzentrum Wiblingen Ulm",
+                  "Ulm Schulzentrum Wiblingen"
+                ]
+              }
+            },
+            {
+              "id": "de_08421_1651",
+              "name": {
+                "value": "Zollbrücke",
+                "synonyms": [
+                  "Ulm Zollbrücke",
+                  "Zollbrücke Ulm"
+                ]
+              }
+            },
+            {
+              "id": "de_08421_1652",
+              "name": {
+                "value": "Hoher Berg",
+                "synonyms": [
+                  "Hoher Berg Ulm",
+                  "Ulm Hoher Berg"
+                ]
+              }
+            },
+            {
+              "id": "de_08421_1653",
+              "name": {
+                "value": "Riedlenstraße",
+                "synonyms": [
+                  "Riedlenstraße Ulm",
+                  "Ulm Riedlenstraße"
+                ]
+              }
+            },
+            {
+              "id": "de_08421_1654",
+              "name": {
+                "value": "Wollgrasweg",
+                "synonyms": [
+                  "Ulm Wollgrasweg",
+                  "Wollgrasweg Ulm"
+                ]
+              }
+            },
+            {
+              "id": "de_08421_1655",
+              "name": {
+                "value": "Am Hohen Rain",
+                "synonyms": [
+                  "Am Hohen Rain Ulm",
+                  "Ulm Am Hohen Rain"
+                ]
+              }
+            },
+            {
+              "id": "de_08421_1656",
+              "name": {
+                "value": "Halde",
+                "synonyms": [
+                  "Halde Ulm",
+                  "Ulm Halde"
+                ]
+              }
+            },
+            {
+              "id": "de_08421_1671",
+              "name": {
+                "value": "Wasserturm",
+                "synonyms": [
+                  "Ulm Wasserturm",
+                  "Wasserturm Ulm"
+                ]
+              }
+            },
+            {
+              "id": "de_08421_1672",
+              "name": {
+                "value": "Illerkirchberger Straße",
+                "synonyms": [
+                  "Illerkirchberger Straße Ulm",
+                  "Ulm Illerkirchberger Straße"
+                ]
+              }
+            },
+            {
+              "id": "de_08421_1673",
+              "name": {
+                "value": "Am Kraftwerk",
+                "synonyms": [
+                  "Am Kraftwerk Ulm",
+                  "Ulm Am Kraftwerk"
+                ]
+              }
+            },
+            {
+              "id": "de_08421_1676",
+              "name": {
+                "value": "Beim Brückle",
+                "synonyms": [
+                  "Beim Brückle Ulm",
+                  "Ulm Beim Brückle"
+                ]
+              }
+            },
+            {
+              "id": "de_08421_1692",
+              "name": {
+                "value": "Rathaus Unterweiler",
+                "synonyms": [
+                  "Rathaus Unterweiler Ulm",
+                  "Ulm Rathaus Unterweiler"
+                ]
+              }
+            },
+            {
+              "id": "de_08421_1693",
+              "name": {
+                "value": "Breite Ost",
+                "synonyms": [
+                  "Breite Ost Ulm",
+                  "Ulm Breite Ost"
+                ]
+              }
+            },
+            {
+              "id": "de_08421_1694",
+              "name": {
+                "value": "Hartstraße",
+                "synonyms": [
+                  "Hartstraße Ulm",
+                  "Ulm Hartstraße"
+                ]
+              }
+            },
+            {
+              "id": "de_08425_3672",
+              "name": {
+                "value": "Kirche Dellmensingen",
+                "synonyms": [
+                  "Dellmensingen Kirche",
+                  "Kirche"
+                ]
+              }
+            },
+            {
+              "id": "de_08425_3673",
+              "name": {
+                "value": "Lange Straße",
+                "synonyms": [
+                  "Dellmensingen Lange Straße",
+                  "Lange Straße Dellmensingen"
+                ]
+              }
+            },
+            {
+              "id": "de_08425_3675",
+              "name": {
+                "value": "Ulmer Straße",
+                "synonyms": [
+                  "Dellmensingen Ulmer Straße",
+                  "Ulmer Straße Dellmensingen"
+                ]
+              }
+            },
+            {
+              "id": "de_08425_3676",
+              "name": {
+                "value": "Hirsch",
+                "synonyms": [
+                  "Dellmensingen Hirsch",
+                  "Hirsch Dellmensingen"
+                ]
+              }
+            },
+            {
+              "id": "de_08425_3677",
+              "name": {
+                "value": "Schule",
+                "synonyms": [
+                  "Dellmensingen Schule",
+                  "Schule Dellmensingen"
+                ]
+              }
+            },
+            {
+              "id": "de_08425_3678",
+              "name": {
+                "value": "Ulmer Straße 7",
+                "synonyms": [
+                  "Dellmensingen Ulmer Straße 7",
+                  "Ulmer Straße 7 Dellmensingen"
+                ]
+              }
+            },
+            {
+              "id": "de_09775_1700",
+              "name": {
+                "value": "ZUP",
+                "synonyms": [
+                  "Neu Ulm ZUP",
+                  "Neu-Ulm ZUP",
+                  "ZUP Neu Ulm",
+                  "ZUP Neu-Ulm"
+                ]
+              }
+            },
+            {
+              "id": "de_09775_1701",
+              "name": {
+                "value": "Adenauerbrücke",
+                "synonyms": [
+                  "Adenauerbrücke Neu Ulm",
+                  "Adenauerbrücke Neu-Ulm",
+                  "Neu Ulm Adenauerbrücke",
+                  "Neu-Ulm Adenauerbrücke"
+                ]
+              }
+            },
+            {
+              "id": "de_09775_1702",
+              "name": {
+                "value": "Donaubad",
+                "synonyms": [
+                  "Donaubad Neu Ulm",
+                  "Donaubad Neu-Ulm",
+                  "Neu Ulm Donaubad",
+                  "Neu-Ulm Donaubad"
+                ]
+              }
+            },
+            {
+              "id": "de_09775_1703",
+              "name": {
+                "value": "Jakobsruhe",
+                "synonyms": [
+                  "Jakobsruhe Neu Ulm",
+                  "Jakobsruhe Neu-Ulm",
+                  "Neu Ulm Jakobsruhe",
+                  "Neu-Ulm Jakobsruhe"
+                ]
+              }
+            },
+            {
+              "id": "de_09775_1704",
+              "name": {
+                "value": "Illerbrücke",
+                "synonyms": [
+                  "Illerbrücke Neu Ulm",
+                  "Illerbrücke Neu-Ulm",
+                  "Neu Ulm Illerbrücke",
+                  "Neu-Ulm Illerbrücke"
+                ]
+              }
+            },
+            {
+              "id": "de_09775_1705",
+              "name": {
+                "value": "Amtsgericht",
+                "synonyms": [
+                  "Amtsgericht Neu Ulm",
+                  "Amtsgericht Neu-Ulm",
+                  "Neu Ulm Amtsgericht",
+                  "Neu-Ulm Amtsgericht"
+                ]
+              }
+            },
+            {
+              "id": "de_09775_1706",
+              "name": {
+                "value": "Schützenstraße",
+                "synonyms": [
+                  "Neu Ulm Schützenstraße",
+                  "Neu-Ulm Schützenstraße",
+                  "Schützenstraße Neu Ulm",
+                  "Schützenstraße Neu-Ulm"
+                ]
+              }
+            },
+            {
+              "id": "de_09775_1707",
+              "name": {
+                "value": "Donaucenter",
+                "synonyms": [
+                  "Donaucenter Neu Ulm",
+                  "Donaucenter Neu-Ulm",
+                  "Neu Ulm Donaucenter",
+                  "Neu-Ulm Donaucenter"
+                ]
+              }
+            },
+            {
+              "id": "de_09775_1708",
+              "name": {
+                "value": "Petrusplatz",
+                "synonyms": [
+                  "Neu Ulm Petrusplatz",
+                  "Neu-Ulm Petrusplatz",
+                  "Petrusplatz Neu Ulm",
+                  "Petrusplatz Neu-Ulm"
+                ]
+              }
+            },
+            {
+              "id": "de_09775_1709",
+              "name": {
+                "value": "Maximilianstraße",
+                "synonyms": [
+                  "Maximilianstraße Neu Ulm",
+                  "Maximilianstraße Neu-Ulm",
+                  "Neu Ulm Maximilianstraße",
+                  "Neu-Ulm Maximilianstraße"
+                ]
+              }
+            },
+            {
+              "id": "de_09775_1710",
+              "name": {
+                "value": "Neu-Ulm Rathaus",
+                "synonyms": [
+                  "Neu Ulm Rathaus",
+                  "Rathaus",
+                  "Rathaus Neu Ulm",
+                  "Rathaus Neu-Ulm"
+                ]
+              }
+            },
+            {
+              "id": "de_09775_1711",
+              "name": {
+                "value": "Bahnhof Neu-Ulm",
+                "synonyms": [
+                  "Bahnhof",
+                  "Bahnhof Neu Ulm"
+                ]
+              }
+            },
+            {
+              "id": "de_09775_1712",
+              "name": {
+                "value": "Heiner-Metzger-Platz",
+                "synonyms": [
+                  "Heiner Metzger Platz",
+                  "Heiner Metzger Platz Neu Ulm",
+                  "Heiner-Metzger-Platz Neu-Ulm",
+                  "Neu Ulm Heiner Metzger Platz",
+                  "Neu-Ulm Heiner-Metzger-Platz"
+                ]
+              }
+            },
+            {
+              "id": "de_09775_1713",
+              "name": {
+                "value": "Augsburger Tor",
+                "synonyms": [
+                  "Augsburger Tor Neu Ulm",
+                  "Augsburger Tor Neu-Ulm",
+                  "Neu Ulm Augsburger Tor",
+                  "Neu-Ulm Augsburger Tor"
+                ]
+              }
+            },
+            {
+              "id": "de_09775_1714",
+              "name": {
+                "value": "Kasernstraße",
+                "synonyms": [
+                  "Kasernstraße Neu Ulm",
+                  "Kasernstraße Neu-Ulm",
+                  "Neu Ulm Kasernstraße",
+                  "Neu-Ulm Kasernstraße"
+                ]
+              }
+            },
+            {
+              "id": "de_09775_1717",
+              "name": {
+                "value": "Glacisstraße",
+                "synonyms": [
+                  "Gabelsbergerstraße",
+                  "Glacisstraße Neu Ulm",
+                  "Glacisstraße Neu-Ulm",
+                  "Neu Ulm Glacisstraße",
+                  "Neu-Ulm Glacisstraße"
+                ]
+              }
+            },
+            {
+              "id": "de_09775_1718",
+              "name": {
+                "value": "Hallenbad",
+                "synonyms": [
+                  "Hallenbad Neu Ulm",
+                  "Hallenbad Neu-Ulm",
+                  "Neu Ulm Hallenbad",
+                  "Neu-Ulm Hallenbad"
+                ]
+              }
+            },
+            {
+              "id": "de_09775_1720",
+              "name": {
+                "value": "Friedhof Neu-Ulm",
+                "synonyms": [
+                  "Friedhof",
+                  "Friedhof Neu Ulm"
+                ]
+              }
+            },
+            {
+              "id": "de_09775_1722",
+              "name": {
+                "value": "Neu-Ulm Wiblinger Steig",
+                "synonyms": [
+                  "Filchnerstraße",
+                  "Neu Ulm Wiblinger Steig",
+                  "Wiblinger Steig"
+                ]
+              }
+            },
+            {
+              "id": "de_09775_1723",
+              "name": {
+                "value": "Gartenstraße",
+                "synonyms": [
+                  "Gartenstraße Neu Ulm",
+                  "Gartenstraße Neu-Ulm",
+                  "Neu Ulm Gartenstraße",
+                  "Neu-Ulm Gartenstraße"
+                ]
+              }
+            },
+            {
+              "id": "de_09775_1724",
+              "name": {
+                "value": "Memminger Straße",
+                "synonyms": [
+                  "Memminger Straße Neu Ulm",
+                  "Memminger Straße Neu-Ulm",
+                  "Neu Ulm Memminger Straße",
+                  "Neu-Ulm Memminger Straße"
+                ]
+              }
+            },
+            {
+              "id": "de_09775_1725",
+              "name": {
+                "value": "Edisoncenter",
+                "synonyms": [
+                  "Edisoncenter Neu Ulm",
+                  "Edisoncenter Neu-Ulm",
+                  "Neu Ulm Edisoncenter",
+                  "Neu-Ulm Edisoncenter"
+                ]
+              }
+            },
+            {
+              "id": "de_09775_1726",
+              "name": {
+                "value": "Realschule Neu-Ulm",
+                "synonyms": [
+                  "Real Hauptschule",
+                  "Real-/Hauptschule",
+                  "Realschule",
+                  "Realschule Neu Ulm"
+                ]
+              }
+            },
+            {
+              "id": "de_09775_1727",
+              "name": {
+                "value": "Wiley Süd",
+                "synonyms": [
+                  "Neu Ulm Wiley Süd",
+                  "Neu-Ulm Wiley Süd",
+                  "Wiley Süd Neu Ulm",
+                  "Wiley Süd Neu-Ulm"
+                ]
+              }
+            },
+            {
+              "id": "de_09775_1729",
+              "name": {
+                "value": "Meininger Allee",
+                "synonyms": [
+                  "Meininger Allee Neu Ulm",
+                  "Meininger Allee Neu-Ulm",
+                  "Neu Ulm Meininger Allee",
+                  "Neu-Ulm Meininger Allee"
+                ]
+              }
+            },
+            {
+              "id": "de_09775_1731",
+              "name": {
+                "value": "Steubenstraße",
+                "synonyms": [
+                  "Neu Ulm Steubenstraße",
+                  "Neu-Ulm Steubenstraße",
+                  "Steubenstraße Neu Ulm",
+                  "Steubenstraße Neu-Ulm"
+                ]
+              }
+            },
+            {
+              "id": "de_09775_1732",
+              "name": {
+                "value": "Escheugraben",
+                "synonyms": [
+                  "Escheugraben Neu Ulm",
+                  "Escheugraben Neu-Ulm",
+                  "Neu Ulm Escheugraben",
+                  "Neu-Ulm Escheugraben"
+                ]
+              }
+            },
+            {
+              "id": "de_09775_1733",
+              "name": {
+                "value": "Riedstraße",
+                "synonyms": [
+                  "Neu Ulm Riedstraße",
+                  "Neu-Ulm Riedstraße",
+                  "Riedstraße Neu Ulm",
+                  "Riedstraße Neu-Ulm"
+                ]
+              }
+            },
+            {
+              "id": "de_09775_1734",
+              "name": {
+                "value": "Bradleystraße",
+                "synonyms": [
+                  "Bradleystraße Neu Ulm",
+                  "Bradleystraße Neu-Ulm",
+                  "Neu Ulm Bradleystraße",
+                  "Neu-Ulm Bradleystraße"
+                ]
+              }
+            },
+            {
+              "id": "de_09775_1735",
+              "name": {
+                "value": "Grethe-Weiser-Straße",
+                "synonyms": [
+                  "Grethe Weiser Straße",
+                  "Grethe Weiser Straße Neu Ulm",
+                  "Grethe-Weiser-Straße Neu-Ulm",
+                  "Neu Ulm Grethe Weiser Straße",
+                  "Neu-Ulm Grethe-Weiser-Straße"
+                ]
+              }
+            },
+            {
+              "id": "de_09775_1736",
+              "name": {
+                "value": "Neu-Ulm Wiley Club",
+                "synonyms": [
+                  "Neu Ulm Wiley Club",
+                  "Wiley Club"
+                ]
+              }
+            },
+            {
+              "id": "de_09775_1737",
+              "name": {
+                "value": "Landratsamt",
+                "synonyms": [
+                  "Landratsamt Neu Ulm",
+                  "Landratsamt Neu-Ulm",
+                  "Neu Ulm Landratsamt",
+                  "Neu-Ulm Landratsamt"
+                ]
+              }
+            },
+            {
+              "id": "de_09775_1738",
+              "name": {
+                "value": "Lessinggymnasium",
+                "synonyms": [
+                  "Glacisstraße",
+                  "Lessinggymnasium Neu Ulm",
+                  "Lessinggymnasium Neu-Ulm",
+                  "Neu Ulm Lessinggymnasium",
+                  "Neu-Ulm Lessinggymnasium"
+                ]
+              }
+            },
+            {
+              "id": "de_09775_1739",
+              "name": {
+                "value": "Neu-Ulm Donauklinik",
+                "synonyms": [
+                  "Donauklinik",
+                  "Neu Ulm Donauklinik"
+                ]
+              }
+            },
+            {
+              "id": "de_09775_1741",
+              "name": {
+                "value": "Fachoberschule",
+                "synonyms": [
+                  "Fachoberschule Neu Ulm",
+                  "Fachoberschule Neu-Ulm",
+                  "Neu Ulm Fachoberschule",
+                  "Neu-Ulm Fachoberschule"
+                ]
+              }
+            },
+            {
+              "id": "de_09775_1743",
+              "name": {
+                "value": "Hochschule Neu-Ulm",
+                "synonyms": [
+                  "Hochschule",
+                  "Hochschule Neu Ulm"
+                ]
+              }
+            },
+            {
+              "id": "de_09775_1744",
+              "name": {
+                "value": "Neu-Ulm Washingtonallee",
+                "synonyms": [
+                  "Neu Ulm Washingtonallee",
+                  "Washingtonallee"
+                ]
+              }
+            },
+            {
+              "id": "de_09775_1745",
+              "name": {
+                "value": "Arena",
+                "synonyms": [
+                  "Arena Neu Ulm",
+                  "Arena Neu-Ulm",
+                  "Neu Ulm Arena",
+                  "Neu-Ulm Arena"
+                ]
+              }
+            },
+            {
+              "id": "de_09775_1746",
+              "name": {
+                "value": "Kantstraße",
+                "synonyms": [
+                  "Humboldtstraße",
+                  "Kantstraße Neu Ulm",
+                  "Kantstraße Neu-Ulm",
+                  "Neu Ulm Kantstraße",
+                  "Neu-Ulm Kantstraße"
+                ]
+              }
+            },
+            {
+              "id": "de_09775_1747",
+              "name": {
+                "value": "Neu-Ulm Wallstraße",
+                "synonyms": [
+                  "Neu Ulm Wallstraße",
+                  "Wallstraße"
+                ]
+              }
+            },
+            {
+              "id": "de_09775_1761",
+              "name": {
+                "value": "Breslauer Straße",
+                "synonyms": [
+                  "Breslauer Straße Neu Ulm",
+                  "Breslauer Straße Neu-Ulm",
+                  "Neu Ulm Breslauer Straße",
+                  "Neu-Ulm Breslauer Straße"
+                ]
+              }
+            },
+            {
+              "id": "de_09775_1762",
+              "name": {
+                "value": "Illerholzweg",
+                "synonyms": [
+                  "Illerholzweg Neu Ulm",
+                  "Illerholzweg Neu-Ulm",
+                  "Neu Ulm Illerholzweg",
+                  "Neu-Ulm Illerholzweg"
+                ]
+              }
+            },
+            {
+              "id": "de_09775_1765",
+              "name": {
+                "value": "Hasenweg",
+                "synonyms": [
+                  "Hasenweg Neu Ulm",
+                  "Hasenweg Neu-Ulm",
+                  "Neu Ulm Hasenweg",
+                  "Neu-Ulm Hasenweg"
+                ]
+              }
+            },
+            {
+              "id": "de_09775_1766",
+              "name": {
+                "value": "Katholische Kirche Ludwigsfeld",
+                "synonyms": [
+                  "Katholische Kirche",
+                  "Katholische Kirche Ludwigsfeld Neu Ulm",
+                  "Katholische Kirche Ludwigsfeld Neu-Ulm",
+                  "Neu Ulm Katholische Kirche Ludwigsfeld",
+                  "Neu-Ulm Katholische Kirche Ludwigsfeld"
+                ]
+              }
+            },
+            {
+              "id": "de_09775_1767",
+              "name": {
+                "value": "Allgäuer Straße",
+                "synonyms": [
+                  "Allgäuer Straße Neu Ulm",
+                  "Allgäuer Straße Neu-Ulm",
+                  "Neu Ulm Allgäuer Straße",
+                  "Neu-Ulm Allgäuer Straße"
+                ]
+              }
+            },
+            {
+              "id": "de_09775_1768",
+              "name": {
+                "value": "Hafnerweg",
+                "synonyms": [
+                  "Hafnerweg Neu Ulm",
+                  "Hafnerweg Neu-Ulm",
+                  "Neu Ulm Hafnerweg",
+                  "Neu-Ulm Hafnerweg"
+                ]
+              }
+            },
+            {
+              "id": "de_09775_1769",
+              "name": {
+                "value": "Reichenberger Straße",
+                "synonyms": [
+                  "Neu Ulm Reichenberger Straße",
+                  "Neu-Ulm Reichenberger Straße",
+                  "Reichenberger Straße Neu Ulm",
+                  "Reichenberger Straße Neu-Ulm"
+                ]
+              }
+            },
+            {
+              "id": "de_09775_1771",
+              "name": {
+                "value": "Oberfeld",
+                "synonyms": [
+                  "Neu Ulm Oberfeld",
+                  "Neu-Ulm Oberfeld",
+                  "Oberfeld Neu Ulm",
+                  "Oberfeld Neu-Ulm"
+                ]
+              }
+            },
+            {
+              "id": "de_09775_1772",
+              "name": {
+                "value": "Danziger Straße",
+                "synonyms": [
+                  "Danziger Straße Neu Ulm",
+                  "Danziger Straße Neu-Ulm",
+                  "Neu Ulm Danziger Straße",
+                  "Neu-Ulm Danziger Straße"
+                ]
+              }
+            },
+            {
+              "id": "de_09775_1781",
+              "name": {
+                "value": "Bahnhof Gerlenhofen",
+                "synonyms": [
+                  "Bahnhof Gerlenhofen Neu Ulm",
+                  "Bahnhof Gerlenhofen Neu-Ulm",
+                  "Neu Ulm Bahnhof Gerlenhofen",
+                  "Neu-Ulm Bahnhof Gerlenhofen",
+                  "S Bahnhalt Gerlenhofen",
+                  "S-Bahnhalt Gerlenhofen"
+                ]
+              }
+            },
+            {
+              "id": "de_09775_1808",
+              "name": {
+                "value": "Teile-Center",
+                "synonyms": [
+                  "Neu Ulm Teile Center",
+                  "Neu-Ulm Teile-Center",
+                  "Schwaighofen",
+                  "Teile Center",
+                  "Teile Center Neu Ulm",
+                  "Teile-Center Neu-Ulm"
+                ]
+              }
+            },
+            {
+              "id": "de_09775_1821",
+              "name": {
+                "value": "Auweg/Marbacher Straße",
+                "synonyms": [
+                  "Auweg Marbacher Straße",
+                  "Auweg Marbacher Straße Neu Ulm",
+                  "Auweg/Marbacher Straße Neu-Ulm",
+                  "Marbacher Straße",
+                  "Neu Ulm Auweg Marbacher Straße",
+                  "Neu-Ulm Auweg/Marbacher Straße"
+                ]
+              }
+            },
+            {
+              "id": "de_09775_1823",
+              "name": {
+                "value": "Schule Reutti",
+                "synonyms": [
+                  "Neu Ulm Schule Reutti",
+                  "Neu-Ulm Schule Reutti",
+                  "Pfarrer Meier Weg",
+                  "Pfarrer-Meier-Weg",
+                  "Schule Reutti Neu Ulm",
+                  "Schule Reutti Neu-Ulm"
+                ]
+              }
+            },
+            {
+              "id": "de_09775_1824",
+              "name": {
+                "value": "Pfarrer-Meier-Weg",
+                "synonyms": [
+                  "Jedelhauser Straße",
+                  "Neu Ulm Pfarrer Meier Weg",
+                  "Neu-Ulm Pfarrer-Meier-Weg",
+                  "Pfarrer Meier Weg",
+                  "Pfarrer Meier Weg Neu Ulm",
+                  "Pfarrer-Meier-Weg Neu-Ulm"
+                ]
+              }
+            },
+            {
+              "id": "de_09775_1831",
+              "name": {
+                "value": "Mühleweg",
+                "synonyms": [
+                  "Mühleweg Neu Ulm",
+                  "Mühleweg Neu-Ulm",
+                  "Neu Ulm Mühleweg",
+                  "Neu-Ulm Mühleweg"
+                ]
+              }
+            },
+            {
+              "id": "de_09775_1832",
+              "name": {
+                "value": "Erlenäckerstraße",
+                "synonyms": [
+                  "Erlenäckerstraße Neu Ulm",
+                  "Erlenäckerstraße Neu-Ulm",
+                  "Neu Ulm Erlenäckerstraße",
+                  "Neu-Ulm Erlenäckerstraße"
+                ]
+              }
+            },
+            {
+              "id": "de_09775_1841",
+              "name": {
+                "value": "Von-Halle-Straße",
+                "synonyms": [
+                  "Neu Ulm Von Halle Straße",
+                  "Neu-Ulm Von-Halle-Straße",
+                  "Von Halle Straße",
+                  "Von Halle Straße Neu Ulm",
+                  "Von-Halle-Straße Neu-Ulm"
+                ]
+              }
+            },
+            {
+              "id": "de_09775_1842",
+              "name": {
+                "value": "Weiherstraße",
+                "synonyms": [
+                  "Neu Ulm Weiherstraße",
+                  "Neu-Ulm Weiherstraße",
+                  "Weiherstraße Neu Ulm",
+                  "Weiherstraße Neu-Ulm"
+                ]
+              }
+            },
+            {
+              "id": "de_09775_1851",
+              "name": {
+                "value": "Weidachstraße",
+                "synonyms": [
+                  "Neu Ulm Weidachstraße",
+                  "Neu-Ulm Weidachstraße",
+                  "Weidachstraße Neu Ulm",
+                  "Weidachstraße Neu-Ulm"
+                ]
+              }
+            },
+            {
+              "id": "de_09775_1852",
+              "name": {
+                "value": "Weiler Weg",
+                "synonyms": [
+                  "Neu Ulm Weiler Weg",
+                  "Neu-Ulm Weiler Weg",
+                  "Weiler Weg Neu Ulm",
+                  "Weiler Weg Neu-Ulm"
+                ]
+              }
+            },
+            {
+              "id": "de_09775_1863",
+              "name": {
+                "value": "Bahnhalt Finninger Straße Süd",
+                "synonyms": [
+                  "Bahnhalt Finninger Straße Süd Neu Ulm",
+                  "Bahnhalt Finninger Straße Süd Neu-Ulm",
+                  "Neu Ulm Bahnhalt Finninger Straße Süd",
+                  "Neu-Ulm Bahnhalt Finninger Straße Süd",
+                  "S Bahnhalt Finninger Straße",
+                  "S-Bahnhalt Finninger Straße"
+                ]
+              }
+            },
+            {
+              "id": "de_09775_1864",
+              "name": {
+                "value": "Borsigstraße",
+                "synonyms": [
+                  "Borsigstraße Neu Ulm",
+                  "Borsigstraße Neu-Ulm",
+                  "Neu Ulm Borsigstraße",
+                  "Neu-Ulm Borsigstraße"
+                ]
+              }
+            },
+            {
+              "id": "de_09775_1866",
+              "name": {
+                "value": "Pfaffenweg",
+                "synonyms": [
+                  "Neu Ulm Pfaffenweg",
+                  "Neu-Ulm Pfaffenweg",
+                  "Pfaffenweg Neu Ulm",
+                  "Pfaffenweg Neu-Ulm"
+                ]
+              }
+            },
+            {
+              "id": "de_09775_1870",
+              "name": {
+                "value": "Bahnhalt Finningerstraße",
+                "synonyms": [
+                  "Bahnhalt Finningerstraße Neu Ulm",
+                  "Bahnhalt Finningerstraße Neu-Ulm",
+                  "Max Eyth Straße",
+                  "Max-Eyth-Straße",
+                  "Neu Ulm Bahnhalt Finningerstraße",
+                  "Neu-Ulm Bahnhalt Finningerstraße"
+                ]
+              }
+            },
+            {
+              "id": "de_09775_1871",
+              "name": {
+                "value": "Lessingstraße",
+                "synonyms": [
+                  "Lessingstraße Neu Ulm",
+                  "Lessingstraße Neu-Ulm",
+                  "Neu Ulm Lessingstraße",
+                  "Neu-Ulm Lessingstraße"
+                ]
+              }
+            },
+            {
+              "id": "de_09775_1875",
+              "name": {
+                "value": "Otto-Hahn-Straße/Nord",
+                "synonyms": [
+                  "Neu Ulm Otto Hahn Straße Nord",
+                  "Neu-Ulm Otto-Hahn-Straße/Nord",
+                  "Otto Hahn Straße",
+                  "Otto Hahn Straße Nord",
+                  "Otto Hahn Straße Nord Neu Ulm",
+                  "Otto-Hahn-Straße",
+                  "Otto-Hahn-Straße/Nord Neu-Ulm"
+                ]
+              }
+            },
+            {
+              "id": "de_09775_1878",
+              "name": {
+                "value": "Carl-Zeiss-Straße",
+                "synonyms": [
+                  "Carl Zeiss Straße",
+                  "Carl Zeiss Straße Neu Ulm",
+                  "Carl-Zeiss-Straße Neu-Ulm",
+                  "Neu Ulm Carl Zeiss Straße",
+                  "Neu-Ulm Carl-Zeiss-Straße"
+                ]
+              }
+            },
+            {
+              "id": "de_09775_1880",
+              "name": {
+                "value": "Briefzentrum",
+                "synonyms": [
+                  "Briefzentrum Neu Ulm",
+                  "Briefzentrum Neu-Ulm",
+                  "Neu Ulm Briefzentrum",
+                  "Neu-Ulm Briefzentrum",
+                  "Von Liebig Straße",
+                  "Von-Liebig-Straße"
+                ]
+              }
+            },
+            {
+              "id": "de_09775_1891",
+              "name": {
+                "value": "Breitenhof",
+                "synonyms": [
+                  "Breitenhof Neu Ulm",
+                  "Breitenhof Neu-Ulm",
+                  "Neu Ulm Breitenhof",
+                  "Neu-Ulm Breitenhof"
+                ]
+              }
+            },
+            {
+              "id": "de_09775_1901",
+              "name": {
+                "value": "Schwabenstraße",
+                "synonyms": [
+                  "Neu Ulm Schwabenstraße",
+                  "Neu-Ulm Schwabenstraße",
+                  "Schwabenstraße Neu Ulm",
+                  "Schwabenstraße Neu-Ulm"
+                ]
+              }
+            },
+            {
+              "id": "de_09775_1902",
+              "name": {
+                "value": "Heinrich-Heine-Straße",
+                "synonyms": [
+                  "Heinrich Heine Straße",
+                  "Heinrich Heine Straße Neu Ulm",
+                  "Heinrich-Heine-Straße Neu-Ulm",
+                  "Neu Ulm Heinrich Heine Straße",
+                  "Neu-Ulm Heinrich-Heine-Straße"
+                ]
+              }
+            },
+            {
+              "id": "de_09775_1903",
+              "name": {
+                "value": "Ortsstraße",
+                "synonyms": [
+                  "Neu Ulm Ortsstraße",
+                  "Neu-Ulm Ortsstraße",
+                  "Ortsstraße Neu Ulm",
+                  "Ortsstraße Neu-Ulm"
+                ]
+              }
+            },
+            {
+              "id": "de_09775_1904",
+              "name": {
+                "value": "Grundweg",
+                "synonyms": [
+                  "Grundweg Neu Ulm",
+                  "Grundweg Neu-Ulm",
+                  "Neu Ulm Grundweg",
+                  "Neu-Ulm Grundweg"
+                ]
+              }
+            },
+            {
+              "id": "de_09775_1906",
+              "name": {
+                "value": "Roseggerstraße",
+                "synonyms": [
+                  "Neu Ulm Roseggerstraße",
+                  "Neu-Ulm Roseggerstraße",
+                  "Roseggerstraße Neu Ulm",
+                  "Roseggerstraße Neu-Ulm"
+                ]
+              }
+            },
+            {
+              "id": "de_09775_1908",
+              "name": {
+                "value": "Milchweg",
+                "synonyms": [
+                  "Milchweg Neu Ulm",
+                  "Milchweg Neu-Ulm",
+                  "Neu Ulm Milchweg",
+                  "Neu-Ulm Milchweg"
+                ]
+              }
+            },
+            {
+              "id": "de_09775_1911",
+              "name": {
+                "value": "St. Albert",
+                "synonyms": [
+                  "Neu Ulm Sankt Albert",
+                  "Neu-Ulm St. Albert",
+                  "Sankt Albert",
+                  "Sankt Albert Neu Ulm",
+                  "Schubertstraße",
+                  "St. Albert Neu-Ulm"
+                ]
+              }
+            },
+            {
+              "id": "de_09775_1931",
+              "name": {
+                "value": "Adlerstraße",
+                "synonyms": [
+                  "Adlerstraße Neu Ulm",
+                  "Adlerstraße Neu-Ulm",
+                  "Neu Ulm Adlerstraße",
+                  "Neu-Ulm Adlerstraße"
+                ]
+              }
+            },
+            {
+              "id": "de_09775_1933",
+              "name": {
+                "value": "Leipheimer Straße",
+                "synonyms": [
+                  "Leipheimer Straße Neu Ulm",
+                  "Leipheimer Straße Neu-Ulm",
+                  "Neu Ulm Leipheimer Straße",
+                  "Neu-Ulm Leipheimer Straße"
+                ]
+              }
+            },
+            {
+              "id": "de_09775_1934",
+              "name": {
+                "value": "Kirchstraße",
+                "synonyms": [
+                  "Kirchstraße Neu Ulm",
+                  "Kirchstraße Neu-Ulm",
+                  "Neu Ulm Kirchstraße",
+                  "Neu-Ulm Kirchstraße"
+                ]
+              }
+            },
+            {
+              "id": "de_09775_1936",
+              "name": {
+                "value": "Altes Rathaus Pfuhl",
+                "synonyms": [
+                  "Altes Rathaus",
+                  "Altes Rathaus Pfuhl Neu Ulm",
+                  "Altes Rathaus Pfuhl Neu-Ulm",
+                  "Neu Ulm Altes Rathaus Pfuhl",
+                  "Neu-Ulm Altes Rathaus Pfuhl"
+                ]
+              }
+            },
+            {
+              "id": "de_09775_1937",
+              "name": {
+                "value": "Platzgasse",
+                "synonyms": [
+                  "Neu Ulm Platzgasse",
+                  "Neu-Ulm Platzgasse",
+                  "Platzgasse Neu Ulm",
+                  "Platzgasse Neu-Ulm"
+                ]
+              }
+            },
+            {
+              "id": "de_09775_1938",
+              "name": {
+                "value": "Stauffenbergstraße",
+                "synonyms": [
+                  "Neu Ulm Stauffenbergstraße",
+                  "Neu-Ulm Stauffenbergstraße",
+                  "Stauffenbergstraße Neu Ulm",
+                  "Stauffenbergstraße Neu-Ulm"
+                ]
+              }
+            },
+            {
+              "id": "de_09775_1939",
+              "name": {
+                "value": "Trissinoplatz",
+                "synonyms": [
+                  "Neu Ulm Trissinoplatz",
+                  "Neu-Ulm Trissinoplatz",
+                  "Trissinoplatz Neu Ulm",
+                  "Trissinoplatz Neu-Ulm"
+                ]
+              }
+            },
+            {
+              "id": "de_09775_1940",
+              "name": {
+                "value": "Winterstraße",
+                "synonyms": [
+                  "Pfuhl Winterstraße",
+                  "Winterstraße Pfuhl"
+                ]
+              }
+            },
+            {
+              "id": "de_09775_1941",
+              "name": {
+                "value": "Falchenstraße",
+                "synonyms": [
+                  "Falchenstraße Pfuhl",
+                  "Pfuhl Falchenstraße"
+                ]
+              }
+            },
+            {
+              "id": "de_09775_1942",
+              "name": {
+                "value": "Schulzentrum Pfuhl",
+                "synonyms": [
+                  "Pfuhl Schulzentrum",
+                  "Schulzentrum"
+                ]
+              }
+            },
+            {
+              "id": "de_09775_1943",
+              "name": {
+                "value": "Steinhäule",
+                "synonyms": [
+                  "Pfuhl Steinhäule",
+                  "Reinzstraße",
+                  "Steinhäule Pfuhl"
+                ]
+              }
+            },
+            {
+              "id": "de_09775_1944",
+              "name": {
+                "value": "Seehalle",
+                "synonyms": [
+                  "Pfuhl Seehalle",
+                  "Seehalle Pfuhl"
+                ]
+              }
+            },
+            {
+              "id": "de_09775_1945",
+              "name": {
+                "value": "Lausitzer Straße",
+                "synonyms": [
+                  "Lausitzer Straße Pfuhl",
+                  "Pfuhl Lausitzer Straße"
+                ]
+              }
+            },
+            {
+              "id": "de_09775_1946",
+              "name": {
+                "value": "Saalbaustraße",
+                "synonyms": [
+                  "Pfuhl Saalbaustraße",
+                  "Saalbaustraße Pfuhl"
+                ]
+              }
+            },
+            {
+              "id": "de_09775_1961",
+              "name": {
+                "value": "Bahnhof Burlafingen",
+                "synonyms": [
+                  "Bahnhof",
+                  "Burlafingen Bahnhof"
+                ]
+              }
+            },
+            {
+              "id": "de_09775_1962",
+              "name": {
+                "value": "Dorfplatz",
+                "synonyms": [
+                  "Burlafingen Dorfplatz",
+                  "Dorfplatz Burlafingen"
+                ]
+              }
+            },
+            {
+              "id": "de_09775_1964",
+              "name": {
+                "value": "Glöcklerstraße",
+                "synonyms": [
+                  "Burlafingen Glöcklerstraße",
+                  "Glöcklerstraße Burlafingen"
+                ]
+              }
+            },
+            {
+              "id": "de_09775_1991",
+              "name": {
+                "value": "Kirche Steinheim",
+                "synonyms": [
+                  "Kirche",
+                  "Steinheim Kirche"
+                ]
+              }
+            },
+            {
+              "id": "de_09775_1992",
+              "name": {
+                "value": "Fahlheimer Weg",
+                "synonyms": [
+                  "Fahlheimer Weg Steinheim",
+                  "Steinheim Fahlheimer Weg"
+                ]
+              }
+            },
+            {
+              "id": "de_09775_1993",
+              "name": {
+                "value": "Bauernstraße",
+                "synonyms": [
+                  "Bauernstraße Steinheim",
+                  "Steinheim Bauernstraße"
+                ]
+              }
+            },
+            {
+              "id": "de_09775_1994",
+              "name": {
+                "value": "Waage",
+                "synonyms": [
+                  "Steinheim Waage",
+                  "Waage Steinheim",
+                  "Wendestelle (Steinheim)",
+                  "Wendestelle Steinheim"
+                ]
+              }
+            },
+            {
+              "id": "de_09775_1995",
+              "name": {
+                "value": "Feuerwehr",
+                "synonyms": [
+                  "Feuerwehr Steinheim",
+                  "Steinheim",
+                  "Steinheim Feuerwehr"
+                ]
+              }
+            },
+            {
+              "id": "de_09775_4101",
+              "name": {
+                "value": "Bahnhof Senden",
+                "synonyms": [
+                  "Bahnhof",
+                  "Senden Bahnhof"
+                ]
+              }
+            },
+            {
+              "id": "de_09775_4102",
+              "name": {
+                "value": "Paul-Gerhardt-Haus",
+                "synonyms": [
+                  "Paul Gerhardt Haus",
+                  "Paul Gerhardt Haus Senden",
+                  "Paul-Gerhardt-Haus Senden",
+                  "Senden Paul Gerhardt Haus",
+                  "Senden Paul-Gerhardt-Haus",
+                  "Waldfriedhof"
+                ]
+              }
+            },
+            {
+              "id": "de_09775_4105",
+              "name": {
+                "value": "Kirche St. Josef",
+                "synonyms": [
+                  "Kirche Sankt Josef",
+                  "Kirche Sankt Josef Senden",
+                  "Kirche St. Josef Senden",
+                  "Senden Kirche Sankt Josef",
+                  "Senden Kirche St. Josef"
+                ]
+              }
+            },
+            {
+              "id": "de_09775_4106",
+              "name": {
+                "value": "Schulzentrum Senden",
+                "synonyms": [
+                  "Erlenweg",
+                  "Schulzentrum",
+                  "Senden Schulzentrum"
+                ]
+              }
+            },
+            {
+              "id": "de_09775_4107",
+              "name": {
+                "value": "Engelhartschule",
+                "synonyms": [
+                  "Engelhartschule Senden",
+                  "Schulzentrum",
+                  "Schulzentrum Senden",
+                  "Senden Engelhartschule"
+                ]
+              }
+            },
+            {
+              "id": "de_09775_4108",
+              "name": {
+                "value": "Waldfriedhof",
+                "synonyms": [
+                  "Max Planck Straße",
+                  "Max-Planck-Straße",
+                  "Senden Waldfriedhof",
+                  "Waldfriedhof Senden"
+                ]
+              }
+            },
+            {
+              "id": "de_09775_4110",
+              "name": {
+                "value": "Berliner Straße",
+                "synonyms": [
+                  "Berliner Straße Senden",
+                  "Friedrich List Straße",
+                  "Friedrich-List-Straße",
+                  "Senden Berliner Straße"
+                ]
+              }
+            },
+            {
+              "id": "de_09775_4111",
+              "name": {
+                "value": "Trollingerstraße",
+                "synonyms": [
+                  "Berliner Straße",
+                  "Senden Trollingerstraße",
+                  "Trollingerstraße Senden"
+                ]
+              }
+            },
+            {
+              "id": "de_09775_4141",
+              "name": {
+                "value": "Uffholtzer Straße",
+                "synonyms": [
+                  "Aufheim Uffholtzer Straße",
+                  "Uffholtzer Straße Aufheim"
+                ]
+              }
+            },
+            {
+              "id": "de_09775_4151",
+              "name": {
+                "value": "Kirche Mariä Verkündigung",
+                "synonyms": [
+                  "Kirche Mariä Verkündigung Wullenstetten",
+                  "Wullenstetten Kirche Mariä Verkündigung"
+                ]
+              }
+            },
+            {
+              "id": "de_09775_4152",
+              "name": {
+                "value": "Hirschweihe",
+                "synonyms": [
+                  "Hirschweihe Wullenstetten",
+                  "Wullenstetten Hirschweihe"
+                ]
+              }
+            },
+            {
+              "id": "de_09775_4171",
+              "name": {
+                "value": "Kapelle",
+                "synonyms": [
+                  "Hittistetten Kapelle",
+                  "Kapelle Hittistetten"
+                ]
+              }
+            },
+            {
+              "id": "de_09775_4172",
+              "name": {
+                "value": "Hofackergasse",
+                "synonyms": [
+                  "Hittistetten Hofackergasse",
+                  "Hofackergasse Hittistetten"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "NICKNAME",
+          "values": [
+            {
+              "name": {
+                "value": "werkstatt"
+              }
+            },
+            {
+              "name": {
+                "value": "labor"
+              }
+            },
+            {
+              "name": {
+                "value": "kita"
+              }
+            },
+            {
+              "name": {
+                "value": "chor"
+              }
+            },
+            {
+              "name": {
+                "value": "probe"
+              }
+            },
+            {
+              "name": {
+                "value": "bibliothek"
+              }
+            },
+            {
+              "name": {
+                "value": "kanzlei"
+              }
+            },
+            {
+              "name": {
+                "value": "klinik"
+              }
+            },
+            {
+              "name": {
+                "value": "studio"
+              }
+            },
+            {
+              "name": {
+                "value": "atelier"
+              }
+            },
+            {
+              "name": {
+                "value": "lager"
+              }
+            },
+            {
+              "name": {
+                "value": "halle"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "dialog": {
+      "intents": [
+        {
+          "name": "NextDepartureIntent",
+          "confirmationRequired": false,
+          "prompts": {},
+          "slots": [
+            {
+              "name": "place",
+              "type": "PLACE",
+              "confirmationRequired": false,
+              "elicitationRequired": true,
+              "prompts": {
+                "elicitation": "Elicit.Intent-NextDepartureIntent.IntentSlot-place"
+              }
+            }
+          ]
+        },
+        {
+          "name": "LeaveTimeIntent",
+          "confirmationRequired": false,
+          "prompts": {},
+          "slots": [
+            {
+              "name": "place",
+              "type": "PLACE",
+              "confirmationRequired": false,
+              "elicitationRequired": true,
+              "prompts": {
+                "elicitation": "Elicit.Intent-LeaveTimeIntent.IntentSlot-place"
+              }
+            }
+          ]
+        },
+        {
+          "name": "NextDeparturesIntent",
+          "confirmationRequired": false,
+          "prompts": {},
+          "slots": [
+            {
+              "name": "place",
+              "type": "PLACE",
+              "confirmationRequired": false,
+              "elicitationRequired": true,
+              "prompts": {
+                "elicitation": "Elicit.Intent-NextDeparturesIntent.IntentSlot-place"
+              }
+            }
+          ]
+        },
+        {
+          "name": "RouteIntent",
+          "confirmationRequired": false,
+          "prompts": {},
+          "slots": [
+            {
+              "name": "place",
+              "type": "PLACE",
+              "confirmationRequired": false,
+              "elicitationRequired": true,
+              "prompts": {
+                "elicitation": "Elicit.Intent-RouteIntent.IntentSlot-place"
+              }
+            }
+          ]
+        },
+        {
+          "name": "SetHomeIntent",
+          "confirmationRequired": false,
+          "prompts": {},
+          "slots": [
+            {
+              "name": "stop",
+              "type": "STOP",
+              "confirmationRequired": false,
+              "elicitationRequired": true,
+              "prompts": {
+                "elicitation": "Elicit.Intent-SetHomeIntent.IntentSlot-stop"
+              }
+            }
+          ]
+        },
+        {
+          "name": "SetWalkTimeIntent",
+          "confirmationRequired": false,
+          "prompts": {},
+          "slots": [
+            {
+              "name": "minutes",
+              "type": "AMAZON.NUMBER",
+              "confirmationRequired": false,
+              "elicitationRequired": true,
+              "prompts": {
+                "elicitation": "Elicit.Intent-SetWalkTimeIntent.IntentSlot-minutes"
+              }
+            }
+          ]
+        },
+        {
+          "name": "SetPlaceIntent",
+          "confirmationRequired": false,
+          "prompts": {},
+          "slots": [
+            {
+              "name": "place",
+              "type": "PLACE",
+              "confirmationRequired": false,
+              "elicitationRequired": true,
+              "prompts": {
+                "elicitation": "Elicit.Intent-SetPlaceIntent.IntentSlot-place"
+              }
+            },
+            {
+              "name": "stop",
+              "type": "STOP",
+              "confirmationRequired": false,
+              "elicitationRequired": true,
+              "prompts": {
+                "elicitation": "Elicit.Intent-SetPlaceIntent.IntentSlot-stop"
+              }
+            }
+          ]
+        },
+        {
+          "name": "DeletePlaceIntent",
+          "confirmationRequired": false,
+          "prompts": {},
+          "slots": [
+            {
+              "name": "place",
+              "type": "PLACE",
+              "confirmationRequired": false,
+              "elicitationRequired": true,
+              "prompts": {
+                "elicitation": "Elicit.Intent-DeletePlaceIntent.IntentSlot-place"
+              }
+            }
+          ]
+        },
+        {
+          "name": "AddNicknameIntent",
+          "confirmationRequired": false,
+          "prompts": {},
+          "slots": [
+            {
+              "name": "nickname",
+              "type": "NICKNAME",
+              "confirmationRequired": false,
+              "elicitationRequired": true,
+              "prompts": {
+                "elicitation": "Elicit.Intent-AddNicknameIntent.IntentSlot-nickname"
+              }
+            },
+            {
+              "name": "place",
+              "type": "PLACE",
+              "confirmationRequired": false,
+              "elicitationRequired": true,
+              "prompts": {
+                "elicitation": "Elicit.Intent-AddNicknameIntent.IntentSlot-place"
+              }
+            }
+          ]
+        }
+      ],
+      "delegationStrategy": "SKILL_RESPONSE"
+    },
+    "prompts": [
+      {
+        "id": "Elicit.Intent-NextDepartureIntent.IntentSlot-place",
+        "variations": [
+          {
+            "type": "PlainText",
+            "value": "Wohin möchtest du?"
+          }
+        ]
+      },
+      {
+        "id": "Elicit.Intent-LeaveTimeIntent.IntentSlot-place",
+        "variations": [
+          {
+            "type": "PlainText",
+            "value": "Wohin möchtest du?"
+          }
+        ]
+      },
+      {
+        "id": "Elicit.Intent-NextDeparturesIntent.IntentSlot-place",
+        "variations": [
+          {
+            "type": "PlainText",
+            "value": "Wohin möchtest du?"
+          }
+        ]
+      },
+      {
+        "id": "Elicit.Intent-RouteIntent.IntentSlot-place",
+        "variations": [
+          {
+            "type": "PlainText",
+            "value": "Wohin möchtest du?"
+          }
+        ]
+      },
+      {
+        "id": "Elicit.Intent-SetHomeIntent.IntentSlot-stop",
+        "variations": [
+          {
+            "type": "PlainText",
+            "value": "Wie bitte?"
+          }
+        ]
+      },
+      {
+        "id": "Elicit.Intent-SetWalkTimeIntent.IntentSlot-minutes",
+        "variations": [
+          {
+            "type": "PlainText",
+            "value": "Wie bitte?"
+          }
+        ]
+      },
+      {
+        "id": "Elicit.Intent-SetPlaceIntent.IntentSlot-place",
+        "variations": [
+          {
+            "type": "PlainText",
+            "value": "Wohin möchtest du?"
+          }
+        ]
+      },
+      {
+        "id": "Elicit.Intent-SetPlaceIntent.IntentSlot-stop",
+        "variations": [
+          {
+            "type": "PlainText",
+            "value": "Wie bitte?"
+          }
+        ]
+      },
+      {
+        "id": "Elicit.Intent-DeletePlaceIntent.IntentSlot-place",
+        "variations": [
+          {
+            "type": "PlainText",
+            "value": "Wohin möchtest du?"
+          }
+        ]
+      },
+      {
+        "id": "Elicit.Intent-AddNicknameIntent.IntentSlot-nickname",
+        "variations": [
+          {
+            "type": "PlainText",
+            "value": "Wie bitte?"
+          }
+        ]
+      },
+      {
+        "id": "Elicit.Intent-AddNicknameIntent.IntentSlot-place",
+        "variations": [
+          {
+            "type": "PlainText",
+            "value": "Wohin möchtest du?"
+          }
+        ]
+      }
+    ]
   }
 }

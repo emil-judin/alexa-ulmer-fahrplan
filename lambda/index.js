@@ -1,252 +1,546 @@
 /* *
- * DING Fahrplan – sagt an, wann der nächste Bus in die Stadt fährt.
- * Datenquelle: SWU Mobility API (https://api.swu.de/mobility/, CC-0, ohne Auth).
+ * Spatzenbus – sagt dir, wann du losmusst und wie du von zu Hause zu deinen Orten kommst.
+ * Verbindungen: EFA-BW (NVBW / MobiData BW). Haltestellen: SWU-Netz (lambda/stops.json,
+ * erzeugt von scripts/build-model.js). Anforderungen: REQUIREMENTS.md.
  * */
-const https = require('https');
 const Alexa = require('ask-sdk-core');
+const { PLACES, normalize, resolvedSlotValues, resolvePlace, nicknameOwner, nicknameEntitiesDirective } = require('./places');
+const { findJourneys, EfaError } = require('./efa');
+const speech = require('./speech');
+const { DynamoDbStore } = require('./store');
+const STOPS = require('./stops.json');
 
-// Steig, von dem die Busse in die Stadt abfahren: Ostplatz Steig A (Linien 4 und 15 Richtung Innenstadt).
-// Seit 2026 verwendet SWU für diesen Steig den DHID statt des alten Codes 105802.
-// Haltestellen und Steige nachschlagen: /mobility/v1/stop/attributes/BaseData?StopNumber=XXXX&ContentScope=extended
-const STOP_POINT_CODE = 'de:08421:1058:0:2';
+const MAX_TRAVEL_MINUTES = 90;
+const NEXT_DEPARTURES_COUNT = 3;
 
-// Der stoppoint-Endpunkt ignoriert DHID-Codes und liefert dann Abfahrten der ganzen Stadt.
-// Deshalb werden die Abfahrten der gesamten Haltestelle abgefragt und nach Steig gefiltert.
-const STOP_NUMBER = STOP_POINT_CODE.split(':')[2];
-const FETCH_LIMIT = 20;
-const NEXT_BUSES_COUNT = 3;
-const API_TIMEOUT_MS = 5000;
-const TIME_ZONE = 'Europe/Berlin';
+const QUERIES = {
+    NextDepartureIntent: 'next',
+    LeaveTimeIntent: 'leave',
+    NextDeparturesIntent: 'list',
+    RouteIntent: 'route'
+};
 
-// PassageStatus laut VersionInfo: 4 = abgefahren, 5 = durchgefahren
-const DEPARTED_STATUSES = [4, 5];
-
-// Abkürzungen aus DepartureDirectionText, die Alexa sonst buchstabiert oder falsch liest
-const ABBREVIATIONS = [
-    [/Böf\./g, 'Böfingen'],
-    [/(^|\s)ü\./g, '$1über'],
-    [/Hbf\.?/g, 'Hauptbahnhof'],
-    [/Str\./g, 'Straße'],
-    [/Pl\./g, 'Platz']
-];
+// Alle Slots je Intent; Dialog.ElicitSlot braucht beim Intent-Wechsel den vollständigen Intent
+const INTENT_SLOTS = {
+    NextDepartureIntent: ['place'],
+    LeaveTimeIntent: ['place'],
+    NextDeparturesIntent: ['place'],
+    RouteIntent: ['place'],
+    SetHomeIntent: ['stop'],
+    SetWalkTimeIntent: ['minutes'],
+    SetPlaceIntent: ['place', 'stop'],
+    DeletePlaceIntent: ['place'],
+    AddNicknameIntent: ['nickname', 'place']
+};
 
 const MESSAGES = {
-    help: 'Du kannst mich fragen: wann kommt der nächste Bus, oder: wann kommen die nächsten Busse. Was möchtest du wissen?',
-    helpReprompt: 'Frag zum Beispiel: wann kommt der nächste Bus?',
-    fallback: 'Das habe ich leider nicht verstanden. Frag zum Beispiel: wann kommt der nächste Bus?',
+    help: 'Frag mich zum Beispiel: wann muss ich los zur Arbeit, wann kommt der nächste Bus in die Stadt, '
+        + 'oder: wie komme ich zur Uni. Einstellungen änderst du mit Sätzen wie: meine Arbeit ist Rathaus Ulm, '
+        + 'ich laufe vier Minuten zur Haltestelle, oder: welche Orte kennst du. Was möchtest du?',
+    helpReprompt: 'Frag zum Beispiel: wann muss ich los zur Arbeit?',
+    fallback: 'Das habe ich leider nicht verstanden. Frag zum Beispiel: wann muss ich los zur Arbeit?',
     goodbye: 'Tschüss!',
-    noDepartures: 'Im Moment ist keine Abfahrt in die Stadt angekündigt.',
-    apiError: 'Ich kann die Abfahrtszeiten gerade nicht abrufen. Bitte versuch es gleich noch einmal.',
-    stopNotFound: 'Die Haltestelle wurde bei den Stadtwerken Ulm nicht gefunden. Bitte prüfe den Haltestellen-Code im Skill.',
+    yesNoReprompt: 'Sag bitte ja oder nein.',
+    askHome: 'An welcher Haltestelle wohnst du?',
+    askWalk: 'Wie viele Minuten läufst du von der Haustür zur Haltestelle?',
+    askPlace: 'Welchen Ort möchtest du speichern? Zum Beispiel Arbeit, Uni oder Stadt.',
+    efaError: 'Ich kann die Fahrplandaten gerade nicht abrufen. Bitte versuch es gleich noch einmal.',
     genericError: 'Entschuldigung, da ist etwas schiefgelaufen. Bitte versuch es noch einmal.'
 };
 
-class DepartureApiError extends Error {
-    constructor(message, speech) {
-        super(message);
-        this.name = 'DepartureApiError';
-        this.speech = speech;
-    }
+// Zeitquelle, in Tests ersetzbar
+const deps = { now: () => new Date() };
+
+// ---------- Hilfsfunktionen ----------
+
+function intentName(h) {
+    return Alexa.getRequestType(h.requestEnvelope) === 'IntentRequest' ? Alexa.getIntentName(h.requestEnvelope) : null;
 }
 
-function httpGetJson(url) {
-    return new Promise((resolve, reject) => {
-        const req = https.get(url, { headers: { Accept: 'application/json' } }, (res) => {
-            let data = '';
-            res.setEncoding('utf8');
-            res.on('data', (chunk) => { data += chunk; });
-            res.on('end', () => {
-                if (res.statusCode !== 200) {
-                    reject(new DepartureApiError(`HTTP ${res.statusCode}: ${data.slice(0, 200)}`, MESSAGES.apiError));
-                    return;
-                }
-                try {
-                    resolve(JSON.parse(data));
-                } catch (e) {
-                    reject(new DepartureApiError(`Ungültiges JSON: ${e.message}`, MESSAGES.apiError));
-                }
-            });
-        });
-        req.setTimeout(API_TIMEOUT_MS, () => req.destroy(new Error(`Timeout nach ${API_TIMEOUT_MS} ms`)));
-        req.on('error', (e) => reject(new DepartureApiError(e.message, MESSAGES.apiError)));
-    });
+function slot(h, name) {
+    return Alexa.getSlot(h.requestEnvelope, name);
 }
 
-/**
- * Liefert die nächsten noch nicht abgefahrenen Abfahrten am konfigurierten Steig.
- */
-async function getDepartures(count) {
-    const url = `https://api.swu.de/mobility/v1/stop/passage/Departures?StopNumber=${STOP_NUMBER}&Limit=${FETCH_LIMIT}`;
-    const json = await httpGetJson(url);
-    const passage = json && json.StopPassage;
-
-    if (!passage) {
-        throw new DepartureApiError(`Unerwartete Antwort: ${JSON.stringify(json).slice(0, 200)}`, MESSAGES.apiError);
-    }
-    if (passage.State !== 'ok') {
-        // z. B. "no Stop found", "no StopPoint found"
-        const notFound = /found/i.test(passage.State || '');
-        throw new DepartureApiError(`API-State: ${passage.State}`, notFound ? MESSAGES.stopNotFound : MESSAGES.apiError);
-    }
-
-    return (passage.DepartureData || [])
-        .filter((d) => d.StopPointCode === STOP_POINT_CODE)
-        .filter((d) => !DEPARTED_STATUSES.includes(d.Status) && d.DepartureCountdown >= 0)
-        .slice(0, count);
-}
-
-function escapeSsml(text) {
-    return String(text).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-}
-
-function directionText(departure) {
-    return ABBREVIATIONS.reduce((text, [pattern, replacement]) => text.replace(pattern, replacement),
-        departure.DepartureDirectionText || '').trim();
-}
-
-function formatTime(isoString) {
-    return new Date(isoString).toLocaleTimeString('de-DE', { timeZone: TIME_ZONE, hour: '2-digit', minute: '2-digit' });
-}
-
-// DepartureCountdown und DepartureDeviation sind in Sekunden.
-function countdownText(departure) {
-    const minutes = Math.floor(departure.DepartureCountdown / 60);
-    if (minutes < 1) {
-        return 'jetzt gleich';
-    }
-    return minutes === 1 ? 'in einer Minute' : `in ${minutes} Minuten`;
-}
-
-function delayMinutes(departure) {
-    return Math.round((departure.DepartureDeviation || 0) / 60);
-}
-
-function delayText(minutes) {
-    return minutes === 1 ? 'eine Minute' : `${minutes} Minuten`;
-}
-
-function lineText(departure) {
-    return `Linie ${departure.RouteName} Richtung ${directionText(departure)}`;
-}
-
-function nextBusSpeech(departure) {
-    let speech = `Der nächste Bus, ${lineText(departure)}, fährt ${countdownText(departure)}, um ${formatTime(departure.DepartureTimeActual)} Uhr.`;
-    const delay = delayMinutes(departure);
-    if (delay >= 1) {
-        speech += ` Er hat ${delayText(delay)} Verspätung, planmäßig wäre er um ${formatTime(departure.DepartureTimeScheduled)} Uhr gefahren.`;
-    }
-    return speech;
-}
-
-function nextBusesSpeech(departures) {
-    const parts = departures.map((d) => {
-        let part = `${lineText(d)} ${countdownText(d)}, um ${formatTime(d.DepartureTimeActual)} Uhr`;
-        const delay = delayMinutes(d);
-        if (delay >= 1) {
-            part += `, ${delayText(delay)} verspätet`;
+function intentWith(name, values = {}) {
+    const slots = {};
+    for (const slotName of INTENT_SLOTS[name]) {
+        slots[slotName] = { name: slotName, confirmationStatus: 'NONE' };
+        if (values[slotName] !== undefined) {
+            slots[slotName].value = values[slotName];
         }
-        return part;
-    });
-
-    if (parts.length === 1) {
-        return `Es ist nur noch eine Abfahrt angekündigt: ${parts[0]}.`;
     }
-    const last = parts.pop();
-    return `Die nächsten ${parts.length + 1} Busse in die Stadt: ${parts.join('; ')}; und ${last}.`;
+    return { name, confirmationStatus: 'NONE', slots };
 }
 
-async function departureResponse(handlerInput, count, buildSpeech) {
-    let speech;
-    try {
-        const departures = await getDepartures(count);
-        speech = departures.length === 0 ? MESSAGES.noDepartures : buildSpeech(departures);
-    } catch (error) {
-        console.error('Abfahrten konnten nicht geladen werden:', error);
-        speech = error instanceof DepartureApiError ? error.speech : MESSAGES.genericError;
-    }
-    return handlerInput.responseBuilder
-        .speak(escapeSsml(speech))
-        .withShouldEndSession(true)
+function answer(h, text) {
+    return h.responseBuilder.speak(speech.escapeSsml(text)).withShouldEndSession(true).getResponse();
+}
+
+function ask(h, text, reprompt) {
+    return h.responseBuilder.speak(speech.escapeSsml(text)).reprompt(speech.escapeSsml(reprompt || text)).getResponse();
+}
+
+// Fragt nach einem Slot, auch für einen anderen Intent als den aktuellen
+function elicit(h, targetIntent, slotName, text, values) {
+    return h.responseBuilder
+        .speak(speech.escapeSsml(text))
+        .reprompt(speech.escapeSsml(text))
+        .addElicitSlotDirective(slotName, intentWith(targetIntent, values))
         .getResponse();
 }
 
-// "Alexa, öffne ding fahrplan" sagt direkt den nächsten Bus an.
+function getPending(h) {
+    return h.attributesManager.getSessionAttributes().pending || null;
+}
+
+function setPending(h, pending) {
+    const session = h.attributesManager.getSessionAttributes();
+    session.pending = pending;
+    h.attributesManager.setSessionAttributes(session);
+}
+
+async function loadProfile(h) {
+    const profile = await h.attributesManager.getPersistentAttributes();
+    profile.places = profile.places || {};
+    return profile;
+}
+
+async function saveProfile(h, profile) {
+    profile.version = 1;
+    h.attributesManager.setPersistentAttributes(profile);
+    await h.attributesManager.savePersistentAttributes();
+}
+
+function walkMinutes(profile) {
+    return (profile.home && profile.home.walkMinutes) || 0;
+}
+
+function savedPlaceKeys(profile) {
+    return Object.keys(PLACES).filter((key) => profile.places[key]);
+}
+
+function listOr(items) {
+    return items.length <= 1 ? items.join('') : `${items.slice(0, -1).join(', ')} oder ${items[items.length - 1]}`;
+}
+
+function startHomeSetup(h, prefix) {
+    return elicit(h, 'SetHomeIntent', 'stop', `${prefix}${MESSAGES.askHome}`);
+}
+
+// Haltestelle aus dem STOP-Slot: { spoken, matches: [{ stopId, name, town }] } oder null
+function resolveStop(stopSlot) {
+    if (!stopSlot || !stopSlot.value) {
+        return null;
+    }
+    let ids = resolvedSlotValues(stopSlot).map((v) => v.id.replace(/_/g, ':')).filter((id) => STOPS[id]);
+    if (ids.length === 0) {
+        const spoken = normalize(stopSlot.value);
+        ids = Object.keys(STOPS).filter((id) => normalize(STOPS[id].name) === spoken);
+    }
+    const unique = [...new Set(ids)];
+    return {
+        spoken: stopSlot.value,
+        matches: unique.map((id) => ({ stopId: id, name: STOPS[id].name, town: STOPS[id].town }))
+    };
+}
+
+// Nachfrage, solange nicht genau eine Haltestelle erkannt ist (FR-S3)
+function askForStop(h, targetIntent, values, resolved, question) {
+    if (!resolved) {
+        return elicit(h, targetIntent, 'stop', question, values);
+    }
+    if (resolved.matches.length === 0) {
+        return elicit(h, targetIntent, 'stop', `Die Haltestelle ${resolved.spoken} kenne ich nicht. ${question}`, values);
+    }
+    if (resolved.matches.length > 3) {
+        return elicit(h, targetIntent, 'stop',
+            `Zu ${resolved.spoken} passen mehrere Haltestellen. Sag bitte den genauen Namen, zum Beispiel `
+            + `${listOr(resolved.matches.slice(0, 2).map(speech.stopLabel))}.`, values);
+    }
+    return elicit(h, targetIntent, 'stop', `Meinst du ${listOr(resolved.matches.map(speech.stopLabel))}?`, values);
+}
+
+function singleStop(resolved) {
+    return resolved && resolved.matches.length === 1 ? resolved.matches[0] : null;
+}
+
+// FR-S5: Warnung, wenn der Ort von zu Hause aus nicht sinnvoll erreichbar ist
+async function reachabilityWarning(home, stop) {
+    if (stop.stopId === home.stopId) {
+        return 'Achtung: Das ist deine Haltestelle zu Hause.';
+    }
+    try {
+        const [journey] = await findJourneys(home.stopId, stop.stopId, deps.now(), 1);
+        if (!journey) {
+            return 'Achtung: Ich finde gerade keine Verbindung von zu Hause dorthin.';
+        }
+        const total = speech.minutesBetween(journey.departure, journey.arrival);
+        return total > MAX_TRAVEL_MINUTES ? `Achtung: Die Fahrt dorthin dauert ${speech.minutes(total)}.` : '';
+    } catch (error) {
+        console.error('Erreichbarkeit nicht prüfbar:', error);
+        return 'Ich konnte die Verbindung gerade nicht prüfen.';
+    }
+}
+
+// ---------- Abfragen ----------
+
 const LaunchRequestHandler = {
-    canHandle(handlerInput) {
-        return Alexa.getRequestType(handlerInput.requestEnvelope) === 'LaunchRequest';
+    canHandle(h) {
+        return Alexa.getRequestType(h.requestEnvelope) === 'LaunchRequest';
     },
-    handle(handlerInput) {
-        return departureResponse(handlerInput, 1, ([first]) => nextBusSpeech(first));
+    async handle(h) {
+        const profile = await loadProfile(h);
+        if (!profile.home) {
+            return startHomeSetup(h, 'Willkommen beim Spatzenbus! Ich sage dir, wann dein Bus fährt. Zuerst: ');
+        }
+        if (profile.home.walkMinutes === undefined) {
+            return elicit(h, 'SetWalkTimeIntent', 'minutes', MESSAGES.askWalk);
+        }
+        const keys = savedPlaceKeys(profile);
+        if (keys.length === 0) {
+            return elicit(h, 'SetPlaceIntent', 'place', `Du hast noch keine Orte gespeichert. ${MESSAGES.askPlace}`);
+        }
+        const examples = listOr(keys.slice(0, 2).map((key) => PLACES[key].to));
+        return elicit(h, 'NextDepartureIntent', 'place', `Wohin möchtest du? Zum Beispiel ${examples}.`);
     }
 };
 
-const NextCityBusIntentHandler = {
-    canHandle(handlerInput) {
-        return Alexa.getRequestType(handlerInput.requestEnvelope) === 'IntentRequest'
-            && Alexa.getIntentName(handlerInput.requestEnvelope) === 'NextCityBusIntent';
+const QueryIntentHandler = {
+    canHandle(h) {
+        return Boolean(QUERIES[intentName(h)]);
     },
-    handle(handlerInput) {
-        return departureResponse(handlerInput, 1, ([first]) => nextBusSpeech(first));
+    async handle(h) {
+        const name = intentName(h);
+        const profile = await loadProfile(h);
+        if (!profile.home) {
+            return startHomeSetup(h, 'Dafür brauche ich zuerst deine Haltestelle zu Hause. ');
+        }
+        const place = resolvePlace(slot(h, 'place'), profile);
+        if (!place) {
+            return elicit(h, name, 'place', 'Wohin möchtest du?');
+        }
+        if (place.unknown) {
+            const saved = savedPlaceKeys(profile).map((key) => PLACES[key].label);
+            const hint = saved.length ? `Gespeichert sind ${speech.listOf(saved)}.` : 'Du hast noch keine Orte gespeichert.';
+            return elicit(h, name, 'place', `${place.unknown} kenne ich nicht. ${hint} Wohin möchtest du?`);
+        }
+        const meta = PLACES[place.key];
+        const target = profile.places[place.key];
+        if (!target) {
+            return answer(h, `${meta.label} hast du noch nicht gespeichert. Sag zum Beispiel: speichere ${meta.label} als Rathaus Ulm.`);
+        }
+
+        const now = deps.now();
+        const home = { ...profile.home, walkMinutes: walkMinutes(profile) };
+        const departAt = new Date(now.getTime() + home.walkMinutes * 60000);
+        const kind = QUERIES[name];
+        const journeys = await findJourneys(home.stopId, target.stopId, departAt, kind === 'list' ? NEXT_DEPARTURES_COUNT : 1);
+        if (journeys.length === 0) {
+            return answer(h, `Ich habe gerade keine Verbindung ${meta.to} gefunden.`);
+        }
+        const ctx = { now, home };
+        const texts = {
+            next: () => speech.nextDeparture(journeys[0], meta, ctx),
+            leave: () => speech.leaveTime(journeys[0], meta, ctx),
+            list: () => speech.nextDepartures(journeys, meta, ctx),
+            route: () => speech.route(journeys[0], meta, ctx)
+        };
+        return answer(h, texts[kind]());
     }
 };
 
-const NextCityBusesIntentHandler = {
-    canHandle(handlerInput) {
-        return Alexa.getRequestType(handlerInput.requestEnvelope) === 'IntentRequest'
-            && Alexa.getIntentName(handlerInput.requestEnvelope) === 'NextCityBusesIntent';
+// ---------- Einstellungen ----------
+
+const SetHomeIntentHandler = {
+    canHandle(h) {
+        return intentName(h) === 'SetHomeIntent';
     },
-    handle(handlerInput) {
-        return departureResponse(handlerInput, NEXT_BUSES_COUNT, nextBusesSpeech);
+    handle(h) {
+        const resolved = resolveStop(slot(h, 'stop'));
+        const stop = singleStop(resolved);
+        if (!stop) {
+            return askForStop(h, 'SetHomeIntent', {}, resolved, MESSAGES.askHome);
+        }
+        setPending(h, { action: 'setHome', stop });
+        return ask(h, `Ich speichere dein Zuhause: ${speech.stopLabel(stop)}. Richtig?`, MESSAGES.yesNoReprompt);
     }
 };
+
+const SetWalkTimeIntentHandler = {
+    canHandle(h) {
+        return intentName(h) === 'SetWalkTimeIntent';
+    },
+    async handle(h) {
+        const minutesSlot = slot(h, 'minutes');
+        const raw = minutesSlot && minutesSlot.value;
+        const value = Number(raw);
+        if (!raw || !Number.isInteger(value) || value < 0 || value > 60) {
+            const text = raw ? `Bitte sag eine Zahl zwischen 0 und 60. ${MESSAGES.askWalk}` : MESSAGES.askWalk;
+            return elicit(h, 'SetWalkTimeIntent', 'minutes', text);
+        }
+        const profile = await loadProfile(h);
+        if (!profile.home) {
+            return startHomeSetup(h, 'Speichere zuerst dein Zuhause. ');
+        }
+        profile.home.walkMinutes = value;
+        await saveProfile(h, profile);
+        if (savedPlaceKeys(profile).length === 0) {
+            setPending(h, { action: 'offerPlace' });
+            return ask(h, `Gespeichert: ${speech.minutes(value)} Fußweg. Möchtest du jetzt einen Ort speichern, zum Beispiel deine Arbeit?`,
+                MESSAGES.yesNoReprompt);
+        }
+        return answer(h, `Gespeichert: ${speech.minutes(value)} Fußweg.`);
+    }
+};
+
+const SetPlaceIntentHandler = {
+    canHandle(h) {
+        return intentName(h) === 'SetPlaceIntent';
+    },
+    async handle(h) {
+        const profile = await loadProfile(h);
+        if (!profile.home) {
+            return startHomeSetup(h, 'Speichere zuerst dein Zuhause. ');
+        }
+        const place = resolvePlace(slot(h, 'place'), profile);
+        if (!place) {
+            return elicit(h, 'SetPlaceIntent', 'place', MESSAGES.askPlace);
+        }
+        if (place.unknown) {
+            const all = speech.listOf(Object.values(PLACES).map((p) => p.label));
+            return elicit(h, 'SetPlaceIntent', 'place',
+                `${place.unknown} gibt es in meiner Liste nicht. Möglich sind ${all}. Welchen Ort möchtest du speichern?`);
+        }
+        const meta = PLACES[place.key];
+        const resolved = resolveStop(slot(h, 'stop'));
+        const stop = singleStop(resolved);
+        if (!stop) {
+            return askForStop(h, 'SetPlaceIntent', { place: meta.label }, resolved,
+                `Welche Haltestelle soll ich für ${meta.label} speichern?`);
+        }
+        const warning = await reachabilityWarning(profile.home, stop);
+        setPending(h, { action: 'setPlace', place: place.key, stop });
+        const question = warning ? `${warning} Trotzdem speichern?` : 'Richtig?';
+        return ask(h, `Ich speichere ${meta.label}: ${speech.stopLabel(stop)}. ${question}`, MESSAGES.yesNoReprompt);
+    }
+};
+
+const DeletePlaceIntentHandler = {
+    canHandle(h) {
+        return intentName(h) === 'DeletePlaceIntent';
+    },
+    async handle(h) {
+        const profile = await loadProfile(h);
+        const place = resolvePlace(slot(h, 'place'), profile);
+        if (!place) {
+            return elicit(h, 'DeletePlaceIntent', 'place', 'Welchen Ort soll ich löschen?');
+        }
+        if (place.unknown) {
+            return answer(h, `${place.unknown} kenne ich nicht.`);
+        }
+        const { label } = PLACES[place.key];
+        if (!profile.places[place.key]) {
+            return answer(h, `${label} ist nicht gespeichert.`);
+        }
+        delete profile.places[place.key];
+        await saveProfile(h, profile);
+        return answer(h, `${label} ist gelöscht.`);
+    }
+};
+
+const ListPlacesIntentHandler = {
+    canHandle(h) {
+        return intentName(h) === 'ListPlacesIntent';
+    },
+    async handle(h) {
+        const profile = await loadProfile(h);
+        if (!profile.home) {
+            return startHomeSetup(h, 'Du hast noch nichts gespeichert. ');
+        }
+        const parts = [`Dein Zuhause ist ${speech.stopLabel(profile.home)}, mit ${speech.minutes(walkMinutes(profile))} Fußweg.`];
+        const places = savedPlaceKeys(profile).map((key) => {
+            const saved = profile.places[key];
+            const nicknames = saved.nicknames || [];
+            return `${PLACES[key].label}: ${speech.stopLabel(saved)}${nicknames.length ? `, auch genannt ${speech.listOf(nicknames)}` : ''}`;
+        });
+        parts.push(places.length ? `Deine Orte: ${places.join('; ')}.` : 'Du hast noch keine Orte gespeichert.');
+        return answer(h, parts.join(' '));
+    }
+};
+
+const AddNicknameIntentHandler = {
+    canHandle(h) {
+        return intentName(h) === 'AddNicknameIntent';
+    },
+    async handle(h) {
+        const profile = await loadProfile(h);
+        const nicknameSlot = slot(h, 'nickname');
+        const nickname = normalize(nicknameSlot && nicknameSlot.value);
+        const place = resolvePlace(slot(h, 'place'), profile);
+        if (!nickname) {
+            return elicit(h, 'AddNicknameIntent', 'nickname', 'Welchen Spitznamen möchtest du hinzufügen?',
+                { place: place && place.key ? PLACES[place.key].label : undefined });
+        }
+        if (!place) {
+            return elicit(h, 'AddNicknameIntent', 'place', `Zu welchem Ort gehört ${nickname}?`, { nickname });
+        }
+        if (place.unknown) {
+            return answer(h, `${place.unknown} kenne ich nicht.`);
+        }
+        const { label } = PLACES[place.key];
+        const target = profile.places[place.key];
+        if (!target) {
+            return answer(h, `${label} hast du noch nicht gespeichert. Speichere zuerst eine Haltestelle dafür.`);
+        }
+        const owner = nicknameOwner(nickname, profile);
+        if (owner && owner.builtin) {
+            return answer(h, owner.builtin === place.key
+                ? `${nickname} verstehe ich schon als ${label}.`
+                : `${nickname} ist schon ein fester Name für ${PLACES[owner.builtin].label}.`);
+        }
+        if (owner && owner.user === place.key) {
+            return answer(h, `${nickname} kenne ich schon als ${label}.`);
+        }
+        if (owner && owner.user) {
+            setPending(h, { action: 'moveNickname', nickname, from: owner.user, to: place.key });
+            return ask(h, `${nickname} gehört gerade zu ${PLACES[owner.user].label}. Soll es jetzt zu ${label} gehören?`,
+                MESSAGES.yesNoReprompt);
+        }
+        target.nicknames = [...(target.nicknames || []), nickname];
+        await saveProfile(h, profile);
+        return answer(h, `Okay, ab jetzt verstehe ich ${nickname} als ${label}.`);
+    }
+};
+
+const DeleteProfileIntentHandler = {
+    canHandle(h) {
+        return intentName(h) === 'DeleteProfileIntent';
+    },
+    handle(h) {
+        setPending(h, { action: 'deleteProfile' });
+        return ask(h, 'Soll ich wirklich dein Zuhause und alle Orte löschen?', MESSAGES.yesNoReprompt);
+    }
+};
+
+// ---------- Ja / Nein zu offenen Rückfragen ----------
+
+const YesIntentHandler = {
+    canHandle(h) {
+        return intentName(h) === 'AMAZON.YesIntent';
+    },
+    async handle(h) {
+        const pending = getPending(h);
+        setPending(h, null);
+        if (!pending) {
+            return ask(h, `Wobei soll ich ja sagen? ${MESSAGES.helpReprompt}`, MESSAGES.helpReprompt);
+        }
+        const profile = await loadProfile(h);
+        switch (pending.action) {
+        case 'setHome': {
+            const walk = profile.home ? profile.home.walkMinutes : undefined;
+            profile.home = { ...pending.stop };
+            if (walk !== undefined) {
+                profile.home.walkMinutes = walk;
+            }
+            await saveProfile(h, profile);
+            if (walk === undefined) {
+                return elicit(h, 'SetWalkTimeIntent', 'minutes', `Gespeichert. ${MESSAGES.askWalk}`);
+            }
+            return answer(h, `Gespeichert. Dein Zuhause ist jetzt ${speech.stopLabel(profile.home)}.`);
+        }
+        case 'setPlace': {
+            const previous = profile.places[pending.place];
+            profile.places[pending.place] = { ...pending.stop, nicknames: (previous && previous.nicknames) || [] };
+            await saveProfile(h, profile);
+            setPending(h, { action: 'offerPlace' });
+            return ask(h, `Gespeichert: ${PLACES[pending.place].label} ist ${speech.stopLabel(pending.stop)}. `
+                + 'Möchtest du noch einen Ort speichern?', MESSAGES.yesNoReprompt);
+        }
+        case 'offerPlace':
+            return elicit(h, 'SetPlaceIntent', 'place', 'Welcher Ort? Zum Beispiel Arbeit, Uni oder Stadt.');
+        case 'deleteProfile':
+            await h.attributesManager.deletePersistentAttributes();
+            return answer(h, 'Erledigt. Ich habe dein Zuhause und alle Orte gelöscht.');
+        case 'moveNickname': {
+            const from = profile.places[pending.from];
+            const to = profile.places[pending.to];
+            if (from) {
+                from.nicknames = (from.nicknames || []).filter((n) => n !== pending.nickname);
+            }
+            if (to) {
+                to.nicknames = [...(to.nicknames || []), pending.nickname];
+            }
+            await saveProfile(h, profile);
+            return answer(h, `Okay, ${pending.nickname} gehört jetzt zu ${PLACES[pending.to].label}.`);
+        }
+        default:
+            return answer(h, MESSAGES.genericError);
+        }
+    }
+};
+
+const NoIntentHandler = {
+    canHandle(h) {
+        return intentName(h) === 'AMAZON.NoIntent';
+    },
+    async handle(h) {
+        const pending = getPending(h);
+        setPending(h, null);
+        if (!pending) {
+            return answer(h, 'Okay.');
+        }
+        if (pending.action === 'setHome') {
+            return elicit(h, 'SetHomeIntent', 'stop', `Okay. ${MESSAGES.askHome}`);
+        }
+        if (pending.action === 'setPlace') {
+            const { label } = PLACES[pending.place];
+            return elicit(h, 'SetPlaceIntent', 'stop', `Okay. Welche Haltestelle soll ich für ${label} speichern?`, { place: label });
+        }
+        if (pending.action === 'offerPlace') {
+            const profile = await loadProfile(h);
+            const [first] = savedPlaceKeys(profile);
+            return answer(h, `Alles klar. Frag mich zum Beispiel: wann muss ich los ${first ? PLACES[first].to : 'zur Arbeit'}?`);
+        }
+        return answer(h, 'Okay, ich ändere nichts.');
+    }
+};
+
+// ---------- Standard-Intents ----------
 
 const HelpIntentHandler = {
-    canHandle(handlerInput) {
-        return Alexa.getRequestType(handlerInput.requestEnvelope) === 'IntentRequest'
-            && Alexa.getIntentName(handlerInput.requestEnvelope) === 'AMAZON.HelpIntent';
+    canHandle(h) {
+        return intentName(h) === 'AMAZON.HelpIntent';
     },
-    handle(handlerInput) {
-        return handlerInput.responseBuilder
-            .speak(MESSAGES.help)
-            .reprompt(MESSAGES.helpReprompt)
-            .getResponse();
+    handle(h) {
+        return ask(h, MESSAGES.help, MESSAGES.helpReprompt);
     }
 };
 
 const CancelAndStopIntentHandler = {
-    canHandle(handlerInput) {
-        return Alexa.getRequestType(handlerInput.requestEnvelope) === 'IntentRequest'
-            && ['AMAZON.CancelIntent', 'AMAZON.StopIntent', 'AMAZON.NavigateHomeIntent']
-                .includes(Alexa.getIntentName(handlerInput.requestEnvelope));
+    canHandle(h) {
+        return ['AMAZON.CancelIntent', 'AMAZON.StopIntent', 'AMAZON.NavigateHomeIntent'].includes(intentName(h));
     },
-    handle(handlerInput) {
-        return handlerInput.responseBuilder
-            .speak(MESSAGES.goodbye)
-            .withShouldEndSession(true)
-            .getResponse();
+    handle(h) {
+        return answer(h, MESSAGES.goodbye);
     }
 };
 
 const FallbackIntentHandler = {
-    canHandle(handlerInput) {
-        return Alexa.getRequestType(handlerInput.requestEnvelope) === 'IntentRequest'
-            && Alexa.getIntentName(handlerInput.requestEnvelope) === 'AMAZON.FallbackIntent';
+    canHandle(h) {
+        return intentName(h) === 'AMAZON.FallbackIntent';
     },
-    handle(handlerInput) {
-        return handlerInput.responseBuilder
-            .speak(MESSAGES.fallback)
-            .reprompt(MESSAGES.helpReprompt)
-            .getResponse();
+    handle(h) {
+        return ask(h, MESSAGES.fallback, MESSAGES.helpReprompt);
     }
 };
 
 const SessionEndedRequestHandler = {
-    canHandle(handlerInput) {
-        return Alexa.getRequestType(handlerInput.requestEnvelope) === 'SessionEndedRequest';
+    canHandle(h) {
+        return Alexa.getRequestType(h.requestEnvelope) === 'SessionEndedRequest';
     },
-    handle(handlerInput) {
-        console.log(`Session beendet: ${JSON.stringify(handlerInput.requestEnvelope.request)}`);
-        return handlerInput.responseBuilder.getResponse();
+    handle(h) {
+        console.log(`Session beendet: ${JSON.stringify(h.requestEnvelope.request)}`);
+        return h.responseBuilder.getResponse();
     }
 };
 
@@ -254,24 +548,83 @@ const ErrorHandler = {
     canHandle() {
         return true;
     },
-    handle(handlerInput, error) {
-        console.error('Unbehandelter Fehler:', error);
-        return handlerInput.responseBuilder
-            .speak(MESSAGES.genericError)
-            .withShouldEndSession(true)
-            .getResponse();
+    handle(h, error) {
+        console.error('Fehler:', error);
+        return answer(h, error instanceof EfaError ? MESSAGES.efaError : MESSAGES.genericError);
     }
 };
 
-exports.handler = Alexa.SkillBuilders.custom()
-    .addRequestHandlers(
-        LaunchRequestHandler,
-        NextCityBusIntentHandler,
-        NextCityBusesIntentHandler,
-        HelpIntentHandler,
-        CancelAndStopIntentHandler,
-        FallbackIntentHandler,
-        SessionEndedRequestHandler)
-    .addErrorHandlers(
-        ErrorHandler)
-    .lambda();
+// ---------- Interceptors ----------
+
+// Eine offene Rückfrage gilt nur für die direkt folgende Antwort (Ja/Nein)
+const ClearPendingInterceptor = {
+    process(h) {
+        if (!['AMAZON.YesIntent', 'AMAZON.NoIntent'].includes(intentName(h))) {
+            setPending(h, null);
+        }
+    }
+};
+
+// FR-P3: eigene Spitznamen als dynamische Entitäten, sobald eine Sitzung offen bleibt
+const NicknameEntitiesInterceptor = {
+    async process(h, response) {
+        if (!response || response.shouldEndSession !== false) {
+            return;
+        }
+        const session = h.attributesManager.getSessionAttributes();
+        if (session.entitiesSent) {
+            return;
+        }
+        const directive = nicknameEntitiesDirective(await h.attributesManager.getPersistentAttributes());
+        if (directive) {
+            response.directives = [...(response.directives || []), directive];
+            session.entitiesSent = true;
+            h.attributesManager.setSessionAttributes(session);
+        }
+    }
+};
+
+function createSkill({ store, now } = {}) {
+    if (now) {
+        deps.now = now;
+    }
+    return Alexa.SkillBuilders.custom()
+        .addRequestHandlers(
+            LaunchRequestHandler,
+            QueryIntentHandler,
+            SetHomeIntentHandler,
+            SetWalkTimeIntentHandler,
+            SetPlaceIntentHandler,
+            DeletePlaceIntentHandler,
+            ListPlacesIntentHandler,
+            AddNicknameIntentHandler,
+            DeleteProfileIntentHandler,
+            YesIntentHandler,
+            NoIntentHandler,
+            HelpIntentHandler,
+            CancelAndStopIntentHandler,
+            FallbackIntentHandler,
+            SessionEndedRequestHandler)
+        .addRequestInterceptors(ClearPendingInterceptor)
+        .addResponseInterceptors(NicknameEntitiesInterceptor)
+        .addErrorHandlers(ErrorHandler)
+        .withPersistenceAdapter(store)
+        .create();
+}
+
+let skill;
+
+exports.handler = async (event, context) => {
+    if (!skill) {
+        console.log(`Spatzenbus startet mit Node ${process.version}`);
+        skill = createSkill({
+            store: new DynamoDbStore({
+                tableName: process.env.DYNAMODB_PERSISTENCE_TABLE_NAME,
+                region: process.env.DYNAMODB_PERSISTENCE_REGION
+            })
+        });
+    }
+    return skill.invoke(event, context);
+};
+
+exports.createSkill = createSkill;
