@@ -11,33 +11,31 @@ function userId(requestEnvelope) {
 
 class DynamoDbStore {
     constructor({ tableName, region }) {
-        // Erst hier laden, damit Tests ohne AWS-SDK-Initialisierung auskommen
-        const { DynamoDBClient } = require('@aws-sdk/client-dynamodb');
-        const { DynamoDBDocumentClient, GetCommand, PutCommand, DeleteCommand } = require('@aws-sdk/lib-dynamodb');
+        // AWS SDK v2 ist in der Lambda-Laufzeit nodejs16.x vorinstalliert (Alexa-hosted).
+        // SDK v3 läuft dort nicht (braucht crypto.getRandomValues, ab Node 17).
+        // Erst hier laden, damit lokale Tests ohne AWS SDK auskommen.
+        const AWS = require('aws-sdk');
         this.tableName = tableName;
-        this.client = DynamoDBDocumentClient.from(new DynamoDBClient({ region }), {
-            marshallOptions: { removeUndefinedValues: true }
-        });
-        this.commands = { GetCommand, PutCommand, DeleteCommand };
+        this.client = new AWS.DynamoDB.DocumentClient({ region });
     }
 
     async getAttributes(requestEnvelope) {
-        const result = await this.client.send(new this.commands.GetCommand({
+        const result = await this.client.get({
             TableName: this.tableName, Key: { id: userId(requestEnvelope) }
-        }));
+        }).promise();
         return (result.Item && result.Item.attributes) || {};
     }
 
     async saveAttributes(requestEnvelope, attributes) {
-        await this.client.send(new this.commands.PutCommand({
+        await this.client.put({
             TableName: this.tableName, Item: { id: userId(requestEnvelope), attributes }
-        }));
+        }).promise();
     }
 
     async deleteAttributes(requestEnvelope) {
-        await this.client.send(new this.commands.DeleteCommand({
+        await this.client.delete({
             TableName: this.tableName, Key: { id: userId(requestEnvelope) }
-        }));
+        }).promise();
     }
 }
 
