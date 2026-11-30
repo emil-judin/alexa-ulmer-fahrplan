@@ -127,17 +127,35 @@ function startHomeSetup(h, prefix) {
     return elicit(h, 'SetHomeIntent', 'stop', `${prefix}${MESSAGES.askHome}`);
 }
 
+function normalizeStopText(text) {
+    return normalize(text).replace(/[-/]+/g, ' ').replace(/\s+/g, ' ').trim();
+}
+
+function stopMatchesSpoken(stop, spoken) {
+    const candidates = [stop.name, stop.swu, speech.stopLabel(stop)];
+    if (stop.town && !stop.name.includes(stop.town)) {
+        candidates.push(`${stop.name} ${stop.town}`, `${stop.town} ${stop.name}`);
+    }
+    return candidates.some((c) => c && normalizeStopText(c) === spoken);
+}
+
 // Haltestelle aus dem STOP-Slot: { spoken, matches: [{ stopId, name, town }] } oder null
 function resolveStop(stopSlot) {
     if (!stopSlot || !stopSlot.value) {
         return null;
     }
+    const spoken = normalizeStopText(stopSlot.value);
     let ids = resolvedSlotValues(stopSlot).map((v) => v.id.replace(/_/g, ':')).filter((id) => STOPS[id]);
     if (ids.length === 0) {
-        const spoken = normalize(stopSlot.value);
-        ids = Object.keys(STOPS).filter((id) => normalize(STOPS[id].name) === spoken);
+        ids = Object.keys(STOPS).filter((id) => stopMatchesSpoken(STOPS[id], spoken));
     }
-    const unique = [...new Set(ids)];
+    let unique = [...new Set(ids)];
+    if (unique.length > 1) {
+        const exact = unique.filter((id) => stopMatchesSpoken(STOPS[id], spoken));
+        if (exact.length > 0) {
+            unique = exact;
+        }
+    }
     return {
         spoken: stopSlot.value,
         matches: unique.map((id) => ({ stopId: id, name: STOPS[id].name, town: STOPS[id].town }))
@@ -201,6 +219,10 @@ const LaunchRequestHandler = {
             return elicit(h, 'SetPlaceIntent', 'place', `Du hast noch keine Orte gespeichert. ${MESSAGES.askPlace}`);
         }
         const examples = listOr(keys.slice(0, 2).map((key) => PLACES[key].to));
+        // Mit eigenen Spitznamen kein Dialog.ElicitSlot, damit Dialog.UpdateDynamicEntities gesendet werden darf
+        if (nicknameEntitiesDirective(profile)) {
+            return ask(h, `Wohin möchtest du? Frag zum Beispiel: wann muss ich los ${examples}.`, MESSAGES.helpReprompt);
+        }
         return elicit(h, 'NextDepartureIntent', 'place', `Wohin möchtest du? Zum Beispiel ${examples}.`);
     }
 };
@@ -566,9 +588,13 @@ const ClearPendingInterceptor = {
 };
 
 // FR-P3: eigene Spitznamen als dynamische Entitäten, sobald eine Sitzung offen bleibt
+// Alexa verbietet Dialog.UpdateDynamicEntities zusammen mit anderen Dialog.*-Direktiven (z. B. Dialog.ElicitSlot)
 const NicknameEntitiesInterceptor = {
     async process(h, response) {
         if (!response || response.shouldEndSession !== false) {
+            return;
+        }
+        if ((response.directives || []).some((d) => d.type && d.type.startsWith('Dialog.'))) {
             return;
         }
         const session = h.attributesManager.getSessionAttributes();

@@ -82,12 +82,7 @@ function leaveTime(journey, place, ctx) {
         return walkOnly(place);
     }
     const leave = leaveMinutes(journey, ctx.now, ctx.home.walkMinutes);
-    let head;
-    if (leave <= 0) {
-        head = 'Du musst jetzt sofort los';
-    } else {
-        head = leave === 1 ? 'Du musst in einer Minute los' : `Du musst in ${leave} Minuten los`;
-    }
+    const head = leave <= 1 ? 'Du musst jetzt sofort los' : `Du musst in ${leave} Minuten los`;
     return `${head} ${place.to}. Die Linie ${ride.line} fährt um ${formatTime(ride.departure)} Uhr`
         + `${withComma(fromPhrase(ride, ctx.home))}${withComma(delayPhrase(ride))}${withComma(changesPhrase(journey))}.`;
 }
@@ -129,12 +124,13 @@ function route(journey, place, ctx) {
             continue;
         }
         const mode = MODES[leg.mode];
+        const direction = leg.direction ? ` Richtung ${leg.direction}` : '';
         const details = [platformPhrase(leg), delayPhrase(leg)].filter(Boolean).join(', ');
         if (rideCount === 0) {
-            sentences.push(`Nimm um ${formatTime(leg.departure)} Uhr ${mode.acc} Linie ${leg.line} Richtung ${leg.direction}`
+            sentences.push(`Nimm um ${formatTime(leg.departure)} Uhr ${mode.acc} Linie ${leg.line}${direction}`
                 + `${fromPhrase(leg, ctx.home) ? ` ${fromPhrase(leg, ctx.home)}` : ''}${details ? `, ${details},` : ''} bis ${leg.to}.`);
         } else {
-            sentences.push(`${rideCount === 1 ? 'Dort' : 'Danach'} steigst du um ${mode.into} Linie ${leg.line} Richtung ${leg.direction}, `
+            sentences.push(`${rideCount === 1 ? 'Dort' : 'Danach'} steigst du um ${mode.into} Linie ${leg.line}${direction}, `
                 + `ab ${formatTime(leg.departure)} Uhr${withComma(details)}, bis ${leg.to}.`);
         }
         rideCount += 1;

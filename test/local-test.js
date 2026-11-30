@@ -120,6 +120,10 @@ async function step(label, conversation, request, checks) {
         if (/undefined|NaN|null|\[object/.test(said)) {
             problems.push('Antwort enthält undefined/NaN/null');
         }
+        const dialogDirectives = (res.response.directives || []).filter((d) => d.type && d.type.startsWith('Dialog.'));
+        if (dialogDirectives.length > 1) {
+            problems.push(`Mehrere Dialog-Direktiven in einer Antwort: ${dialogDirectives.map((d) => d.type).join(', ')}`);
+        }
         if (checks.text instanceof RegExp && !checks.text.test(said)) {
             problems.push(`erwartet Muster ${checks.text}`);
         }
@@ -360,6 +364,10 @@ async function dialogTests() {
         await step('Mehrdeutig: "Rathaus"', c, intent('SetHomeIntent', stop('rathaus', 'de:08421:1002', 'de:09775:1710')), {
             text: 'Meinst du Rathaus Ulm oder Neu-Ulm Rathaus?', elicit: 'SetHomeIntent.stop'
         });
+        await step('Genauer Name löst Mehrdeutigkeit auf: "Rathaus Ulm"', c,
+            intent('SetHomeIntent', stop('rathaus ulm', 'de:08421:1002', 'de:09775:1710', 'de:08421:1133', 'de:08421:1163')), {
+                text: 'Ich speichere dein Zuhause: Rathaus Ulm. Richtig?', end: false
+            });
         await step('Unbekannte Haltestelle', c, intent('SetHomeIntent', stop('uni süd dortmund')), {
             text: 'Die Haltestelle uni süd dortmund kenne ich nicht. An welcher Haltestelle wohnst du?', elicit: 'SetHomeIntent.stop'
         });
@@ -394,8 +402,9 @@ async function dialogTests() {
         await step('Fester Name als Spitzname abgelehnt', new Conversation(skill), intent('AddNicknameIntent', plain('nickname', 'büro'), place('arbeit')), {
             text: 'büro verstehe ich schon als Arbeit.'
         });
-        await step('Start sendet Spitznamen als dynamische Entitäten', new Conversation(skill), LAUNCH, {
-            elicit: 'NextDepartureIntent.place',
+        await step('Start sendet Spitznamen als dynamische Entitäten (ohne ElicitSlot)', new Conversation(skill), LAUNCH, {
+            text: /^Wohin möchtest du\? Frag zum Beispiel: wann muss ich los zur Arbeit\.$/,
+            end: false,
             extra: (r) => {
                 const d = directive(r, 'Dialog.UpdateDynamicEntities');
                 return d && d.types[0].values[0].name.synonyms.includes('werkstatt') ? null : 'Dialog.UpdateDynamicEntities fehlt';
