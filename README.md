@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/icons/icon.svg" alt="Spatzenbus Icon" width="128" height="128">
+</p>
+
 # Spatzenbus (Alexa Skill)
 
 German Alexa skill for real-time bus and tram departures in the Stadtwerke Ulm/Neu-Ulm (SWU) public transport network.
