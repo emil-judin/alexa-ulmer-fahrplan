@@ -1,5 +1,5 @@
 /* *
- * Spatzenbus – sagt dir, wann du losmusst und wie du von zu Hause zu deinen Orten kommst.
+ * Spatzenbus - sagt dir, wann du losmusst und wie du von zu Hause zu deinen Orten kommst.
  * Verbindungen: EFA-BW (NVBW / MobiData BW). Haltestellen: SWU-Netz (lambda/stops.json,
  * erzeugt von scripts/build-model.js). Anforderungen: REQUIREMENTS.md.
  * */
@@ -12,6 +12,8 @@ const STOPS = require('./stops.json');
 
 const MAX_TRAVEL_MINUTES = 90;
 const NEXT_DEPARTURES_COUNT = 3;
+const MAX_NICKNAME_LENGTH = 40;
+const MAX_NICKNAMES_PER_PLACE = 10;
 
 const QUERIES = {
     NextDepartureIntent: 'next',
@@ -403,6 +405,9 @@ const AddNicknameIntentHandler = {
             return elicit(h, 'AddNicknameIntent', 'nickname', 'Welchen Spitznamen möchtest du hinzufügen?',
                 { place: place && place.key ? PLACES[place.key].label : undefined });
         }
+        if (nickname.length > MAX_NICKNAME_LENGTH) {
+            return answer(h, 'Dieser Spitzname ist zu lang. Bitte wähle ein kürzeres Wort.');
+        }
         if (!place) {
             return elicit(h, 'AddNicknameIntent', 'place', `Zu welchem Ort gehört ${nickname}?`, { nickname });
         }
@@ -422,6 +427,9 @@ const AddNicknameIntentHandler = {
         }
         if (owner && owner.user === place.key) {
             return answer(h, `${nickname} kenne ich schon als ${label}.`);
+        }
+        if ((target.nicknames || []).length >= MAX_NICKNAMES_PER_PLACE) {
+            return answer(h, `Für ${label} sind schon ${MAX_NICKNAMES_PER_PLACE} Spitznamen gespeichert.`);
         }
         if (owner && owner.user) {
             setPending(h, { action: 'moveNickname', nickname, from: owner.user, to: place.key });

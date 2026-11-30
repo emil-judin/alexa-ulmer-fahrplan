@@ -1,8 +1,8 @@
-# Requirements – Spatzenbus (Alexa skill)
+# Requirements - Spatzenbus (Alexa skill)
 
-Private German (de-DE) Alexa skill for one household in Ulm/Neu-Ulm. It answers when to leave
+German (de-DE) Alexa skill for public transport in Ulm/Neu-Ulm. It answers when to leave
 and how to get to saved places by bus or tram, using live public-transport data.
-Kept deliberately small: one home, a few places, SWU network only.
+Kept deliberately small: one home, a few places, SWU network only, distributed in Germany (DE).
 
 Status: agreed 2026-11-04. Skill name "Spatzenbus", invocation name "spatzen bus".
 
@@ -20,7 +20,6 @@ Status: agreed 2026-11-04. Skill name "Spatzenbus", invocation name "spatzen bus
 - Trips that don't start at home (e.g. "von der Arbeit nach Hause").
 - Several homes per account, per-voice-profile data.
 - Reminders/notifications, Echo Show screens (APL), fares, disruption notices.
-- Publishing to the Alexa Skill Store (skill stays in the development stage, which works on all of the account's devices).
 
 ## 2. Data sources
 
@@ -30,7 +29,7 @@ Status: agreed 2026-11-04. Skill name "Spatzenbus", invocation name "spatzen bus
 | SWU Mobility API, `https://api.swu.de/mobility/v1/stop/attributes/BaseData` | List of stops in the network (names, stop numbers) | Build time (script) |
 | EFA-BW, `XML_STOPFINDER_REQUEST` | Confirms each stop ID and adds the town name | Build time (script) |
 
-- No API keys. EFA-BW data is licensed "Datenlizenz Deutschland – Namensnennung 2.0"; attribution ("Fahrplandaten: NVBW / MobiData BW") goes into the skill description.
+- No API keys. EFA-BW data is licensed "Datenlizenz Deutschland - Namensnennung 2.0"; attribution ("Fahrplandaten: NVBW / MobiData BW") goes into the skill description.
 - Stop IDs are DHIDs without platform, e.g. `de:08421:1058` (Ulm, Ostplatz), `de:09775:1743` (Hochschule Neu-Ulm). The ID is taken from the SWU platform code where available, otherwise built from the SWU stop number with the district prefixes `de:08421` (Ulm), `de:09775` (Landkreis Neu-Ulm), `de:08425` (Alb-Donau-Kreis) and confirmed via EFA-BW.
 - EFA times are UTC (`…Z`) and must be spoken in Europe/Berlin time.
 
@@ -52,7 +51,7 @@ Status: agreed 2026-11-04. Skill name "Spatzenbus", invocation name "spatzen bus
   | Familie | Eltern, Oma, Opa |
 
 - **FR-P2** A place only exists for a user after they assign a stop to it.
-- **FR-P3** Users can add their own nicknames to a place ("Alexa, sag spatzen bus, Werkstatt heißt auch Arbeit"). They are stored with the place and registered with Alexa at the start of each session (Dialog.UpdateDynamicEntities). Matching also falls back to the stored list in code.
+- **FR-P3** Users can add their own nicknames to a place ("Alexa, sag spatzen bus, Werkstatt heißt auch Arbeit"; max 40 chars, up to 10 per place). They are stored with the place and registered with Alexa on the first open-session turn without another `Dialog.*` directive (`Dialog.UpdateDynamicEntities`). Matching also falls back to the stored list in code.
 - **FR-P4** A nickname may belong to only one place; adding a duplicate asks which place should keep it.
 
 ## 4. Setup and settings (by voice)
@@ -60,16 +59,16 @@ Status: agreed 2026-11-04. Skill name "Spatzenbus", invocation name "spatzen bus
 - **FR-S1** First launch without a saved home starts setup: home stop → walking time in minutes → offer to save a first place.
 - **FR-S2** Stops are recognised only from a generated slot type containing the SWU network stops (value ID = stop DHID, plus generated variants such as "Uni Süd" for "Universität Süd"). There is no free-text or Germany-wide search.
 - **FR-S3** If Alexa's match is ambiguous (e.g. "Rathaus" → Rathaus Ulm, Rathaus Neu-Ulm, Altes Rathaus …), ask among up to 3 options; with more, ask for the exact name. Unrecognised input is asked again.
-- **FR-S4** Before saving, confirm with the full name including the town: "Ich speichere Arbeit: Ulm, Rathaus. Richtig?"
+- **FR-S4** Before saving, confirm with the full name including the town: "Ich speichere Arbeit: Rathaus Ulm. Richtig?" (or "Ostplatz in Ulm" when the town is not already part of the stop name).
 - **FR-S5** On saving a place, run one journey query from home. With no connection or more than 90 minutes travel time, warn and ask again for confirmation.
 - **FR-S6** Commands (examples):
-  - "Mein Zuhause ist Ostplatz" / "Ich wohne an der Haltestelle …" – set home
-  - "Ich laufe vier Minuten zur Haltestelle" – set walking time
-  - "Meine Arbeit ist Rathaus Ulm" – set/replace a place
-  - "Lösche Uni" – delete a place
-  - "Welche Orte kennst du?" – read back home, walking time, places and nicknames
-  - "Werkstatt heißt auch Arbeit" – add a nickname
-  - "Lösche alle meine Daten" – delete the profile (with confirmation)
+  - "Mein Zuhause ist Ostplatz" / "Ich wohne an der Haltestelle …" - set home
+  - "Ich laufe vier Minuten zur Haltestelle" - set walking time
+  - "Meine Arbeit ist Rathaus Ulm" - set/replace a place
+  - "Lösche Uni" - delete a place
+  - "Welche Orte kennst du?" - read back home, walking time, places and nicknames
+  - "Werkstatt heißt auch Arbeit" - add a nickname
+  - "Lösche alle meine Daten" - delete the profile (with confirmation)
 
 ## 5. Questions and answers
 
@@ -84,7 +83,7 @@ Status: agreed 2026-11-04. Skill name "Spatzenbus", invocation name "spatzen bus
 - **FR-Q6 Full route.** "Wie komme ich zur Uni?" → each leg with line, departure stop and time, change stop and arrival time.
   > "Du nimmst um 07:47 Uhr die Linie 4 bis Ehinger Tor, an 07:58 Uhr. Dort steigst du um in die Straßenbahn Linie 2 um 08:02 Uhr und bist um 08:14 Uhr an der Universität Süd."
 - **FR-Q7** "Bus" vs "Straßenbahn" follows the vehicle type from EFA. Delays ≥ 1 minute and early departures ≥ 1 minute are mentioned.
-- **FR-Q8** A query for a place that is not set: "Arbeit hast du noch nicht gespeichert. Sag zum Beispiel: meine Arbeit ist Rathaus Ulm."
+- **FR-Q8** A query for a place that is not set: "Arbeit hast du noch nicht gespeichert. Sag zum Beispiel: speichere Arbeit als Rathaus Ulm."
 
 ## 6. General behaviour
 
@@ -97,7 +96,7 @@ Status: agreed 2026-11-04. Skill name "Spatzenbus", invocation name "spatzen bus
 
 - **NFR-1** Answer within ~3 s (Alexa limit 8 s): one EFA call per query; EFA timeout 5 s.
 - **NFR-2** Correct times regardless of server time zone (Lambda runs in UTC).
-- **NFR-3** Dependencies: `ask-sdk-core`, `ask-sdk-model`, and AWS SDK v3 (`@aws-sdk/client-dynamodb`, `@aws-sdk/lib-dynamodb`) for the DynamoDB table that comes with Alexa-hosted skills, via a small own persistence adapter. (The official `ask-sdk-dynamodb-persistence-adapter` still depends on AWS SDK v2, end of support since 2025-09.) AWS SDK v3 needs Node.js ≥ 20. Node's built-in `https`, nothing else.
+- **NFR-3** Dependencies: `ask-sdk-core`, `ask-sdk-model`, and Node's built-in `https`/`zlib`. DynamoDB persistence uses a small custom adapter (`lambda/store.js`) that uses the runtime's built-in AWS SDK v2 on Alexa-hosted Node 16 and automatically falls back to AWS SDK v3 on Node 18+.
 - **NFR-4** Small codebase: roughly double the current size at most.
 - **NFR-5** Personal data stored: home and place stops, walking time, nicknames. Nothing else; deletable by voice (FR-S6).
 
@@ -107,20 +106,20 @@ Status: agreed 2026-11-04. Skill name "Spatzenbus", invocation name "spatzen bus
 ```json
 {
   "version": 1,
-  "home": { "stopId": "de:08421:1058", "name": "Ulm, Ostplatz", "walkMinutes": 4 },
+  "home": { "stopId": "de:08421:1058", "name": "Ostplatz", "town": "Ulm", "walkMinutes": 4 },
   "places": {
-    "arbeit": { "stopId": "de:08421:1002", "name": "Ulm, Rathaus", "nicknames": ["werkstatt"] },
-    "uni":    { "stopId": "de:08421:1240", "name": "Ulm, Universität Süd", "nicknames": [] }
+    "arbeit": { "stopId": "de:08421:1002", "name": "Rathaus Ulm", "town": "Ulm", "nicknames": ["werkstatt"] },
+    "uni":    { "stopId": "de:08421:1240", "name": "Universität Süd", "town": "Ulm", "nicknames": [] }
   }
 }
 ```
 
 **Testing**
 - **T-1** Local test script calls the handler with fake request envelopes, using an in-memory store preloaded with a test profile (debug mode), so no voice setup and no DynamoDB is needed.
-- **T-2** Live run against EFA-BW, plus simulated failures (HTTP error, timeout, invalid JSON, no journey).
+- **T-2** Live run against EFA-BW, plus simulated failures (HTTP error, network error, retry on socket hang up, invalid JSON, no journey).
 - **T-3** Each case checks the answer and reports pass/fail; exit code ≠ 0 on failure.
 - **T-4** Health check: home and place stop IDs of the test profile still resolve in EFA-BW.
-- **T-5** Stop-list generator script reports stops without platforms (skipped) and duplicate names.
+- **T-5** Stop-list generator script probes district prefixes for stops without SWU platform IDs, reports stops unknown to EFA-BW (skipped), and disambiguates duplicate names by appending the town.
 
 ## 9. Name
 
@@ -128,7 +127,7 @@ Status: agreed 2026-11-04. Skill name "Spatzenbus", invocation name "spatzen bus
 
 ## 10. Build order
 
-1. EFA-BW client and journey queries with a fixed test profile (FR-Q*, T-1–T-3).
+1. EFA-BW client and journey queries with a fixed test profile (FR-Q*, T-1-T-3).
 2. Stop-list and interaction-model generator (`scripts/build-model.js`) with place and stop slots.
 3. Voice setup, DynamoDB storage, settings commands (FR-S*).
 4. User nicknames (FR-P3, FR-P4).

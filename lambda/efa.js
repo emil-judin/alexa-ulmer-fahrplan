@@ -7,6 +7,8 @@ const zlib = require('zlib');
 
 const TRIP_URL = 'https://www.efa-bw.de/mobidata-bw/XML_TRIP_REQUEST2';
 const TIMEOUT_MS = 5000;
+const MAX_RESPONSE_BYTES = 2 * 1024 * 1024;
+const USER_AGENT = 'Spatzenbus-Alexa-Skill/3.0';
 const TIME_ZONE = 'Europe/Berlin';
 // EFA liefert manchmal Fahrten kurz vor der angefragten Zeit; ein paar mehr anfragen und danach filtern
 const EXTRA_TRIPS = 3;
@@ -23,22 +25,44 @@ class EfaError extends Error {
 function httpGetJson(url) {
     return new Promise((resolve, reject) => {
         let timedOut = false;
-        const req = https.get(url, { headers: { Accept: 'application/json', 'Accept-Encoding': 'gzip' } }, (res) => {
+        let settled = false;
+        const finish = (fn, value) => {
+            if (!settled) {
+                settled = true;
+                fn(value);
+            }
+        };
+        const headers = { Accept: 'application/json', 'Accept-Encoding': 'gzip', 'User-Agent': USER_AGENT };
+        const req = https.get(url, { headers }, (res) => {
             const gzipped = res.headers && res.headers['content-encoding'] === 'gzip';
             const stream = gzipped ? res.pipe(zlib.createGunzip()) : res;
             let data = '';
+            let bytes = 0;
             stream.setEncoding('utf8');
-            stream.on('error', (e) => reject(new EfaError(`Entpacken fehlgeschlagen: ${e.message}`)));
-            stream.on('data', (chunk) => { data += chunk; });
+            stream.on('error', (e) => {
+                if (typeof res.resume === 'function') {
+                    res.resume();
+                }
+                finish(reject, new EfaError(`Entpacken fehlgeschlagen: ${e.message}`));
+            });
+            stream.on('data', (chunk) => {
+                bytes += Buffer.byteLength(chunk, 'utf8');
+                if (bytes > MAX_RESPONSE_BYTES) {
+                    req.destroy();
+                    finish(reject, new EfaError('Antwort zu groß'));
+                    return;
+                }
+                data += chunk;
+            });
             stream.on('end', () => {
                 if (res.statusCode !== 200) {
-                    reject(new EfaError(`HTTP ${res.statusCode}: ${data.slice(0, 200)}`));
+                    finish(reject, new EfaError(`HTTP ${res.statusCode}: ${data.slice(0, 200)}`));
                     return;
                 }
                 try {
-                    resolve(JSON.parse(data));
+                    finish(resolve, JSON.parse(data));
                 } catch (e) {
-                    reject(new EfaError(`Ungültiges JSON: ${e.message}`));
+                    finish(reject, new EfaError(`Ungültiges JSON: ${e.message}`));
                 }
             });
         });
@@ -47,7 +71,7 @@ function httpGetJson(url) {
             req.destroy(new Error(`Timeout nach ${TIMEOUT_MS} ms`));
         });
         // Verbindungsabbrüche (z. B. "socket hang up") dürfen einmal wiederholt werden, Timeouts nicht
-        req.on('error', (e) => reject(new EfaError(e.message, !timedOut)));
+        req.on('error', (e) => finish(reject, new EfaError(e.message, !timedOut)));
     });
 }
 
@@ -77,7 +101,7 @@ function toDate(value) {
     return value ? new Date(value) : null;
 }
 
-// Produktklassen laut EFA: 0–3 Bahn, 4 Straßenbahn, 5–7 und 10 Bus, ab 97 Fußweg
+// Produktklassen laut EFA: 0-3 Bahn, 4 Straßenbahn, 5-7 und 10 Bus, ab 97 Fußweg
 function legMode(transportation) {
     const productClass = transportation && transportation.product ? transportation.product.class : 100;
     if (productClass >= 97) {
@@ -100,17 +124,19 @@ function stopId(point) {
 
 function parseLeg(leg) {
     const t = leg.transportation || {};
-    const departurePlanned = toDate(leg.origin.departureTimePlanned);
-    const departure = toDate(leg.origin.departureTimeEstimated) || departurePlanned;
-    const arrival = toDate(leg.destination.arrivalTimeEstimated) || toDate(leg.destination.arrivalTimePlanned);
+    const origin = leg.origin || {};
+    const destination = leg.destination || {};
+    const departurePlanned = toDate(origin.departureTimePlanned);
+    const departure = toDate(origin.departureTimeEstimated) || departurePlanned;
+    const arrival = toDate(destination.arrivalTimeEstimated) || toDate(destination.arrivalTimePlanned);
     return {
         mode: legMode(t),
         line: t.disassembledName || t.number || '',
         direction: (t.destination && t.destination.name) || '',
-        from: stopName(leg.origin),
-        fromId: stopId(leg.origin),
-        to: stopName(leg.destination),
-        platform: (leg.origin.properties && leg.origin.properties.platform) || '',
+        from: stopName(origin),
+        fromId: stopId(origin),
+        to: stopName(destination),
+        platform: (origin.properties && origin.properties.platform) || '',
         departure,
         delayMinutes: departure && departurePlanned ? Math.round((departure - departurePlanned) / 60000) : 0,
         arrival,
@@ -119,7 +145,7 @@ function parseLeg(leg) {
 }
 
 function parseJourney(journey) {
-    const legs = journey.legs.map(parseLeg);
+    const legs = Array.isArray(journey.legs) ? journey.legs.map(parseLeg) : [];
     const rides = legs.filter((l) => l.mode !== 'walk');
     const first = legs.find((l) => l.departure);
     const last = legs.slice().reverse().find((l) => l.arrival);
@@ -173,7 +199,7 @@ async function findJourneys(fromId, toId, departAt, count) {
         throw new EfaError('Leere Antwort');
     }
     if (!Array.isArray(json.journeys)) {
-        // z. B. "keine Verbindung gefunden" – steht in systemMessages
+        // z. B. "keine Verbindung gefunden" - steht in systemMessages
         console.log('EFA ohne Verbindungen:', JSON.stringify(json.systemMessages || []).slice(0, 300));
         return [];
     }

@@ -27,12 +27,25 @@
       }
     },
     "manifestVersion": "1.0",
+    "privacyAndCompliance": {
+      "allowsPurchases": false,
+      "containsAds": false,
+      "isChildDirected": false,
+      "isExportCompliant": true,
+      "locales": {
+        "de-DE": {}
+      },
+      "usesPersonalInfo": false
+    },
     "publishingInformation": {
-      "distributionCountries": [],
-      "isAvailableWorldwide": true,
+      "category": "PUBLIC_TRANSPORTATION",
+      "distributionCountries": [
+        "DE"
+      ],
+      "isAvailableWorldwide": false,
       "locales": {
         "de-DE": {
-          "description": "Der Spatzenbus sagt dir, wann du losmusst und wie du von deiner Haltestelle zu Hause zu deinen Orten kommst – zur Arbeit, zur Uni, in die Stadt und mehr. Du speicherst dein Zuhause und deine Orte einfach per Sprache. Der Skill nennt Linie, Abfahrtszeit und Verspätung oder auf Wunsch die ganze Verbindung mit Umstiegen. Unterstützt werden alle Haltestellen im Netz der Stadtwerke Ulm/Neu-Ulm. Fahrplandaten: NVBW / MobiData BW (EFA-BW), Datenlizenz Deutschland – Namensnennung 2.0. Haltestellenliste: SWU Mobility API (CC-0).",
+          "description": "Der Spatzenbus sagt dir, wann du losmusst und wie du von deiner Haltestelle zu Hause zu deinen Orten kommst - zur Arbeit, zur Uni, in die Stadt und mehr. Du speicherst dein Zuhause und deine Orte einfach per Sprache. Der Skill nennt Linie, Abfahrtszeit und Verspätung oder auf Wunsch die ganze Verbindung mit Umstiegen. Unterstützt werden alle Haltestellen im Netz der Stadtwerke Ulm/Neu-Ulm. Unabhängiger Open-Source-Skill, nicht verbunden mit SWU oder DING. Fahrplandaten: NVBW / MobiData BW (EFA-BW), Datenlizenz Deutschland - Namensnennung 2.0. Haltestellenliste: SWU Mobility API (CC-0).",
           "examplePhrases": [
             "Alexa, öffne spatzen bus",
             "Alexa, frag spatzen bus wann muss ich los zur arbeit",
@@ -51,7 +64,7 @@
           "summary": "Wann muss ich los? Bus- und Straßenbahn-Verbindungen in Ulm und Neu-Ulm in Echtzeit."
         }
       },
-      "testingInstructions": "Privater Skill. Beim ersten Start fragt der Skill nach der Haltestelle zu Hause und dem Fußweg. Danach z. B. \"meine Arbeit ist Rathaus Ulm\" sagen und fragen: \"wann muss ich los zur Arbeit\" oder \"wie komme ich zur Arbeit\". Daten live von EFA-BW (https://www.efa-bw.de/mobidata-bw/), ohne Anmeldung."
+      "testingInstructions": "No account or login required. Live public-transport data via EFA-BW (https://www.efa-bw.de/mobidata-bw/). Test flow (de-DE): 1) Say \"Alexa, öffne spatzen bus\" -> stop \"Ostplatz\" -> \"Ja\" -> walking time \"4\" -> \"Ja\" -> place \"Arbeit\" -> stop \"Rathaus Ulm\" -> \"Ja\" -> \"Nein\". 2) Test queries: \"wann muss ich los zur Arbeit\", \"wann kommt der nächste Bus zur Arbeit\", \"wie komme ich zur Arbeit\". 3) Optional custom nickname: \"Werkstatt heißt auch Arbeit\". 4) Delete all stored data: \"Lösche alle meine Daten\" -> \"Ja\"."
     }
   }
 }

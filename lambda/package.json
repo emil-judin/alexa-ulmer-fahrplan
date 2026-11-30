@@ -1,13 +1,12 @@
 {
   "name": "spatzenbus",
   "version": "3.0.0",
-  "description": "Alexa-Skill Spatzenbus: Bus- und Straßenbahnverbindungen in Ulm/Neu-Ulm",
+  "description": "Alexa skill Spatzenbus: real-time bus and tram departures in Ulm/Neu-Ulm",
   "main": "index.js",
   "scripts": {
     "test": "node ../test/local-test.js"
   },
-  "license": "UNLICENSED",
-  "private": true,
+  "license": "PolyForm-Noncommercial-1.0.0",
   "dependencies": {
     "ask-sdk-core": "^2.14.0",
     "ask-sdk-model": "^1.86.0"

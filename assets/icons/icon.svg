@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <title>Spatzenbus Icon</title>
+  <!-- Anthracite Ulm stele background -->
+  <rect width="512" height="512" rx="108" fill="#252A30"/>
+
+  <!-- Large centered Ulm Haltestelle emblem -->
+  <circle cx="256" cy="256" r="200" fill="#FFD200"/>
+  <circle cx="256" cy="256" r="188" fill="#00995A"/>
+  <circle cx="256" cy="256" r="148" fill="#FFD200"/>
+
+  <!-- Tall German "H" with vertically centered crossbar (y=240..272, center=256) -->
+  <g fill="#00995A">
+    <rect x="176" y="152" width="36" height="208" rx="6"/>
+    <rect x="300" y="152" width="36" height="208" rx="6"/>
+    <rect x="176" y="240" width="160" height="32" rx="4"/>
+  </g>
+
+  <!-- Upright alert male house sparrow perched cleanly on the centered H crossbar -->
+  <g>
+    <defs>
+      <clipPath id="sparrow-silhouette">
+        <ellipse cx="254" cy="198" rx="42" ry="29" transform="rotate(-14 254 198)"/>
+        <circle cx="280" cy="166" r="22"/>
+      </clipPath>
+    </defs>
+
+    <!-- Legs symmetrically centered on the H, ending flush at y=240 -->
+    <line x1="246" y1="224" x2="246" y2="240" stroke="#181C20" stroke-width="9" stroke-linecap="butt"/>
+    <line x1="266" y1="224" x2="266" y2="240" stroke="#181C20" stroke-width="9" stroke-linecap="butt"/>
+
+    <!-- Unified outer black outline -->
+    <g fill="#181C20" stroke="#181C20" stroke-width="12" stroke-linejoin="round" stroke-linecap="round">
+      <polygon points="218,204 176,198 192,222"/>
+      <ellipse cx="254" cy="198" rx="42" ry="29" transform="rotate(-14 254 198)"/>
+      <circle cx="280" cy="166" r="22"/>
+      <polygon points="298,159 321,162 299,173"/>
+    </g>
+
+    <!-- Tail -->
+    <polygon points="218,204 176,198 192,222" fill="#5E402B"/>
+
+    <!-- Seamless plumage clipped to unified silhouette -->
+    <g clip-path="url(#sparrow-silhouette)">
+      <rect x="196" y="136" width="120" height="98" fill="#C9BEB0"/>
+      <!-- Chestnut crown, nape, and back -->
+      <path d="M198,140 L312,140 L312,163 Q278,162 260,180 Q236,204 198,204 Z" fill="#8B4D2B"/>
+      <!-- Male sparrow black throat bib -->
+      <path d="M280,162 L312,162 L312,210 Q288,208 278,190 Q276,174 280,162 Z" fill="#23262A"/>
+      <!-- Warm brown wing extending seamlessly into the chestnut back -->
+      <path d="M266,173 Q236,180 216,213 Q246,222 272,188 Q276,178 266,173 Z" fill="#6F472B"/>
+    </g>
+
+    <!-- Beak and eye (matching body beige-grey) -->
+    <polygon points="299,159 321,162 300,173" fill="#32353A"/>
+    <circle cx="288" cy="164" r="4.5" fill="#C9BEB0"/>
+  </g>
+</svg>

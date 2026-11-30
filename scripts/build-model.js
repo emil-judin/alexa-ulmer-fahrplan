@@ -128,8 +128,9 @@ function stopSynonyms(id, stop, valueName) {
         names.add(`${stop.town} ${stop.name}`);
     }
     // "Bahnhof Neu-Ulm" -> "Bahnhof", "Rathaus Ulm" -> "Rathaus": mehrdeutig gewollt, führt zur Rückfrage
+    const escapedTown = stop.town.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
     for (const name of [stop.name, stop.swu]) {
-        const withoutTown = name.replace(new RegExp(`(^|\\s)${stop.town}(?=\\s|$)`), ' ').replace(/\s+/g, ' ').trim();
+        const withoutTown = name.replace(new RegExp(`(^|\\s)${escapedTown}(?=\\s|$)`), ' ').replace(/\s+/g, ' ').trim();
         if (withoutTown && withoutTown !== name) {
             names.add(withoutTown);
         }
