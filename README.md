@@ -20,16 +20,16 @@ The skill remembers your home stop, walking time from the front door, and saved 
 
 ### Example Utterances (German)
 
-- *"Alexa, öffne spatzenbus"*
-- *"Alexa, frag spatzenbus, wann muss ich los zur Arbeit"*
-- *"Alexa, frag spatzenbus, wann kommt der nächste Bus in die Stadt"*
-- *"Alexa, frag spatzenbus, wann fahren die nächsten Busse zur Uni"*
-- *"Alexa, frag spatzenbus, wie komme ich zum Bahnhof"*
-- *"Alexa, sag spatzenbus, meine Arbeit ist Rathaus Ulm"*
-- *"Alexa, sag spatzenbus, ich laufe vier Minuten zur Haltestelle"*
-- *"Alexa, sag spatzenbus, Werkstatt heißt auch Arbeit"*
-- *"Alexa, sag spatzenbus, welche Orte kennst du"*
-- *"Alexa, sag spatzenbus, lösche alle meine Daten"*
+- *"Alexa, öffne ulmer spatzenbus"*
+- *"Alexa, frag ulmer spatzenbus, wann muss ich los zur Arbeit"*
+- *"Alexa, frag ulmer spatzenbus, wann kommt der nächste Bus in die Stadt"*
+- *"Alexa, frag ulmer spatzenbus, wann fahren die nächsten Busse zur Uni"*
+- *"Alexa, frag ulmer spatzenbus, wie komme ich zum Bahnhof"*
+- *"Alexa, sag ulmer spatzenbus, meine Arbeit ist Rathaus Ulm"*
+- *"Alexa, sag ulmer spatzenbus, ich laufe vier Minuten zur Haltestelle"*
+- *"Alexa, sag ulmer spatzenbus, Werkstatt heißt auch Arbeit"*
+- *"Alexa, sag ulmer spatzenbus, welche Orte kennst du"*
+- *"Alexa, sag ulmer spatzenbus, lösche alle meine Daten"*
 
 ## Project Structure
 

@@ -22,7 +22,7 @@ Es erfolgt keine Weitergabe zu Werbe-, Tracking- oder Analysezwecken.
 
 Deine Einstellungen bleiben gespeichert, bis du sie änderst oder löschst. Du kannst jederzeit alle gespeicherten Daten sofort per Sprache löschen:
 
-> *„Alexa, sag spatzenbus, lösche alle meine Daten.“*
+> *„Alexa, sag ulmer spatzenbus, lösche alle meine Daten.“*
 
 Nach deiner Bestätigung mit *„Ja“* wird dein kompletter Eintrag unwiderruflich aus der Datenbank entfernt.
 

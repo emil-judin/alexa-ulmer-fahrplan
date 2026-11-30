@@ -47,9 +47,9 @@
         "de-DE": {
           "description": "Der Spatzenbus sagt dir, wann du losmusst und wie du von deiner Haltestelle zu Hause zu deinen Orten kommst - zur Arbeit, zur Uni, in die Stadt und mehr. Du speicherst dein Zuhause und deine Orte einfach per Sprache. Der Skill nennt Linie, Abfahrtszeit und Verspätung oder auf Wunsch die ganze Verbindung mit Umstiegen. Unterstützt werden alle Haltestellen im Netz der Stadtwerke Ulm/Neu-Ulm. Unabhängiger Open-Source-Skill, nicht verbunden mit SWU oder DING. Fahrplandaten: NVBW / MobiData BW (EFA-BW), Datenlizenz Deutschland - Namensnennung 2.0. Haltestellenliste: SWU Mobility API (CC-0).",
           "examplePhrases": [
-            "Alexa, öffne spatzenbus",
-            "Alexa, frag spatzenbus wann muss ich los zur arbeit",
-            "Alexa, frag spatzenbus wie komme ich zur uni"
+            "Alexa, öffne ulmer spatzenbus",
+            "Alexa, frag ulmer spatzenbus wann muss ich los zur arbeit",
+            "Alexa, frag ulmer spatzenbus wie komme ich zur uni"
           ],
           "keywords": [
             "Bus",
@@ -64,7 +64,7 @@
           "summary": "Wann muss ich los? Bus- und Straßenbahn-Verbindungen in Ulm und Neu-Ulm in Echtzeit."
         }
       },
-      "testingInstructions": "No account or login required. Live public-transport data via EFA-BW (https://www.efa-bw.de/mobidata-bw/). Test flow (de-DE): 1) Say \"Alexa, öffne spatzenbus\" -> stop \"Ostplatz\" -> \"Ja\" -> walking time \"4\" -> \"Ja\" -> place \"Arbeit\" -> stop \"Rathaus Ulm\" -> \"Ja\" -> \"Nein\". 2) Test queries: \"wann muss ich los zur Arbeit\", \"wann kommt der nächste Bus zur Arbeit\", \"wie komme ich zur Arbeit\". 3) Optional custom nickname: \"Werkstatt heißt auch Arbeit\". 4) Delete all stored data: \"Lösche alle meine Daten\" -> \"Ja\"."
+      "testingInstructions": "No account or login required. Live public-transport data via EFA-BW (https://www.efa-bw.de/mobidata-bw/). Test flow (de-DE): 1) Say \"Alexa, öffne ulmer spatzenbus\" -> stop \"Ostplatz\" -> \"Ja\" -> walking time \"4\" -> \"Ja\" -> place \"Arbeit\" -> stop \"Rathaus Ulm\" -> \"Ja\" -> \"Nein\". 2) Test queries: \"wann muss ich los zur Arbeit\", \"wann kommt der nächste Bus zur Arbeit\", \"wie komme ich zur Arbeit\". 3) Optional custom nickname: \"Werkstatt heißt auch Arbeit\". 4) Delete all stored data: \"Lösche alle meine Daten\" -> \"Ja\"."
     }
   }
 }
