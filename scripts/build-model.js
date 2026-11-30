@@ -14,7 +14,7 @@ const { PLACES } = require('../lambda/places');
 const ROOT = path.join(__dirname, '..');
 const STOPS_FILE = path.join(ROOT, 'lambda', 'stops.json');
 const MODEL_FILE = path.join(ROOT, 'skill-package', 'interactionModels', 'custom', 'de-DE.json');
-const INVOCATION_NAME = 'spatzen bus';
+const INVOCATION_NAME = 'spatzenbus';
 
 const SWU_STOPS = 'https://api.swu.de/mobility/v1/stop/attributes/BaseData';
 const EFA_STOPFINDER = 'https://www.efa-bw.de/mobidata-bw/XML_STOPFINDER_REQUEST';
