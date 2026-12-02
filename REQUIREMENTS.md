@@ -4,7 +4,7 @@ German (de-DE) Alexa skill for public transport in Ulm/Neu-Ulm. It answers when 
 and how to get to saved places by bus or tram, using live public-transport data.
 Kept deliberately small: one home, a few places, SWU network only, distributed in Germany (DE).
 
-Status: agreed 2026-11-04. Skill name "Spatzenbus", invocation name "ulmer spatzenbus".
+Status: agreed 2026-11-04. Skill name "Ulmer Spatzenbus", invocation name "ulmer spatzenbus".
 
 ## 1. Scope
 
@@ -123,7 +123,7 @@ Status: agreed 2026-11-04. Skill name "Spatzenbus", invocation name "ulmer spatz
 
 ## 9. Name
 
-- Skill name "Spatzenbus", invocation name "ulmer spatzenbus".
+- Skill name "Ulmer Spatzenbus", invocation name "ulmer spatzenbus".
 
 ## 10. Build order
 
