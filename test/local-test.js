@@ -124,6 +124,10 @@ async function step(label, conversation, request, checks) {
         if (dialogDirectives.length > 1) {
             problems.push(`Mehrere Dialog-Direktiven in einer Antwort: ${dialogDirectives.map((d) => d.type).join(', ')}`);
         }
+        const elicitDir = directive(res, 'Dialog.ElicitSlot');
+        if (elicitDir && (request.type !== 'IntentRequest' || elicitDir.updatedIntent.name !== request.intent.name)) {
+            problems.push(`Dialog.ElicitSlot darf nicht von ${request.type === 'IntentRequest' ? request.intent.name : request.type} auf ${elicitDir.updatedIntent.name} wechseln`);
+        }
         if (checks.text instanceof RegExp && !checks.text.test(said)) {
             problems.push(`erwartet Muster ${checks.text}`);
         }
@@ -360,7 +364,9 @@ async function dialogTests() {
     try {
         const { store, skill } = fixedSkill(null);
         let c = new Conversation(skill);
-        await step('Erster Start fragt nach Zuhause', c, LAUNCH, { text: /^Willkommen beim Spatzenbus!.*An welcher Haltestelle wohnst du\?$/, elicit: 'SetHomeIntent.stop', end: false });
+        await step('Erster Start fragt nach Zuhause (ohne ElicitSlot)', c, LAUNCH, {
+            text: /^Willkommen beim Spatzenbus!.*mein Zuhause ist Ostplatz\.$/, end: false
+        });
         await step('Mehrdeutig: "Rathaus"', c, intent('SetHomeIntent', stop('rathaus', 'de:08421:1002', 'de:09775:1710')), {
             text: 'Meinst du Rathaus Ulm oder Neu-Ulm Rathaus?', elicit: 'SetHomeIntent.stop'
         });
@@ -374,12 +380,16 @@ async function dialogTests() {
         await step('Eindeutig: Ostplatz -> Bestätigung mit Ort', c, intent('SetHomeIntent', stop('ostplatz', 'de:08421:1058')), {
             text: 'Ich speichere dein Zuhause: Ostplatz in Ulm. Richtig?', end: false
         });
-        await step('Ja -> fragt nach Fußweg', c, intent('AMAZON.YesIntent'), { text: /^Gespeichert\. Wie viele Minuten/, elicit: 'SetWalkTimeIntent.minutes' });
+        await step('Ja -> fragt nach Fußweg (ohne ElicitSlot)', c, intent('AMAZON.YesIntent'), {
+            text: /^Gespeichert\. Wie viele Minuten.*ich laufe vier Minuten zur Haltestelle\.$/, end: false
+        });
         await step('Ungültiger Fußweg', c, intent('SetWalkTimeIntent', plain('minutes', '99')), { text: /^Bitte sag eine Zahl zwischen 0 und 60/, elicit: 'SetWalkTimeIntent.minutes' });
         await step('Fußweg 4 -> bietet Ort an', c, intent('SetWalkTimeIntent', plain('minutes', '4')), {
             text: 'Gespeichert: 4 Minuten Fußweg. Möchtest du jetzt einen Ort speichern, zum Beispiel deine Arbeit?', end: false
         });
-        await step('Ja -> fragt nach Ort', c, intent('AMAZON.YesIntent'), { elicit: 'SetPlaceIntent.place' });
+        await step('Ja -> fragt nach Ort (ohne ElicitSlot)', c, intent('AMAZON.YesIntent'), {
+            text: /^Welchen Ort möchtest du speichern\?.*meine Arbeit ist Rathaus Ulm\.$/, end: false
+        });
         await step('Arbeit ohne Haltestelle -> fragt nach Haltestelle', c, intent('SetPlaceIntent', place('arbeit')), {
             text: 'Welche Haltestelle soll ich für Arbeit speichern?', elicit: 'SetPlaceIntent.stop',
             extra: (r) => (directive(r, 'Dialog.ElicitSlot').updatedIntent.slots.place.value === 'Arbeit' ? null : 'Ort geht verloren')

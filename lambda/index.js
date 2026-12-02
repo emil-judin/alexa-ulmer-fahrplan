@@ -82,8 +82,11 @@ function ask(h, text, reprompt) {
     return h.responseBuilder.speak(speech.escapeSsml(text)).reprompt(speech.escapeSsml(reprompt || text)).getResponse();
 }
 
-// Fragt nach einem Slot, auch für einen anderen Intent als den aktuellen
+// Fragt nach einem Slot innerhalb desselben Intents (auf LaunchRequest oder Intent-Wechsel lehnt die Alexa-App Dialog.ElicitSlot ab)
 function elicit(h, targetIntent, slotName, text, values) {
+    if (intentName(h) !== targetIntent) {
+        return ask(h, text);
+    }
     return h.responseBuilder
         .speak(speech.escapeSsml(text))
         .reprompt(speech.escapeSsml(text))
@@ -126,7 +129,8 @@ function listOr(items) {
 }
 
 function startHomeSetup(h, prefix) {
-    return elicit(h, 'SetHomeIntent', 'stop', `${prefix}${MESSAGES.askHome}`);
+    return ask(h, `${prefix}${MESSAGES.askHome} Sag zum Beispiel: mein Zuhause ist Ostplatz.`,
+        'Sag zum Beispiel: mein Zuhause ist Ostplatz.');
 }
 
 function normalizeStopText(text) {
@@ -214,18 +218,16 @@ const LaunchRequestHandler = {
             return startHomeSetup(h, 'Willkommen beim Spatzenbus! Ich sage dir, wann dein Bus fährt. Zuerst: ');
         }
         if (profile.home.walkMinutes === undefined) {
-            return elicit(h, 'SetWalkTimeIntent', 'minutes', MESSAGES.askWalk);
+            return ask(h, `${MESSAGES.askWalk} Sag zum Beispiel: ich laufe vier Minuten zur Haltestelle.`,
+                'Sag zum Beispiel: ich laufe vier Minuten zur Haltestelle.');
         }
         const keys = savedPlaceKeys(profile);
         if (keys.length === 0) {
-            return elicit(h, 'SetPlaceIntent', 'place', `Du hast noch keine Orte gespeichert. ${MESSAGES.askPlace}`);
+            return ask(h, `Du hast noch keine Orte gespeichert. ${MESSAGES.askPlace} Sag zum Beispiel: meine Arbeit ist Rathaus Ulm.`,
+                'Sag zum Beispiel: meine Arbeit ist Rathaus Ulm.');
         }
         const examples = listOr(keys.slice(0, 2).map((key) => PLACES[key].to));
-        // Mit eigenen Spitznamen kein Dialog.ElicitSlot, damit Dialog.UpdateDynamicEntities gesendet werden darf
-        if (nicknameEntitiesDirective(profile)) {
-            return ask(h, `Wohin möchtest du? Frag zum Beispiel: wann muss ich los ${examples}.`, MESSAGES.helpReprompt);
-        }
-        return elicit(h, 'NextDepartureIntent', 'place', `Wohin möchtest du? Zum Beispiel ${examples}.`);
+        return ask(h, `Wohin möchtest du? Frag zum Beispiel: wann muss ich los ${examples}.`, MESSAGES.helpReprompt);
     }
 };
 
@@ -474,7 +476,8 @@ const YesIntentHandler = {
             }
             await saveProfile(h, profile);
             if (walk === undefined) {
-                return elicit(h, 'SetWalkTimeIntent', 'minutes', `Gespeichert. ${MESSAGES.askWalk}`);
+                return ask(h, `Gespeichert. ${MESSAGES.askWalk} Sag zum Beispiel: ich laufe vier Minuten zur Haltestelle.`,
+                    'Sag zum Beispiel: ich laufe vier Minuten zur Haltestelle.');
             }
             return answer(h, `Gespeichert. Dein Zuhause ist jetzt ${speech.stopLabel(profile.home)}.`);
         }
@@ -487,7 +490,8 @@ const YesIntentHandler = {
                 + 'Möchtest du noch einen Ort speichern?', MESSAGES.yesNoReprompt);
         }
         case 'offerPlace':
-            return elicit(h, 'SetPlaceIntent', 'place', 'Welcher Ort? Zum Beispiel Arbeit, Uni oder Stadt.');
+            return ask(h, 'Welchen Ort möchtest du speichern? Sag zum Beispiel: meine Arbeit ist Rathaus Ulm.',
+                'Sag zum Beispiel: meine Arbeit ist Rathaus Ulm.');
         case 'deleteProfile':
             await h.attributesManager.deletePersistentAttributes();
             return answer(h, 'Erledigt. Ich habe dein Zuhause und alle Orte gelöscht.');
@@ -520,11 +524,13 @@ const NoIntentHandler = {
             return answer(h, 'Okay.');
         }
         if (pending.action === 'setHome') {
-            return elicit(h, 'SetHomeIntent', 'stop', `Okay. ${MESSAGES.askHome}`);
+            return ask(h, `Okay. ${MESSAGES.askHome} Sag zum Beispiel: mein Zuhause ist Ostplatz.`,
+                'Sag zum Beispiel: mein Zuhause ist Ostplatz.');
         }
         if (pending.action === 'setPlace') {
             const { label } = PLACES[pending.place];
-            return elicit(h, 'SetPlaceIntent', 'stop', `Okay. Welche Haltestelle soll ich für ${label} speichern?`, { place: label });
+            return ask(h, `Okay. Sag zum Beispiel: speichere ${label} als Rathaus Ulm.`,
+                `Sag zum Beispiel: speichere ${label} als Rathaus Ulm.`);
         }
         if (pending.action === 'offerPlace') {
             const profile = await loadProfile(h);
