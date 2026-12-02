@@ -4,60 +4,35 @@
     <clipPath id="rounded-bg">
       <rect width="512" height="512" rx="108"/>
     </clipPath>
-    <!-- Single seamless closed path for body + head (inline for 100% SVG 1.1 + ImageMagick compatibility) -->
-    <clipPath id="sparrow-clip">
-      <path d="M280,144 C294,144 303,154 302,168 C301,176 297,181 295,186 C298,200 292,216 274,224 C254,232 226,227 215,212 C209,202 211,188 223,179 C235,170 248,169 258,167 C258,153 267,144 280,144 Z"/>
+    <clipPath id="bird-clip">
+      <path d="M286,128 C302,128 313,139 312,152 L338,157 L311,167 C309,174 306,178 304,183 C308,202 298,220 274,226 C248,232 220,224 206,208 L160,200 C154,199 152,193 156,188 L172,174 C176,171 180,171 185,173 L210,183 C222,169 242,162 259,158 C260,141 271,128 286,128 Z"/>
     </clipPath>
   </defs>
 
-  <!-- Ulm flag background: Black top, White bottom -->
   <g clip-path="url(#rounded-bg)">
     <rect x="0" y="0" width="512" height="256" fill="#181C20"/>
     <rect x="0" y="256" width="512" height="256" fill="#FFFFFF"/>
   </g>
-
-  <!-- Crisp dark outer rim separating the Haltestelle emblem cleanly from the white half -->
   <circle cx="256" cy="256" r="204" fill="#181C20"/>
   <circle cx="256" cy="256" r="196" fill="#FFD200"/>
   <circle cx="256" cy="256" r="184" fill="#00995A"/>
   <circle cx="256" cy="256" r="146" fill="#FFD200"/>
-
-  <!-- Tall German "H" with vertically centered crossbar (y=240..272, center=256) -->
   <g fill="#00995A">
     <rect x="176" y="152" width="36" height="208" rx="6"/>
     <rect x="300" y="152" width="36" height="208" rx="6"/>
     <rect x="176" y="240" width="160" height="32" rx="4"/>
   </g>
 
-  <!-- Upright alert male house sparrow perched cleanly on the centered H crossbar -->
   <g>
-    <!-- Legs symmetrically centered on the H, ending flush at y=240 -->
-    <line x1="246" y1="224" x2="246" y2="240" stroke="#181C20" stroke-width="9" stroke-linecap="butt"/>
-    <line x1="266" y1="224" x2="266" y2="240" stroke="#181C20" stroke-width="9" stroke-linecap="butt"/>
-
-    <!-- Unified outer black outline -->
-    <g fill="#181C20" stroke="#181C20" stroke-width="12" stroke-linejoin="round" stroke-linecap="round">
-      <polygon points="218,204 176,198 192,222"/>
-      <path d="M280,144 C294,144 303,154 302,168 C301,176 297,181 295,186 C298,200 292,216 274,224 C254,232 226,227 215,212 C209,202 211,188 223,179 C235,170 248,169 258,167 C258,153 267,144 280,144 Z"/>
-      <polygon points="298,159 321,162 299,173"/>
+    <line x1="244" y1="220" x2="244" y2="240" stroke="#181C20" stroke-width="10" stroke-linecap="butt"/>
+    <line x1="268" y1="220" x2="268" y2="240" stroke="#181C20" stroke-width="10" stroke-linecap="butt"/>
+    <path d="M286,128 C302,128 313,139 312,152 L338,157 L311,167 C309,174 306,178 304,183 C308,202 298,220 274,226 C248,232 220,224 206,208 L160,200 C154,199 152,193 156,188 L172,174 C176,171 180,171 185,173 L210,183 C222,169 242,162 259,158 C260,141 271,128 286,128 Z"
+          fill="#181C20" stroke="#181C20" stroke-width="12" stroke-linejoin="round" stroke-linecap="round"/>
+    <g clip-path="url(#bird-clip)">
+      <rect x="145" y="120" width="200" height="120" fill="#D4C9BA"/>
+      <path d="M148,124 L320,124 L320,152 Q278,156 244,188 Q210,214 148,210 Z" fill="#8B4D2B"/>
+      <path d="M286,150 L342,150 L342,208 Q296,206 284,184 Q282,164 286,150 Z" fill="#23262A"/>
     </g>
-
-    <!-- Tail -->
-    <polygon points="218,204 176,198 192,222" fill="#5E402B"/>
-
-    <!-- Seamless plumage clipped to single path -->
-    <g clip-path="url(#sparrow-clip)">
-      <rect x="200" y="138" width="115" height="98" fill="#C9BEB0"/>
-      <!-- Chestnut crown, nape, and back -->
-      <path d="M200,140 L312,140 L312,163 Q278,162 260,180 Q236,204 200,204 Z" fill="#8B4D2B"/>
-      <!-- Male sparrow black throat bib -->
-      <path d="M280,162 L312,162 L312,210 Q288,208 278,190 Q276,174 280,162 Z" fill="#23262A"/>
-      <!-- Warm brown wing extending seamlessly into the chestnut back -->
-      <path d="M266,173 Q236,180 216,213 Q246,222 272,188 Q276,178 266,173 Z" fill="#6F472B"/>
-    </g>
-
-    <!-- Beak and eye (matching body beige-grey) -->
-    <polygon points="299,159 321,162 300,173" fill="#32353A"/>
-    <circle cx="288" cy="164" r="4.5" fill="#C9BEB0"/>
+    <circle cx="295" cy="153" r="5.2" fill="#D4C9BA"/>
   </g>
 </svg>
