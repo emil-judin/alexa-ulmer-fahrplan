@@ -179,25 +179,38 @@ function expand(templates) {
 const QUERY_SAMPLES = {
     NextDepartureIntent: expand([
         'wann kommt der nächste bus {P}', 'wann fährt der nächste bus {P}', 'wann geht der nächste bus {P}',
-        'wann fährt die nächste straßenbahn {P}', 'wann fährt die nächste bahn {P}', 'nächster bus {P}',
+        'wann fährt die nächste straßenbahn {P}', 'wann kommt die nächste straßenbahn {P}',
+        'wann fährt die nächste bahn {P}', 'wann kommt die nächste bahn {P}',
+        'wann fährt die nächste tram {P}', 'wann kommt die nächste tram {P}',
+        'wann fährt ein bus {P}', 'wann kommt ein bus {P}',
+        'nächster bus {P}', 'nächste straßenbahn {P}', 'nächste bahn {P}', 'nächste verbindung {P}',
         'wann der nächste bus {P} fährt', 'wann der nächste bus {P} kommt', 'nach dem nächsten bus {P}',
-        'wann fährt was {P}', 'der nächste bus {P}',
+        'wann fährt was {P}', 'der nächste bus {P}', '{P}',
         'wann kommt der nächste bus', 'wann fährt der nächste bus', 'nächster bus', 'wann der nächste bus kommt'
     ]),
     LeaveTimeIntent: expand([
-        'wann muss ich los {P}', 'wann muss ich {P} los', 'wann soll ich los {P}', 'wann muss ich losgehen {P}',
-        'wann muss ich aus dem haus {P}', 'wann ich los muss {P}', 'wann ich {P} los muss', 'wann ich losgehen muss {P}',
-        'wann muss ich los', 'wann ich los muss', 'wann muss ich aus dem haus'
+        'wann muss ich los {P}', 'wann muss ich {P} los', 'wann soll ich los {P}', 'wann soll ich {P} los',
+        'wann muss ich losgehen {P}', 'wann muss ich {P} losgehen', 'wann gehe ich los {P}',
+        'wann muss ich raus {P}', 'wann muss ich weg {P}', 'wann muss ich aus dem haus {P}',
+        'wann ich los muss {P}', 'wann ich {P} los muss', 'wann ich losgehen muss {P}',
+        'wie lange habe ich noch {P}',
+        'wann muss ich los', 'wann ich los muss', 'wann muss ich aus dem haus', 'wann muss ich losgehen'
     ]),
     NextDeparturesIntent: expand([
         'wann fahren die nächsten busse {P}', 'wann kommen die nächsten busse {P}', 'die nächsten busse {P}',
-        'die nächsten verbindungen {P}', 'welche busse fahren {P}', 'nach den nächsten bussen {P}',
-        'wann die nächsten busse {P} fahren', 'die nächsten abfahrten {P}', 'nach den nächsten verbindungen {P}',
+        'wann fahren die nächsten straßenbahnen {P}', 'wann fahren die nächsten bahnen {P}',
+        'die nächsten verbindungen {P}', 'nächste verbindungen {P}', 'welche verbindungen gibt es {P}',
+        'welche busse fahren {P}', 'welche busse gehen {P}', 'nach den nächsten bussen {P}',
+        'wann die nächsten busse {P} fahren', 'die nächsten abfahrten {P}', 'nächste abfahrten {P}',
+        'nach den nächsten verbindungen {P}',
         'wann fahren die nächsten busse', 'die nächsten busse', 'die nächsten verbindungen'
     ]),
     RouteIntent: expand([
-        'wie komme ich {P}', 'wie komm ich {P}', 'wie fahre ich {P}', 'wie ich {P} komme', 'wie komme ich am besten {P}',
-        'welche verbindung {P}', 'wie ist die verbindung {P}', 'zeig mir den weg {P}', 'route {P}', 'nach der verbindung {P}',
+        'wie komme ich {P}', 'wie komm ich {P}', 'wie fahre ich {P}', 'wie fahr ich {P}',
+        'wie ich {P} komme', 'wie komme ich am besten {P}', 'wie komme ich am schnellsten {P}',
+        'welche verbindung {P}', 'wie ist die verbindung {P}', 'verbindung {P}',
+        'welche linie fährt {P}', 'welcher bus fährt {P}', 'welche straßenbahn fährt {P}',
+        'zeig mir den weg {P}', 'weg {P}', 'route {P}', 'nach der verbindung {P}',
         'wie komme ich dahin', 'wie komme ich hin'
     ])
 };
@@ -220,8 +233,11 @@ function intents() {
             name: 'SetHomeIntent',
             slots: [stopSlot],
             samples: [
-                'mein zuhause ist {stop}', 'meine haltestelle ist {stop}', 'meine haltestelle zu hause ist {stop}',
+                'mein zuhause ist {stop}', 'zuhause ist {stop}', 'meine haltestelle ist {stop}',
+                'meine haltestelle zu hause ist {stop}', 'meine starthaltestelle ist {stop}', 'start ist {stop}',
                 'ich wohne an der haltestelle {stop}', 'ich wohne an der {stop}', 'ich wohne am {stop}',
+                'ich wohne bei {stop}', 'ich wohne {stop}',
+                'an der haltestelle {stop}', 'haltestelle {stop}', 'an der {stop}', 'am {stop}',
                 'setze mein zuhause auf {stop}', 'ändere mein zuhause auf {stop}', 'mein zuhause ändern',
                 'ändere mein zuhause', 'ändere meine haltestelle', 'zuhause einrichten', 'ich bin umgezogen'
             ]
@@ -230,9 +246,12 @@ function intents() {
             name: 'SetWalkTimeIntent',
             slots: [{ name: 'minutes', type: 'AMAZON.NUMBER', samples: ['{minutes}', '{minutes} minuten', 'ungefähr {minutes} minuten', 'etwa {minutes} minuten'] }],
             samples: [
-                'ich laufe {minutes} minuten zur haltestelle', 'ich brauche {minutes} minuten zur haltestelle',
-                'ich brauche {minutes} minuten bis zur haltestelle', 'mein fußweg ist {minutes} minuten',
-                'mein fußweg dauert {minutes} minuten', 'setze den fußweg auf {minutes} minuten', 'fußweg {minutes} minuten',
+                'ich laufe {minutes} minuten zur haltestelle', 'ich laufe {minutes} minuten',
+                'ich brauche {minutes} minuten zur haltestelle', 'ich brauche {minutes} minuten bis zur haltestelle',
+                'ich brauche {minutes} minuten', 'mein fußweg ist {minutes} minuten',
+                'mein fußweg dauert {minutes} minuten', 'setze den fußweg auf {minutes} minuten',
+                'fußweg {minutes} minuten', '{minutes} minuten zu fuß', '{minutes} minuten',
+                'etwa {minutes} minuten', 'ungefähr {minutes} minuten',
                 'ändere meinen fußweg', 'fußweg ändern'
             ]
         },
@@ -240,9 +259,13 @@ function intents() {
             name: 'SetPlaceIntent',
             slots: [placeSlot, stopSlot],
             samples: [
-                'meine {place} ist {stop}', 'mein {place} ist {stop}', 'meine {place} ist an der haltestelle {stop}',
-                'mein {place} ist an der haltestelle {stop}', '{place} ist an der haltestelle {stop}',
-                'speichere {place} als {stop}', 'speichere {place} mit der haltestelle {stop}', 'setze {place} auf {stop}',
+                'meine {place} ist {stop}', 'mein {place} ist {stop}', '{place} ist {stop}',
+                'meine {place} ist an der haltestelle {stop}', 'mein {place} ist an der haltestelle {stop}',
+                '{place} ist an der haltestelle {stop}', 'meine {place} ist am {stop}', 'mein {place} ist am {stop}',
+                'meine {place} ist an der {stop}', 'mein {place} ist an der {stop}',
+                '{place} ist am {stop}', '{place} ist an der {stop}',
+                'speichere {place} als {stop}', 'speichere {place} unter {stop}', 'speichere {place} auf {stop}',
+                'speichere {place} mit der haltestelle {stop}', 'setze {place} auf {stop}',
                 'ändere {place} auf {stop}', 'speichere {place}', 'ändere {place}', 'füge {place} hinzu',
                 'ort speichern', 'neuen ort speichern', 'speichere einen ort', 'ich möchte einen ort speichern'
             ]
@@ -250,22 +273,28 @@ function intents() {
         {
             name: 'DeletePlaceIntent',
             slots: [placeSlot],
-            samples: ['lösche {place}', 'lösche den ort {place}', 'entferne {place}', 'vergiss {place}', 'einen ort löschen']
+            samples: [
+                'lösche {place}', 'lösch {place}', 'lösche den ort {place}', '{place} löschen',
+                'entferne {place}', 'entferne den ort {place}', '{place} entfernen', 'vergiss {place}', 'einen ort löschen'
+            ]
         },
         {
             name: 'ListPlacesIntent',
             samples: [
-                'welche orte kennst du', 'welche orte habe ich gespeichert', 'was hast du gespeichert', 'meine orte',
-                'meine einstellungen', 'wo wohne ich', 'was ist mein zuhause', 'sag mir meine orte'
+                'welche orte kennst du', 'welche orte habe ich gespeichert', 'was hast du gespeichert',
+                'was ist alles gespeichert', 'meine orte', 'zeig mir meine orte', 'liste meine orte auf',
+                'meine einstellungen', 'wo wohne ich', 'was ist mein zuhause', 'sag mir meine orte',
+                'wie lang ist mein fußweg', 'wie lange laufe ich zur haltestelle'
             ]
         },
         {
             name: 'AddNicknameIntent',
             slots: [{ name: 'nickname', type: 'NICKNAME', samples: ['{nickname}'] }, placeSlot],
             samples: [
-                '{nickname} heißt auch {place}', '{nickname} bedeutet {place}', 'nenne {place} auch {nickname}',
-                'füge den spitznamen {nickname} zu {place} hinzu', 'spitzname {nickname} für {place}',
-                'neuer spitzname für {place}', 'spitznamen hinzufügen'
+                '{nickname} heißt auch {place}', '{nickname} bedeutet {place}', '{nickname} ist auch {place}',
+                'nenne {place} auch {nickname}', 'nenn {place} auch {nickname}',
+                'füge den spitznamen {nickname} zu {place} hinzu', 'füge {nickname} zu {place} hinzu',
+                'spitzname {nickname} für {place}', 'neuer spitzname für {place}', 'spitznamen hinzufügen'
             ]
         },
         {
