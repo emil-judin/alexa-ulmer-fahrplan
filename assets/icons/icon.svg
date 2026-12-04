@@ -1,38 +1,25 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
-  <title>Ulmer Spatzenbus Icon</title>
+  <title>Ulmer Fahrplan Icon</title>
   <defs>
     <clipPath id="rounded-bg">
       <rect width="512" height="512" rx="108"/>
     </clipPath>
-    <clipPath id="bird-clip">
-      <path d="M286,128 C302,128 313,139 312,152 L338,157 L311,167 C309,174 306,178 304,183 C308,202 298,220 274,226 C248,232 220,224 206,208 L160,200 C154,199 152,193 156,188 L172,174 C176,171 180,171 185,173 L210,183 C222,169 242,162 259,158 C260,141 271,128 286,128 Z"/>
-    </clipPath>
   </defs>
 
+  <!-- Ulm flag background: Black top, White bottom (generous margin for Alexa circular crop) -->
   <g clip-path="url(#rounded-bg)">
     <rect x="0" y="0" width="512" height="256" fill="#181C20"/>
     <rect x="0" y="256" width="512" height="256" fill="#FFFFFF"/>
   </g>
-  <circle cx="256" cy="256" r="204" fill="#181C20"/>
-  <circle cx="256" cy="256" r="196" fill="#FFD200"/>
-  <circle cx="256" cy="256" r="184" fill="#00995A"/>
-  <circle cx="256" cy="256" r="146" fill="#FFD200"/>
-  <g fill="#00995A">
-    <rect x="176" y="152" width="36" height="208" rx="6"/>
-    <rect x="300" y="152" width="36" height="208" rx="6"/>
-    <rect x="176" y="240" width="160" height="32" rx="4"/>
-  </g>
 
-  <g>
-    <line x1="244" y1="220" x2="244" y2="240" stroke="#181C20" stroke-width="10" stroke-linecap="butt"/>
-    <line x1="268" y1="220" x2="268" y2="240" stroke="#181C20" stroke-width="10" stroke-linecap="butt"/>
-    <path d="M286,128 C302,128 313,139 312,152 L338,157 L311,167 C309,174 306,178 304,183 C308,202 298,220 274,226 C248,232 220,224 206,208 L160,200 C154,199 152,193 156,188 L172,174 C176,171 180,171 185,173 L210,183 C222,169 242,162 259,158 C260,141 271,128 286,128 Z"
-          fill="#181C20" stroke="#181C20" stroke-width="12" stroke-linejoin="round" stroke-linecap="round"/>
-    <g clip-path="url(#bird-clip)">
-      <rect x="145" y="120" width="200" height="120" fill="#D4C9BA"/>
-      <path d="M148,124 L320,124 L320,152 Q278,156 244,188 Q210,214 148,210 Z" fill="#8B4D2B"/>
-      <path d="M286,150 L342,150 L342,208 Q296,206 284,184 Q282,164 286,150 Z" fill="#23262A"/>
-    </g>
-    <circle cx="295" cy="153" r="5.2" fill="#D4C9BA"/>
+  <!-- Bold Haltestelle H emblem sized so plenty of Ulm flag remains visible in circular crop -->
+  <circle cx="256" cy="256" r="182" fill="#181C20"/>
+  <circle cx="256" cy="256" r="174" fill="#FFD200"/>
+  <circle cx="256" cy="256" r="163" fill="#00995A"/>
+  <circle cx="256" cy="256" r="127" fill="#FFD200"/>
+  <g fill="#00995A">
+    <rect x="183" y="164" width="36" height="184" rx="6"/>
+    <rect x="293" y="164" width="36" height="184" rx="6"/>
+    <rect x="183" y="240" width="146" height="32" rx="4"/>
   </g>
 </svg>

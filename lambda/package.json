@@ -1,7 +1,7 @@
 {
-  "name": "spatzenbus",
+  "name": "ulmer-fahrplan",
   "version": "3.0.0",
-  "description": "Alexa skill Spatzenbus: real-time bus and tram departures in Ulm/Neu-Ulm",
+  "description": "Alexa skill Ulmer Fahrplan: real-time bus and tram departures in Ulm/Neu-Ulm",
   "main": "index.js",
   "scripts": {
     "test": "node ../test/local-test.js"

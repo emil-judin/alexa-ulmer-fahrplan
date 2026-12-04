@@ -2,27 +2,29 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>Ulmer Spatzenbus - Icon Preview &amp; Export</title>
+  <title>Ulmer Fahrplan - Icon Preview &amp; Export</title>
   <style>
     body { font-family: system-ui, sans-serif; background: #111418; color: #f1f5f9; margin: 0; padding: 32px; display: flex; flex-direction: column; align-items: center; }
     h1 { margin: 0 0 8px; font-size: 22px; }
     p { margin: 0 0 24px; color: #94a3b8; }
     .card { background: #1e242d; border-radius: 16px; padding: 28px; display: flex; flex-direction: column; align-items: center; gap: 18px; }
     .sizes { display: flex; align-items: flex-end; gap: 20px; }
-    .sizes img.lg { width: 200px; height: 200px; border-radius: 22%; box-shadow: 0 6px 20px rgba(0,0,0,.35); }
-    .sizes img.sm { width: 54px; height: 54px; border-radius: 22%; box-shadow: 0 4px 12px rgba(0,0,0,.35); }
+    .sizes img.lg { width: 180px; height: 180px; border-radius: 22%; box-shadow: 0 6px 20px rgba(0,0,0,.35); }
+    .sizes img.round { width: 180px; height: 180px; border-radius: 50%; box-shadow: 0 6px 20px rgba(0,0,0,.35); }
+    .sizes img.sm { width: 54px; height: 54px; border-radius: 50%; box-shadow: 0 4px 12px rgba(0,0,0,.35); }
     .actions { display: flex; gap: 10px; }
     button { background: #334155; color: #f8fafc; border: none; border-radius: 8px; padding: 8px 14px; cursor: pointer; font-size: 13px; }
     button:hover { background: #475569; }
   </style>
 </head>
 <body>
-  <h1>Ulmer Spatzenbus Icon</h1>
-  <p>Preview in large (512x512) and small (108x108). Export PNGs for the Alexa Developer Console:</p>
+  <h1>Ulmer Fahrplan Icon</h1>
+  <p>Preview in rounded square, Alexa circular crop (512x512), and small circular (108x108):</p>
   <div class="card">
     <div class="sizes">
-      <img class="lg" src="icon.svg" alt="Ulmer Spatzenbus icon large">
-      <img class="sm" src="icon.svg" alt="Ulmer Spatzenbus icon small">
+      <img class="lg" src="icon.svg" alt="Ulmer Fahrplan rounded">
+      <img class="round" src="icon.svg" alt="Ulmer Fahrplan circular crop">
+      <img class="sm" src="icon.svg" alt="Ulmer Fahrplan small circular">
     </div>
     <div class="actions">
       <button onclick="downloadPng(512)">Download PNG 512x512</button>
@@ -37,7 +39,7 @@
         c.width = size; c.height = size;
         c.getContext('2d').drawImage(img, 0, 0, size, size);
         const a = document.createElement('a');
-        a.download = `spatzenbus-icon-${size}.png`;
+        a.download = `ulmer-fahrplan-icon-${size}.png`;
         a.href = c.toDataURL('image/png');
         a.click();
       };
