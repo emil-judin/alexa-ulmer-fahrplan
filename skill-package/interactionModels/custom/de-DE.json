@@ -1,7 +1,7 @@
 {
   "interactionModel": {
     "languageModel": {
-      "invocationName": "ulmer spatzenbus",
+      "invocationName": "ulmer fahrplan",
       "intents": [
         {
           "name": "AMAZON.CancelIntent",

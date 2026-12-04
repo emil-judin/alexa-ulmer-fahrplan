@@ -215,7 +215,7 @@ const LaunchRequestHandler = {
     async handle(h) {
         const profile = await loadProfile(h);
         if (!profile.home) {
-            return startHomeSetup(h, 'Willkommen beim Spatzenbus! Ich sage dir, wann dein Bus fährt. Zuerst: ');
+            return startHomeSetup(h, 'Willkommen beim Ulmer Fahrplan! Ich sage dir, wann dein Bus fährt. Zuerst: ');
         }
         if (profile.home.walkMinutes === undefined) {
             return ask(h, `${MESSAGES.askWalk} Sag zum Beispiel: ich laufe vier Minuten zur Haltestelle.`,
@@ -656,7 +656,7 @@ let skill;
 
 exports.handler = async (event, context) => {
     if (!skill) {
-        console.log(`Spatzenbus startet mit Node ${process.version}`);
+        console.log(`Ulmer Fahrplan startet mit Node ${process.version}`);
         skill = createSkill({
             store: new DynamoDbStore({
                 tableName: process.env.DYNAMODB_PERSISTENCE_TABLE_NAME,

@@ -1,10 +1,10 @@
-# Datenschutzerklärung - Ulmer Spatzenbus (Alexa Skill)
+# Datenschutzerklärung - Ulmer Fahrplan (Alexa Skill)
 
-Stand: November 2026
+Stand: Dezember 2026
 
 ## 1. Welche Daten werden gespeichert?
 
-Der Alexa-Skill **Ulmer Spatzenbus** speichert ausschließlich die Einstellungen, die du selbst per Sprache angibst, um dir passende Bus- und Straßenbahnverbindungen nennen zu können:
+Der Alexa-Skill **Ulmer Fahrplan** speichert ausschließlich die Einstellungen, die du selbst per Sprache angibst, um dir passende Bus- und Straßenbahnverbindungen nennen zu können:
 
 - deine gewählte **Haltestelle zu Hause** (Haltestellen-ID, Name, Ort),
 - deinen **Fußweg in Minuten**,
@@ -22,7 +22,7 @@ Es erfolgt keine Weitergabe zu Werbe-, Tracking- oder Analysezwecken.
 
 Deine Einstellungen bleiben gespeichert, bis du sie änderst oder löschst. Du kannst jederzeit alle gespeicherten Daten sofort per Sprache löschen:
 
-> *„Alexa, sag ulmer spatzenbus, lösche alle meine Daten.“*
+> *„Alexa, sag ulmer fahrplan, lösche alle meine Daten.“*
 
 Nach deiner Bestätigung mit *„Ja“* wird dein kompletter Eintrag unwiderruflich aus der Datenbank entfernt.
 

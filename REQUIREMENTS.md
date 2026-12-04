@@ -4,7 +4,7 @@ German (de-DE) Alexa skill for public transport in Ulm/Neu-Ulm. It answers when 
 and how to get to saved places by bus or tram, using live public-transport data.
 Kept deliberately small: one home, a few places, SWU network only, distributed in Germany (DE).
 
-Status: agreed 2026-11-04. Skill name "Ulmer Spatzenbus", invocation name "ulmer spatzenbus".
+Status: agreed 2026-11-04. Skill name "Ulmer Fahrplan", invocation name "ulmer fahrplan".
 
 ## 1. Scope
 
@@ -51,7 +51,7 @@ Status: agreed 2026-11-04. Skill name "Ulmer Spatzenbus", invocation name "ulmer
   | Familie | Eltern, Oma, Opa |
 
 - **FR-P2** A place only exists for a user after they assign a stop to it.
-- **FR-P3** Users can add their own nicknames to a place ("Alexa, sag ulmer spatzenbus, Werkstatt heißt auch Arbeit"; max 40 chars, up to 10 per place). They are stored with the place and registered with Alexa on the first open-session turn without another `Dialog.*` directive (`Dialog.UpdateDynamicEntities`). Matching also falls back to the stored list in code.
+- **FR-P3** Users can add their own nicknames to a place ("Alexa, sag ulmer fahrplan, Werkstatt heißt auch Arbeit"; max 40 chars, up to 10 per place). They are stored with the place and registered with Alexa on the first open-session turn without another `Dialog.*` directive (`Dialog.UpdateDynamicEntities`). Matching also falls back to the stored list in code.
 - **FR-P4** A nickname may belong to only one place; adding a duplicate asks which place should keep it.
 
 ## 4. Setup and settings (by voice)
@@ -123,7 +123,7 @@ Status: agreed 2026-11-04. Skill name "Ulmer Spatzenbus", invocation name "ulmer
 
 ## 9. Name
 
-- Skill name "Ulmer Spatzenbus", invocation name "ulmer spatzenbus".
+- Skill name "Ulmer Fahrplan", invocation name "ulmer fahrplan".
 
 ## 10. Build order
 

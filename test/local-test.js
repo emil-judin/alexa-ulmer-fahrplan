@@ -365,7 +365,7 @@ async function dialogTests() {
         const { store, skill } = fixedSkill(null);
         let c = new Conversation(skill);
         await step('Erster Start fragt nach Zuhause (ohne ElicitSlot)', c, LAUNCH, {
-            text: /^Willkommen beim Spatzenbus!.*mein Zuhause ist Ostplatz\.$/, end: false
+            text: /^Willkommen beim Ulmer Fahrplan!.*mein Zuhause ist Ostplatz\.$/, end: false
         });
         await step('Mehrdeutig: "Rathaus"', c, intent('SetHomeIntent', stop('rathaus', 'de:08421:1002', 'de:09775:1710')), {
             text: 'Meinst du Rathaus Ulm oder Neu-Ulm Rathaus?', elicit: 'SetHomeIntent.stop'

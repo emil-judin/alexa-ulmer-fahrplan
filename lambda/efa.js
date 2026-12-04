@@ -8,7 +8,7 @@ const zlib = require('zlib');
 const TRIP_URL = 'https://www.efa-bw.de/mobidata-bw/XML_TRIP_REQUEST2';
 const TIMEOUT_MS = 5000;
 const MAX_RESPONSE_BYTES = 2 * 1024 * 1024;
-const USER_AGENT = 'Spatzenbus-Alexa-Skill/3.0';
+const USER_AGENT = 'Ulmer-Fahrplan-Alexa-Skill/3.0';
 const TIME_ZONE = 'Europe/Berlin';
 // EFA liefert manchmal Fahrten kurz vor der angefragten Zeit; ein paar mehr anfragen und danach filtern
 const EXTRA_TRIPS = 3;

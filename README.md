@@ -2,7 +2,7 @@
   <img src="assets/icons/icon.svg" alt="Spatzenbus Icon" width="128" height="128">
 </p>
 
-# Ulmer Spatzenbus (Alexa Skill)
+# Ulmer Fahrplan (Alexa Skill)
 
 German Alexa skill for real-time bus and tram departures in the Stadtwerke Ulm/Neu-Ulm (SWU) public transport network.
 
@@ -20,16 +20,16 @@ The skill remembers your home stop, walking time from the front door, and saved 
 
 ### Example Utterances (German)
 
-- *"Alexa, öffne ulmer spatzenbus"*
-- *"Alexa, frag ulmer spatzenbus, wann muss ich los zur Arbeit"*
-- *"Alexa, frag ulmer spatzenbus, wann kommt der nächste Bus in die Stadt"*
-- *"Alexa, frag ulmer spatzenbus, wann fahren die nächsten Busse zur Uni"*
-- *"Alexa, frag ulmer spatzenbus, wie komme ich zum Bahnhof"*
-- *"Alexa, sag ulmer spatzenbus, meine Arbeit ist Rathaus Ulm"*
-- *"Alexa, sag ulmer spatzenbus, ich laufe vier Minuten zur Haltestelle"*
-- *"Alexa, sag ulmer spatzenbus, Werkstatt heißt auch Arbeit"*
-- *"Alexa, sag ulmer spatzenbus, welche Orte kennst du"*
-- *"Alexa, sag ulmer spatzenbus, lösche alle meine Daten"*
+- *"Alexa, öffne ulmer fahrplan"*
+- *"Alexa, frag ulmer fahrplan, wann muss ich los zur Arbeit"*
+- *"Alexa, frag ulmer fahrplan, wann kommt der nächste Bus in die Stadt"*
+- *"Alexa, frag ulmer fahrplan, wann fahren die nächsten Busse zur Uni"*
+- *"Alexa, frag ulmer fahrplan, wie komme ich zum Bahnhof"*
+- *"Alexa, sag ulmer fahrplan, meine Arbeit ist Rathaus Ulm"*
+- *"Alexa, sag ulmer fahrplan, ich laufe vier Minuten zur Haltestelle"*
+- *"Alexa, sag ulmer fahrplan, Werkstatt heißt auch Arbeit"*
+- *"Alexa, sag ulmer fahrplan, welche Orte kennst du"*
+- *"Alexa, sag ulmer fahrplan, lösche alle meine Daten"*
 
 ## Project Structure
 
