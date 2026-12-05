@@ -254,7 +254,9 @@ const QueryIntentHandler = {
         }
         if (place.unknown) {
             const saved = savedPlaceKeys(profile).map((key) => PLACES[key].label);
-            const hint = saved.length ? `Gespeichert sind ${speech.listOf(saved)}.` : 'Du hast noch keine Orte gespeichert.';
+            const hint = saved.length
+                ? `Gespeichert ${saved.length === 1 ? 'ist' : 'sind'} ${speech.listOf(saved)}.`
+                : 'Du hast noch keine Orte gespeichert.';
             return elicit(h, name, 'place', `${place.unknown} kenne ich nicht. ${hint} Wohin möchtest du?`);
         }
         const meta = PLACES[place.key];
@@ -474,10 +476,13 @@ const YesIntentHandler = {
     async handle(h) {
         const pending = getPending(h);
         setPending(h, null);
-        if (!pending) {
-            return ask(h, `Wobei soll ich ja sagen? ${MESSAGES.helpReprompt}`, MESSAGES.helpReprompt);
-        }
         const profile = await loadProfile(h);
+        if (!pending) {
+            const reprompt = !profile.home
+                ? 'Sag zum Beispiel: mein Zuhause ist Ostplatz.'
+                : MESSAGES.helpReprompt;
+            return ask(h, `Worauf bezieht sich dein Ja? ${reprompt}`, reprompt);
+        }
         switch (pending.action) {
         case 'setHome': {
             const walk = profile.home ? profile.home.walkMinutes : undefined;
@@ -550,7 +555,8 @@ const NoIntentHandler = {
         if (pending.action === 'offerPlace') {
             const profile = await loadProfile(h);
             const [first] = savedPlaceKeys(profile);
-            return answer(h, `Alles klar. Frag mich zum Beispiel: wann muss ich los ${first ? PLACES[first].to : 'zur Arbeit'}?`);
+            const example = `Frag mich zum Beispiel: wann muss ich los ${first ? PLACES[first].to : 'zur Arbeit'}?`;
+            return ask(h, `Alles klar. ${example}`, example);
         }
         return answer(h, 'Okay, ich ändere nichts.');
     }

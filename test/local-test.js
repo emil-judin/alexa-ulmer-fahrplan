@@ -404,7 +404,7 @@ async function dialogTests() {
         await step('Ja -> gespeichert, noch einen?', c, intent('AMAZON.YesIntent'), {
             text: 'Gespeichert: Arbeit ist Hochschule Neu-Ulm. Möchtest du noch einen Ort speichern?', end: false
         });
-        await step('Nein -> Beispielfrage', c, intent('AMAZON.NoIntent'), { text: 'Alles klar. Frag mich zum Beispiel: wann muss ich los zur Arbeit?', end: true });
+        await step('Nein -> Beispielfrage (Sitzung bleibt offen)', c, intent('AMAZON.NoIntent'), { text: 'Alles klar. Frag mich zum Beispiel: wann muss ich los zur Arbeit?', end: false });
         const saved = store.data[USER_ID];
         check('Profil gespeichert', saved && saved.home.stopId === 'de:08421:1058' && saved.home.walkMinutes === 4
             && saved.places.arbeit.stopId === 'de:09775:1743', JSON.stringify(saved));
@@ -430,8 +430,8 @@ async function dialogTests() {
         await step('Frage ohne Ort -> "Wohin möchtest du?"', new Conversation(skill), intent('NextDepartureIntent'), {
             text: 'Wohin möchtest du?', elicit: 'NextDepartureIntent.place'
         });
-        await step('Unbekannter Ort', new Conversation(skill), intent('NextDepartureIntent', place('kino', null)), {
-            text: 'kino kenne ich nicht. Gespeichert sind Arbeit. Wohin möchtest du?', elicit: 'NextDepartureIntent.place'
+        await step('Unbekannter Ort (Einzahl)', new Conversation(skill), intent('NextDepartureIntent', place('kino', null)), {
+            text: 'kino kenne ich nicht. Gespeichert ist Arbeit. Wohin möchtest du?', elicit: 'NextDepartureIntent.place'
         });
         await step('Ort nicht gespeichert', new Conversation(skill), intent('RouteIntent', place('stadt')), {
             text: 'Stadt hast du noch nicht gespeichert. Sag zum Beispiel: speichere Stadt als Rathaus Ulm.', end: false
@@ -445,7 +445,10 @@ async function dialogTests() {
             text: 'Ich speichere Uni: Ostplatz in Ulm. Achtung: Das ist deine Haltestelle zu Hause. Trotzdem speichern?'
         });
         await step('Anderer Intent verwirft die Rückfrage', c, intent('AMAZON.HelpIntent'), { text: /^Frag mich zum Beispiel/, end: false });
-        await step('Ja ohne offene Rückfrage', c, intent('AMAZON.YesIntent'), { text: /^Wobei soll ich ja sagen\?/ });
+        await step('Ja ohne offene Rückfrage', c, intent('AMAZON.YesIntent'), { text: /^Worauf bezieht sich dein Ja\?/, end: false });
+        await step('Ja ohne offene Rückfrage (ohne Zuhause)', new Conversation(fixedSkill(null).skill), intent('AMAZON.YesIntent'), {
+            text: 'Worauf bezieht sich dein Ja? Sag zum Beispiel: mein Zuhause ist Ostplatz.', end: false
+        });
         check('Uni nicht gespeichert', !store.data[USER_ID].places.uni);
 
         await step('Ort löschen', new Conversation(skill), intent('DeletePlaceIntent', place('arbeit')), { text: 'Arbeit ist gelöscht.', end: true });
