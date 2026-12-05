@@ -133,8 +133,14 @@ function startHomeSetup(h, prefix) {
         'Sag zum Beispiel: mein Zuhause ist Ostplatz.');
 }
 
+const STOP_NUMERALS = { ii: 'zwei', iii: 'drei', iv: 'vier', 2: 'zwei', 3: 'drei', 4: 'vier' };
+
 function normalizeStopText(text) {
-    return normalize(text).replace(/[-/]+/g, ' ').replace(/\s+/g, ' ').trim();
+    return normalize(text)
+        .replace(/[-/]+/g, ' ')
+        .replace(/\b(ii|iii|iv|2|3|4)\b/g, (m) => STOP_NUMERALS[m])
+        .replace(/\s+/g, ' ')
+        .trim();
 }
 
 function stopMatchesSpoken(stop, spoken) {
@@ -158,7 +164,7 @@ function resolveStop(stopSlot) {
     let unique = [...new Set(ids)];
     if (unique.length > 1) {
         const exact = unique.filter((id) => stopMatchesSpoken(STOPS[id], spoken));
-        if (exact.length > 0) {
+        if (exact.length === 1) {
             unique = exact;
         }
     }
@@ -174,7 +180,8 @@ function askForStop(h, targetIntent, values, resolved, question) {
         return elicit(h, targetIntent, 'stop', question, values);
     }
     if (resolved.matches.length === 0) {
-        return elicit(h, targetIntent, 'stop', `Die Haltestelle ${resolved.spoken} kenne ich nicht. ${question}`, values);
+        return elicit(h, targetIntent, 'stop',
+            `Die Haltestelle ${resolved.spoken} kenne ich nicht. Ich kenne nur Haltestellen in Ulm und Neu-Ulm. ${question}`, values);
     }
     if (resolved.matches.length > 3) {
         return elicit(h, targetIntent, 'stop',
@@ -253,7 +260,11 @@ const QueryIntentHandler = {
         const meta = PLACES[place.key];
         const target = profile.places[place.key];
         if (!target) {
-            return answer(h, `${meta.label} hast du noch nicht gespeichert. Sag zum Beispiel: speichere ${meta.label} als Rathaus Ulm.`);
+            return ask(h, `${meta.label} hast du noch nicht gespeichert. Sag zum Beispiel: speichere ${meta.label} als Rathaus Ulm.`,
+                `Sag zum Beispiel: speichere ${meta.label} als Rathaus Ulm.`);
+        }
+        if (target.stopId === profile.home.stopId) {
+            return answer(h, `${meta.label} ist bereits deine Haltestelle zu Hause.`);
         }
 
         const now = deps.now();
@@ -524,6 +535,10 @@ const NoIntentHandler = {
             return answer(h, 'Okay.');
         }
         if (pending.action === 'setHome') {
+            const profile = await loadProfile(h);
+            if (profile.home) {
+                return answer(h, `Okay, dein Zuhause bleibt ${speech.stopLabel(profile.home)}.`);
+            }
             return ask(h, `Okay. ${MESSAGES.askHome} Sag zum Beispiel: mein Zuhause ist Ostplatz.`,
                 'Sag zum Beispiel: mein Zuhause ist Ostplatz.');
         }

@@ -374,8 +374,12 @@ async function dialogTests() {
             intent('SetHomeIntent', stop('rathaus ulm', 'de:08421:1002', 'de:09775:1710', 'de:08421:1133', 'de:08421:1163')), {
                 text: 'Ich speichere dein Zuhause: Rathaus Ulm. Richtig?', end: false
             });
+        await step('Römische Ziffer löst Mehrdeutigkeit auf: "Science Park zwei"', c,
+            intent('SetHomeIntent', stop('science park zwei', 'de:08421:1250', 'de:08421:1249')), {
+                text: 'Ich speichere dein Zuhause: Science Park II in Ulm. Richtig?', end: false
+            });
         await step('Unbekannte Haltestelle', c, intent('SetHomeIntent', stop('uni süd dortmund')), {
-            text: 'Die Haltestelle uni süd dortmund kenne ich nicht. An welcher Haltestelle wohnst du?', elicit: 'SetHomeIntent.stop'
+            text: 'Die Haltestelle uni süd dortmund kenne ich nicht. Ich kenne nur Haltestellen in Ulm und Neu-Ulm. An welcher Haltestelle wohnst du?', elicit: 'SetHomeIntent.stop'
         });
         await step('Eindeutig: Ostplatz -> Bestätigung mit Ort', c, intent('SetHomeIntent', stop('ostplatz', 'de:08421:1058')), {
             text: 'Ich speichere dein Zuhause: Ostplatz in Ulm. Richtig?', end: false
@@ -430,7 +434,7 @@ async function dialogTests() {
             text: 'kino kenne ich nicht. Gespeichert sind Arbeit. Wohin möchtest du?', elicit: 'NextDepartureIntent.place'
         });
         await step('Ort nicht gespeichert', new Conversation(skill), intent('RouteIntent', place('stadt')), {
-            text: 'Stadt hast du noch nicht gespeichert. Sag zum Beispiel: speichere Stadt als Rathaus Ulm.', end: true
+            text: 'Stadt hast du noch nicht gespeichert. Sag zum Beispiel: speichere Stadt als Rathaus Ulm.', end: false
         });
         await step('Welche Orte kennst du', new Conversation(skill), intent('ListPlacesIntent'), {
             text: 'Dein Zuhause ist Ostplatz in Ulm, mit 4 Minuten Fußweg. Deine Orte: Arbeit: Hochschule Neu-Ulm, auch genannt werkstatt.'

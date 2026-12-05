@@ -236,8 +236,7 @@ function intents() {
                 'mein zuhause ist {stop}', 'zuhause ist {stop}', 'meine haltestelle ist {stop}',
                 'meine haltestelle zu hause ist {stop}', 'meine starthaltestelle ist {stop}', 'start ist {stop}',
                 'ich wohne an der haltestelle {stop}', 'ich wohne an der {stop}', 'ich wohne am {stop}',
-                'ich wohne bei {stop}', 'ich wohne {stop}',
-                'an der haltestelle {stop}', 'haltestelle {stop}', 'an der {stop}', 'am {stop}',
+                'ich wohne bei {stop}', 'ich wohne in {stop}', 'ich wohne {stop}',
                 'setze mein zuhause auf {stop}', 'ändere mein zuhause auf {stop}', 'mein zuhause ändern',
                 'ändere mein zuhause', 'ändere meine haltestelle', 'zuhause einrichten', 'ich bin umgezogen'
             ]
