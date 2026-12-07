@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/github-banner.png" alt="Ulmer Fahrplan - Alexa Skill for Ulm and Neu-Ulm" width="100%">
+  <img src="assets/readme-banner.png" alt="Ulmer Fahrplan - Alexa Skill for Ulm and Neu-Ulm" width="100%">
 </p>
 
 # Ulmer Fahrplan (Alexa Skill)
