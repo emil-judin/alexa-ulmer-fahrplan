@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 640" width="1280" height="640">
+  <title>Ulmer Fahrplan - GitHub Banner</title>
+  <defs>
+    <clipPath id="icon-clip">
+      <rect width="512" height="512" rx="108"/>
+    </clipPath>
+  </defs>
+
+  <!-- Half black, half pure white matching the icon and Ulm flag -->
+  <rect x="0" y="0" width="1280" height="320" fill="#181C20"/>
+  <rect x="0" y="320" width="1280" height="320" fill="#FFFFFF"/>
+
+  <!-- Top half (on black): clearer Alexa Skill header + bold title -->
+  <g transform="translate(96, 114)">
+    <g transform="scale(1.18)">
+      <path fill="#00CAFF" d="M18 0C8.06 0 0 8.06 0 18c0 8.66 6.13 15.89 14.3 17.61v-3.8c0-1.1-.63-2.1-1.62-2.58A12.56 12.56 0 0 1 5.6 18c0-6.85 5.55-12.4 12.4-12.4S30.4 11.15 30.4 18c0 6.27-4.66 11.45-10.7 12.28-.69.1-1.2.69-1.2 1.38V36C28.2 35.73 36 27.77 36 18 36 8.06 27.94 0 18 0Z"/>
+    </g>
+    <text x="58" y="30" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="26" font-weight="600" letter-spacing="0.2" fill="#E6EDF3">Alexa Skill</text>
+  </g>
+  <text x="96" y="262" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="84" font-weight="700" letter-spacing="-2" fill="#FFFFFF">Ulmer Fahrplan</text>
+
+  <!-- Bottom half (on off-white): subtitle + 3 representative voice quotes -->
+  <text x="96" y="388" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="27" font-weight="400" fill="#24292F">Real-time bus &amp; tram departures for Ulm &amp; Neu-Ulm</text>
+
+  <g font-family="'Cascadia Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="18.5" font-weight="400" fill="#4B5563">
+    <text x="96" y="458">"Alexa, frag Ulmer Fahrplan, wann muss ich los zur Arbeit?"</text>
+    <text x="96" y="496">"Alexa, frag Ulmer Fahrplan, wann kommt der nächste Bus in die Stadt?"</text>
+    <text x="96" y="534">"Alexa, frag Ulmer Fahrplan, wie komme ich zum Bahnhof?"</text>
+  </g>
+
+  <!-- Right side: framed rounded-square Ulmer Fahrplan icon straddling the horizon -->
+  <g transform="translate(916, 186) scale(0.5234375)">
+    <g clip-path="url(#icon-clip)">
+      <rect x="0" y="0" width="512" height="256" fill="#181C20"/>
+      <rect x="0" y="256" width="512" height="256" fill="#FFFFFF"/>
+    </g>
+    <rect x="3" y="3" width="506" height="506" rx="105" fill="none" stroke="#8C959F" stroke-width="6"/>
+    <circle cx="256" cy="256" r="182" fill="#181C20"/>
+    <circle cx="256" cy="256" r="174" fill="#FFD200"/>
+    <circle cx="256" cy="256" r="163" fill="#00995A"/>
+    <circle cx="256" cy="256" r="127" fill="#FFD200"/>
+    <g fill="#00995A">
+      <rect x="183" y="164" width="36" height="184" rx="6"/>
+      <rect x="293" y="164" width="36" height="184" rx="6"/>
+      <rect x="183" y="240" width="146" height="32" rx="4"/>
+    </g>
+  </g>
+</svg>

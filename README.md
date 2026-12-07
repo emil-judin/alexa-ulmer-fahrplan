@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/icons/icon.svg" alt="Spatzenbus Icon" width="128" height="128">
+  <img src="assets/github-banner.png" alt="Ulmer Fahrplan - Alexa Skill for Ulm and Neu-Ulm" width="100%">
 </p>
 
 # Ulmer Fahrplan (Alexa Skill)
