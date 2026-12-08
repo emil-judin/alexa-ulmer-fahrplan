@@ -36,16 +36,21 @@ const INTENT_SLOTS = {
 };
 
 const MESSAGES = {
-    help: 'Frag mich zum Beispiel: wann muss ich los zur Arbeit, wann kommt der nächste Bus in die Stadt, '
-        + 'oder: wie komme ich zur Uni. Einstellungen änderst du mit Sätzen wie: meine Arbeit ist Rathaus Ulm, '
-        + 'ich laufe vier Minuten zur Haltestelle, oder: welche Orte kennst du. Was möchtest du?',
+    help: [
+        'Frag mich zum Beispiel: wann muss ich los zur Arbeit, wann kommt der nächste Bus in die Stadt, oder: wie komme ich zur Uni.',
+        'Einstellungen änderst du mit Sätzen wie: meine Arbeit ist an der Haltestelle Rathaus Ulm, ich laufe vier Minuten zur Haltestelle, oder: welche Orte kennst du.',
+        'Was möchtest du?'
+    ],
     helpReprompt: 'Frag zum Beispiel: wann muss ich los zur Arbeit?',
     fallback: 'Das habe ich leider nicht verstanden. Frag zum Beispiel: wann muss ich los zur Arbeit?',
     goodbye: 'Tschüss!',
     yesNoReprompt: 'Sag bitte ja oder nein.',
     askHome: 'An welcher Haltestelle wohnst du?',
-    askWalk: 'Wie viele Minuten läufst du von der Haustür zur Haltestelle?',
-    askPlace: 'Welchen Ort möchtest du speichern? Zum Beispiel Arbeit, Uni oder Stadt.',
+    homeExample: 'Sag zum Beispiel: ich wohne an der Haltestelle Ostplatz.',
+    askWalk: 'Wie viele Minuten läufst du von der Haustür dorthin?',
+    walkExample: 'Sag zum Beispiel: ich laufe vier Minuten, oder null Minuten.',
+    askPlace: 'Welchen Ort möchtest du speichern? Zum Beispiel Arbeit, Uni, Stadt oder Bahnhof.',
+    placeExample: 'Sag zum Beispiel: meine Arbeit ist an der Haltestelle Rathaus Ulm.',
     efaError: 'Ich kann die Fahrplandaten gerade nicht abrufen. Bitte versuch es gleich noch einmal.',
     genericError: 'Entschuldigung, da ist etwas schiefgelaufen. Bitte versuch es noch einmal.'
 };
@@ -75,11 +80,11 @@ function intentWith(name, values = {}) {
 }
 
 function answer(h, text) {
-    return h.responseBuilder.speak(speech.escapeSsml(text)).withShouldEndSession(true).getResponse();
+    return h.responseBuilder.speak(speech.toSsml(text)).withShouldEndSession(true).getResponse();
 }
 
 function ask(h, text, reprompt) {
-    return h.responseBuilder.speak(speech.escapeSsml(text)).reprompt(speech.escapeSsml(reprompt || text)).getResponse();
+    return h.responseBuilder.speak(speech.toSsml(text)).reprompt(speech.toSsml(reprompt || text)).getResponse();
 }
 
 // Fragt nach einem Slot innerhalb desselben Intents (auf LaunchRequest oder Intent-Wechsel lehnt die Alexa-App Dialog.ElicitSlot ab)
@@ -88,8 +93,8 @@ function elicit(h, targetIntent, slotName, text, values) {
         return ask(h, text);
     }
     return h.responseBuilder
-        .speak(speech.escapeSsml(text))
-        .reprompt(speech.escapeSsml(text))
+        .speak(speech.toSsml(text))
+        .reprompt(speech.toSsml(text))
         .addElicitSlotDirective(slotName, intentWith(targetIntent, values))
         .getResponse();
 }
@@ -128,15 +133,17 @@ function listOr(items) {
     return items.length <= 1 ? items.join('') : `${items.slice(0, -1).join(', ')} oder ${items[items.length - 1]}`;
 }
 
-function startHomeSetup(h, prefix) {
-    return ask(h, `${prefix}${MESSAGES.askHome} Sag zum Beispiel: mein Zuhause ist Ostplatz.`,
-        'Sag zum Beispiel: mein Zuhause ist Ostplatz.');
+function startHomeSetup(h, intro) {
+    const parts = Array.isArray(intro) ? [...intro] : (intro ? [intro] : []);
+    parts.push(`${MESSAGES.askHome} ${MESSAGES.homeExample}`);
+    return ask(h, parts, MESSAGES.homeExample);
 }
 
 const STOP_NUMERALS = { ii: 'zwei', iii: 'drei', iv: 'vier', 2: 'zwei', 3: 'drei', 4: 'vier' };
 
 function normalizeStopText(text) {
     return normalize(text)
+        .replace(/^(haltestelle|bushaltestelle|straßenbahnhaltestelle|station)\s+/i, '')
         .replace(/[-/]+/g, ' ')
         .replace(/\b(ii|iii|iv|2|3|4)\b/g, (m) => STOP_NUMERALS[m])
         .replace(/\s+/g, ' ')
@@ -180,8 +187,9 @@ function askForStop(h, targetIntent, values, resolved, question) {
         return elicit(h, targetIntent, 'stop', question, values);
     }
     if (resolved.matches.length === 0) {
+        const spokenStop = resolved.spoken.replace(/^(haltestelle|bushaltestelle|straßenbahnhaltestelle|station)\s+/i, '');
         return elicit(h, targetIntent, 'stop',
-            `Die Haltestelle ${resolved.spoken} kenne ich nicht. Ich kenne nur Haltestellen in Ulm und Neu-Ulm. ${question}`, values);
+            `Die Haltestelle ${spokenStop} kenne ich nicht. Ich kenne nur Haltestellen in Ulm und Neu-Ulm. ${question}`, values);
     }
     if (resolved.matches.length > 3) {
         return elicit(h, targetIntent, 'stop',
@@ -222,16 +230,18 @@ const LaunchRequestHandler = {
     async handle(h) {
         const profile = await loadProfile(h);
         if (!profile.home) {
-            return startHomeSetup(h, 'Willkommen beim Ulmer Fahrplan! Ich sage dir, wann dein Bus fährt. Zuerst: ');
+            return startHomeSetup(h, [
+                'Willkommen beim Ulmer Fahrplan für Bus und Bahn in Ulm und Neu-Ulm!',
+                'Wir richten in drei kurzen Schritten deine Starthaltestelle, deinen Fußweg und ein erstes Ziel ein.',
+                'Schritt eins:'
+            ]);
         }
         if (profile.home.walkMinutes === undefined) {
-            return ask(h, `${MESSAGES.askWalk} Sag zum Beispiel: ich laufe vier Minuten zur Haltestelle.`,
-                'Sag zum Beispiel: ich laufe vier Minuten zur Haltestelle.');
+            return ask(h, [MESSAGES.askWalk, MESSAGES.walkExample], MESSAGES.walkExample);
         }
         const keys = savedPlaceKeys(profile);
         if (keys.length === 0) {
-            return ask(h, `Du hast noch keine Orte gespeichert. ${MESSAGES.askPlace} Sag zum Beispiel: meine Arbeit ist Rathaus Ulm.`,
-                'Sag zum Beispiel: meine Arbeit ist Rathaus Ulm.');
+            return ask(h, ['Du hast noch keine Orte gespeichert.', MESSAGES.askPlace, MESSAGES.placeExample], MESSAGES.placeExample);
         }
         const examples = listOr(keys.slice(0, 2).map((key) => PLACES[key].to));
         return ask(h, `Wohin möchtest du? Frag zum Beispiel: wann muss ich los ${examples}.`, MESSAGES.helpReprompt);
@@ -262,8 +272,8 @@ const QueryIntentHandler = {
         const meta = PLACES[place.key];
         const target = profile.places[place.key];
         if (!target) {
-            return ask(h, `${meta.label} hast du noch nicht gespeichert. Sag zum Beispiel: speichere ${meta.label} als Rathaus Ulm.`,
-                `Sag zum Beispiel: speichere ${meta.label} als Rathaus Ulm.`);
+            return ask(h, `${meta.label} hast du noch nicht gespeichert. Sag zum Beispiel: speichere für ${meta.label} die Haltestelle Rathaus Ulm.`,
+                `Sag zum Beispiel: speichere für ${meta.label} die Haltestelle Rathaus Ulm.`);
         }
         if (target.stopId === profile.home.stopId) {
             return answer(h, `${meta.label} ist bereits deine Haltestelle zu Hause.`);
@@ -301,7 +311,7 @@ const SetHomeIntentHandler = {
             return askForStop(h, 'SetHomeIntent', {}, resolved, MESSAGES.askHome);
         }
         setPending(h, { action: 'setHome', stop });
-        return ask(h, `Ich speichere dein Zuhause: ${speech.stopLabel(stop)}. Richtig?`, MESSAGES.yesNoReprompt);
+        return ask(h, `Ich speichere ${speech.stopLabel(stop)} als deine Haltestelle zu Hause. Richtig?`, MESSAGES.yesNoReprompt);
     }
 };
 
@@ -325,8 +335,11 @@ const SetWalkTimeIntentHandler = {
         await saveProfile(h, profile);
         if (savedPlaceKeys(profile).length === 0) {
             setPending(h, { action: 'offerPlace' });
-            return ask(h, `Gespeichert: ${speech.minutes(value)} Fußweg. Möchtest du jetzt einen Ort speichern, zum Beispiel deine Arbeit?`,
-                MESSAGES.yesNoReprompt);
+            return ask(h, [
+                `Gespeichert: ${speech.minutes(value)} Fußweg.`,
+                'Letzter Schritt: Speicher dein erstes Ziel, wie Arbeit, Uni, Stadt oder Bahnhof.',
+                MESSAGES.placeExample
+            ], MESSAGES.placeExample);
         }
         return answer(h, `Gespeichert: ${speech.minutes(value)} Fußweg.`);
     }
@@ -360,7 +373,7 @@ const SetPlaceIntentHandler = {
         const warning = await reachabilityWarning(profile.home, stop);
         setPending(h, { action: 'setPlace', place: place.key, stop });
         const question = warning ? `${warning} Trotzdem speichern?` : 'Richtig?';
-        return ask(h, `Ich speichere ${meta.label}: ${speech.stopLabel(stop)}. ${question}`, MESSAGES.yesNoReprompt);
+        return ask(h, `Ich speichere die Haltestelle ${speech.stopLabel(stop)} für ${meta.label}. ${question}`, MESSAGES.yesNoReprompt);
     }
 };
 
@@ -478,9 +491,7 @@ const YesIntentHandler = {
         setPending(h, null);
         const profile = await loadProfile(h);
         if (!pending) {
-            const reprompt = !profile.home
-                ? 'Sag zum Beispiel: mein Zuhause ist Ostplatz.'
-                : MESSAGES.helpReprompt;
+            const reprompt = !profile.home ? MESSAGES.homeExample : MESSAGES.helpReprompt;
             return ask(h, `Worauf bezieht sich dein Ja? ${reprompt}`, reprompt);
         }
         switch (pending.action) {
@@ -492,22 +503,26 @@ const YesIntentHandler = {
             }
             await saveProfile(h, profile);
             if (walk === undefined) {
-                return ask(h, `Gespeichert. ${MESSAGES.askWalk} Sag zum Beispiel: ich laufe vier Minuten zur Haltestelle.`,
-                    'Sag zum Beispiel: ich laufe vier Minuten zur Haltestelle.');
+                return ask(h, [
+                    'Gespeichert.',
+                    'Schritt zwei: Wie viele Minuten läufst du von der Haustür dorthin? So weißt du später, wann du losmusst.',
+                    MESSAGES.walkExample
+                ], MESSAGES.walkExample);
             }
-            return answer(h, `Gespeichert. Dein Zuhause ist jetzt ${speech.stopLabel(profile.home)}.`);
+            return answer(h, `Gespeichert. Deine Haltestelle zu Hause ist jetzt ${speech.stopLabel(profile.home)}.`);
         }
         case 'setPlace': {
             const previous = profile.places[pending.place];
             profile.places[pending.place] = { ...pending.stop, nicknames: (previous && previous.nicknames) || [] };
             await saveProfile(h, profile);
             setPending(h, { action: 'offerPlace' });
-            return ask(h, `Gespeichert: ${PLACES[pending.place].label} ist ${speech.stopLabel(pending.stop)}. `
-                + 'Möchtest du noch einen Ort speichern?', MESSAGES.yesNoReprompt);
+            return ask(h, [
+                `Gespeichert: Für ${PLACES[pending.place].label} nehme ich die Haltestelle ${speech.stopLabel(pending.stop)}.`,
+                'Möchtest du noch einen Ort speichern?'
+            ], MESSAGES.yesNoReprompt);
         }
         case 'offerPlace':
-            return ask(h, 'Welchen Ort möchtest du speichern? Sag zum Beispiel: meine Arbeit ist Rathaus Ulm.',
-                'Sag zum Beispiel: meine Arbeit ist Rathaus Ulm.');
+            return ask(h, [MESSAGES.askPlace, MESSAGES.placeExample], MESSAGES.placeExample);
         case 'deleteProfile':
             await h.attributesManager.deletePersistentAttributes();
             return answer(h, 'Erledigt. Ich habe dein Zuhause und alle Orte gelöscht.');
@@ -542,21 +557,25 @@ const NoIntentHandler = {
         if (pending.action === 'setHome') {
             const profile = await loadProfile(h);
             if (profile.home) {
-                return answer(h, `Okay, dein Zuhause bleibt ${speech.stopLabel(profile.home)}.`);
+                return answer(h, `Okay, deine Haltestelle zu Hause bleibt ${speech.stopLabel(profile.home)}.`);
             }
-            return ask(h, `Okay. ${MESSAGES.askHome} Sag zum Beispiel: mein Zuhause ist Ostplatz.`,
-                'Sag zum Beispiel: mein Zuhause ist Ostplatz.');
+            return ask(h, [`Okay. ${MESSAGES.askHome}`, MESSAGES.homeExample], MESSAGES.homeExample);
         }
         if (pending.action === 'setPlace') {
             const { label } = PLACES[pending.place];
-            return ask(h, `Okay. Sag zum Beispiel: speichere ${label} als Rathaus Ulm.`,
-                `Sag zum Beispiel: speichere ${label} als Rathaus Ulm.`);
+            const example = `Sag zum Beispiel: speichere für ${label} die Haltestelle Rathaus Ulm.`;
+            return ask(h, `Okay. ${example}`, example);
         }
         if (pending.action === 'offerPlace') {
             const profile = await loadProfile(h);
             const [first] = savedPlaceKeys(profile);
-            const example = `Frag mich zum Beispiel: wann muss ich los ${first ? PLACES[first].to : 'zur Arbeit'}?`;
-            return ask(h, `Alles klar. ${example}`, example);
+            if (!first) {
+                return ask(h, ['Alles klar.', `Wenn du später ein Ziel speichern möchtest, sag einfach: ${MESSAGES.placeExample.replace(/^Sag zum Beispiel: /, '')}`],
+                    MESSAGES.placeExample);
+            }
+            const to = PLACES[first].to;
+            const example = `Frag mich ab jetzt zum Beispiel: wann muss ich los ${to}, wann fährt der nächste Bus, oder: wie komme ich ${to}.`;
+            return ask(h, ['Alles klar, du bist startklar!', example], `Frag zum Beispiel: wann muss ich los ${to}?`);
         }
         return answer(h, 'Okay, ich ändere nichts.');
     }

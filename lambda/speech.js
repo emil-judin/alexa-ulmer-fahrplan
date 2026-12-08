@@ -157,4 +157,11 @@ function escapeSsml(text) {
     return String(text).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 }
 
-module.exports = { nextDeparture, leaveTime, nextDepartures, route, stopLabel, listOf, minutes, minutesBetween, formatTime, escapeSsml };
+function toSsml(textOrParts) {
+    if (Array.isArray(textOrParts)) {
+        return textOrParts.filter(Boolean).map(escapeSsml).join(' <break time="300ms"/> ');
+    }
+    return escapeSsml(textOrParts);
+}
+
+module.exports = { nextDeparture, leaveTime, nextDepartures, route, stopLabel, listOf, minutes, minutesBetween, formatTime, escapeSsml, toSsml };

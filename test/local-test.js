@@ -104,7 +104,9 @@ const failures = [];
 
 function text(res) {
     const speech = res.response.outputSpeech;
-    return speech ? speech.ssml.replace(/^<speak>|<\/speak>$/g, '').replace(/&amp;/g, '&') : '';
+    return speech
+        ? speech.ssml.replace(/^<speak>|<\/speak>$/g, '').replace(/ *<break[^>]*\/> */g, ' ').replace(/&amp;/g, '&').trim()
+        : '';
 }
 
 function directive(res, type) {
@@ -117,7 +119,7 @@ async function step(label, conversation, request, checks) {
     try {
         res = await conversation.send(request);
         const said = text(res);
-        if (/undefined|NaN|null|\[object/.test(said)) {
+        if (/undefined|NaN|\bnull\b(?! Minuten)|\[object/.test(said)) {
             problems.push('Antwort enthält undefined/NaN/null');
         }
         const dialogDirectives = (res.response.directives || []).filter((d) => d.type && d.type.startsWith('Dialog.'));
@@ -365,46 +367,45 @@ async function dialogTests() {
         const { store, skill } = fixedSkill(null);
         let c = new Conversation(skill);
         await step('Erster Start fragt nach Zuhause (ohne ElicitSlot)', c, LAUNCH, {
-            text: /^Willkommen beim Ulmer Fahrplan!.*mein Zuhause ist Ostplatz\.$/, end: false
+            text: /^Willkommen beim Ulmer Fahrplan für Bus und Bahn.*Schritt eins:.*ich wohne an der Haltestelle Ostplatz\.$/, end: false
         });
         await step('Mehrdeutig: "Rathaus"', c, intent('SetHomeIntent', stop('rathaus', 'de:08421:1002', 'de:09775:1710')), {
             text: 'Meinst du Rathaus Ulm oder Neu-Ulm Rathaus?', elicit: 'SetHomeIntent.stop'
         });
         await step('Genauer Name löst Mehrdeutigkeit auf: "Rathaus Ulm"', c,
             intent('SetHomeIntent', stop('rathaus ulm', 'de:08421:1002', 'de:09775:1710', 'de:08421:1133', 'de:08421:1163')), {
-                text: 'Ich speichere dein Zuhause: Rathaus Ulm. Richtig?', end: false
+                text: 'Ich speichere Rathaus Ulm als deine Haltestelle zu Hause. Richtig?', end: false
             });
         await step('Römische Ziffer löst Mehrdeutigkeit auf: "Science Park zwei"', c,
             intent('SetHomeIntent', stop('science park zwei', 'de:08421:1250', 'de:08421:1249')), {
-                text: 'Ich speichere dein Zuhause: Science Park II in Ulm. Richtig?', end: false
+                text: 'Ich speichere Science Park II in Ulm als deine Haltestelle zu Hause. Richtig?', end: false
             });
-        await step('Unbekannte Haltestelle', c, intent('SetHomeIntent', stop('uni süd dortmund')), {
+        await step('Unbekannte Haltestelle (ohne doppeltes "Haltestelle")', c, intent('SetHomeIntent', stop('Haltestelle uni süd dortmund')), {
             text: 'Die Haltestelle uni süd dortmund kenne ich nicht. Ich kenne nur Haltestellen in Ulm und Neu-Ulm. An welcher Haltestelle wohnst du?', elicit: 'SetHomeIntent.stop'
         });
-        await step('Eindeutig: Ostplatz -> Bestätigung mit Ort', c, intent('SetHomeIntent', stop('ostplatz', 'de:08421:1058')), {
-            text: 'Ich speichere dein Zuhause: Ostplatz in Ulm. Richtig?', end: false
+        await step('Eindeutig mit "Haltestelle": Ostplatz -> Bestätigung mit Ort', c, intent('SetHomeIntent', plain('stop', 'Haltestelle Ostplatz')), {
+            text: 'Ich speichere Ostplatz in Ulm als deine Haltestelle zu Hause. Richtig?', end: false
         });
         await step('Ja -> fragt nach Fußweg (ohne ElicitSlot)', c, intent('AMAZON.YesIntent'), {
-            text: /^Gespeichert\. Wie viele Minuten.*ich laufe vier Minuten zur Haltestelle\.$/, end: false
+            text: /^Gespeichert\. Schritt zwei: Wie viele Minuten.*ich laufe vier Minuten, oder null Minuten\.$/, end: false
         });
         await step('Ungültiger Fußweg', c, intent('SetWalkTimeIntent', plain('minutes', '99')), { text: /^Bitte sag eine Zahl zwischen 0 und 60/, elicit: 'SetWalkTimeIntent.minutes' });
-        await step('Fußweg 4 -> bietet Ort an', c, intent('SetWalkTimeIntent', plain('minutes', '4')), {
-            text: 'Gespeichert: 4 Minuten Fußweg. Möchtest du jetzt einen Ort speichern, zum Beispiel deine Arbeit?', end: false
-        });
-        await step('Ja -> fragt nach Ort (ohne ElicitSlot)', c, intent('AMAZON.YesIntent'), {
-            text: /^Welchen Ort möchtest du speichern\?.*meine Arbeit ist Rathaus Ulm\.$/, end: false
+        await step('Fußweg 4 -> direkt zu Schritt 3 (erstes Ziel)', c, intent('SetWalkTimeIntent', plain('minutes', '4')), {
+            text: /^Gespeichert: 4 Minuten Fußweg\. Letzter Schritt:.*meine Arbeit ist an der Haltestelle Rathaus Ulm\.$/, end: false
         });
         await step('Arbeit ohne Haltestelle -> fragt nach Haltestelle', c, intent('SetPlaceIntent', place('arbeit')), {
             text: 'Welche Haltestelle soll ich für Arbeit speichern?', elicit: 'SetPlaceIntent.stop',
             extra: (r) => (directive(r, 'Dialog.ElicitSlot').updatedIntent.slots.place.value === 'Arbeit' ? null : 'Ort geht verloren')
         });
         await step('Haltestelle aus Rückfrage (Ort nur als Text)', c, intent('SetPlaceIntent', plain('place', 'Arbeit'), stop('hochschule neu ulm', 'de:09775:1743')), {
-            text: 'Ich speichere Arbeit: Hochschule Neu-Ulm. Richtig?', end: false
+            text: 'Ich speichere die Haltestelle Hochschule Neu-Ulm für Arbeit. Richtig?', end: false
         });
         await step('Ja -> gespeichert, noch einen?', c, intent('AMAZON.YesIntent'), {
-            text: 'Gespeichert: Arbeit ist Hochschule Neu-Ulm. Möchtest du noch einen Ort speichern?', end: false
+            text: 'Gespeichert: Für Arbeit nehme ich die Haltestelle Hochschule Neu-Ulm. Möchtest du noch einen Ort speichern?', end: false
         });
-        await step('Nein -> Beispielfrage (Sitzung bleibt offen)', c, intent('AMAZON.NoIntent'), { text: 'Alles klar. Frag mich zum Beispiel: wann muss ich los zur Arbeit?', end: false });
+        await step('Nein -> Startklar-Zusammenfassung (Sitzung bleibt offen)', c, intent('AMAZON.NoIntent'), {
+            text: 'Alles klar, du bist startklar! Frag mich ab jetzt zum Beispiel: wann muss ich los zur Arbeit, wann fährt der nächste Bus, oder: wie komme ich zur Arbeit.', end: false
+        });
         const saved = store.data[USER_ID];
         check('Profil gespeichert', saved && saved.home.stopId === 'de:08421:1058' && saved.home.walkMinutes === 4
             && saved.places.arbeit.stopId === 'de:09775:1743', JSON.stringify(saved));
@@ -434,7 +435,7 @@ async function dialogTests() {
             text: 'kino kenne ich nicht. Gespeichert ist Arbeit. Wohin möchtest du?', elicit: 'NextDepartureIntent.place'
         });
         await step('Ort nicht gespeichert', new Conversation(skill), intent('RouteIntent', place('stadt')), {
-            text: 'Stadt hast du noch nicht gespeichert. Sag zum Beispiel: speichere Stadt als Rathaus Ulm.', end: false
+            text: 'Stadt hast du noch nicht gespeichert. Sag zum Beispiel: speichere für Stadt die Haltestelle Rathaus Ulm.', end: false
         });
         await step('Welche Orte kennst du', new Conversation(skill), intent('ListPlacesIntent'), {
             text: 'Dein Zuhause ist Ostplatz in Ulm, mit 4 Minuten Fußweg. Deine Orte: Arbeit: Hochschule Neu-Ulm, auch genannt werkstatt.'
@@ -442,12 +443,12 @@ async function dialogTests() {
 
         c = new Conversation(skill);
         await step('Ort = Zuhause -> Warnung', c, intent('SetPlaceIntent', place('uni'), stop('ostplatz', 'de:08421:1058')), {
-            text: 'Ich speichere Uni: Ostplatz in Ulm. Achtung: Das ist deine Haltestelle zu Hause. Trotzdem speichern?'
+            text: 'Ich speichere die Haltestelle Ostplatz in Ulm für Uni. Achtung: Das ist deine Haltestelle zu Hause. Trotzdem speichern?'
         });
         await step('Anderer Intent verwirft die Rückfrage', c, intent('AMAZON.HelpIntent'), { text: /^Frag mich zum Beispiel/, end: false });
         await step('Ja ohne offene Rückfrage', c, intent('AMAZON.YesIntent'), { text: /^Worauf bezieht sich dein Ja\?/, end: false });
         await step('Ja ohne offene Rückfrage (ohne Zuhause)', new Conversation(fixedSkill(null).skill), intent('AMAZON.YesIntent'), {
-            text: 'Worauf bezieht sich dein Ja? Sag zum Beispiel: mein Zuhause ist Ostplatz.', end: false
+            text: 'Worauf bezieht sich dein Ja? Sag zum Beispiel: ich wohne an der Haltestelle Ostplatz.', end: false
         });
         check('Uni nicht gespeichert', !store.data[USER_ID].places.uni);
 

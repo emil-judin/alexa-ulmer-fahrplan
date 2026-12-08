@@ -219,7 +219,14 @@ const PLACE_SLOT_SAMPLES = ['{place}', ...PREPOSITIONS.map((p) => `${p} {place}`
 
 function intents() {
     const placeSlot = { name: 'place', type: 'PLACE', samples: PLACE_SLOT_SAMPLES };
-    const stopSlot = { name: 'stop', type: 'STOP', samples: ['{stop}', 'an der {stop}', 'am {stop}', 'haltestelle {stop}', 'an der haltestelle {stop}'] };
+    const stopSlot = {
+        name: 'stop',
+        type: 'STOP',
+        samples: [
+            '{stop}', 'an der {stop}', 'am {stop}', 'bei der {stop}',
+            'haltestelle {stop}', 'an der haltestelle {stop}', 'bei der haltestelle {stop}', 'die haltestelle {stop}'
+        ]
+    };
     return [
         { name: 'AMAZON.CancelIntent', samples: [] },
         { name: 'AMAZON.HelpIntent', samples: [] },
@@ -233,9 +240,13 @@ function intents() {
             name: 'SetHomeIntent',
             slots: [stopSlot],
             samples: [
-                'mein zuhause ist {stop}', 'zuhause ist {stop}', 'meine haltestelle ist {stop}',
-                'meine haltestelle zu hause ist {stop}', 'meine starthaltestelle ist {stop}', 'start ist {stop}',
-                'ich wohne an der haltestelle {stop}', 'ich wohne an der {stop}', 'ich wohne am {stop}',
+                'mein zuhause ist {stop}', 'mein zuhause ist an der haltestelle {stop}',
+                'mein zuhause ist bei der haltestelle {stop}', 'mein zuhause ist haltestelle {stop}',
+                'zuhause ist {stop}', 'meine haltestelle ist {stop}', 'meine haltestelle ist haltestelle {stop}',
+                'meine haltestelle zu hause ist {stop}', 'meine haltestelle zu hause ist haltestelle {stop}',
+                'meine starthaltestelle ist {stop}', 'start ist {stop}',
+                'ich wohne an der haltestelle {stop}', 'ich wohne bei der haltestelle {stop}',
+                'ich wohne an der {stop}', 'ich wohne am {stop}',
                 'ich wohne bei {stop}', 'ich wohne in {stop}', 'ich wohne {stop}',
                 'setze mein zuhause auf {stop}', 'ändere mein zuhause auf {stop}', 'mein zuhause ändern',
                 'ändere mein zuhause', 'ändere meine haltestelle', 'zuhause einrichten', 'ich bin umgezogen'
@@ -259,10 +270,16 @@ function intents() {
             slots: [placeSlot, stopSlot],
             samples: [
                 'meine {place} ist {stop}', 'mein {place} ist {stop}', '{place} ist {stop}',
+                'meine {place} ist haltestelle {stop}', 'mein {place} ist haltestelle {stop}', '{place} ist haltestelle {stop}',
                 'meine {place} ist an der haltestelle {stop}', 'mein {place} ist an der haltestelle {stop}',
-                '{place} ist an der haltestelle {stop}', 'meine {place} ist am {stop}', 'mein {place} ist am {stop}',
+                '{place} ist an der haltestelle {stop}', 'meine {place} ist bei der haltestelle {stop}',
+                'mein {place} ist bei der haltestelle {stop}', 'meine {place} liegt an der haltestelle {stop}',
+                'mein {place} liegt an der haltestelle {stop}', 'meine {place} ist am {stop}', 'mein {place} ist am {stop}',
                 'meine {place} ist an der {stop}', 'mein {place} ist an der {stop}',
                 '{place} ist am {stop}', '{place} ist an der {stop}',
+                'für {place} speichere {stop}', 'für {place} speichere die haltestelle {stop}',
+                'für {place} nimm {stop}', 'für {place} die haltestelle {stop}',
+                'speichere für {place} {stop}', 'speichere für {place} die haltestelle {stop}',
                 'speichere {place} als {stop}', 'speichere {place} unter {stop}', 'speichere {place} auf {stop}',
                 'speichere {place} mit der haltestelle {stop}', 'setze {place} auf {stop}',
                 'ändere {place} auf {stop}', 'speichere {place}', 'ändere {place}', 'füge {place} hinzu',
