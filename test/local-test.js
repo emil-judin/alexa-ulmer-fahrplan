@@ -473,7 +473,7 @@ async function dialogTests() {
             text: 'Stadt hast du noch nicht gespeichert. Sag zum Beispiel: speichere für Stadt die Haltestelle Rathaus Ulm.', end: false
         });
         await step('Welche Orte kennst du (hält Sitzung offen)', new Conversation(skill), intent('ListPlacesIntent'), {
-            text: 'Dein Zuhause ist Ostplatz in Ulm, mit 4 Minuten Fußweg. Deine Orte: Arbeit: Hochschule Neu-Ulm, auch genannt werkstatt. Was möchtest du als Nächstes tun?', end: false
+            text: 'Dein Zuhause ist Ostplatz in Ulm, mit 4 Minuten Fußweg. Deine Orte: Arbeit: Hochschule Neu-Ulm, auch genannt werkstatt. Möchtest du eine Verbindung abfragen oder etwas ändern?', end: false
         });
 
         c = new Conversation(skill);

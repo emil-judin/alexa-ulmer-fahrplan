@@ -423,7 +423,7 @@ const ListPlacesIntentHandler = {
             return `${PLACES[key].label}: ${speech.stopLabel(saved)}${nicknames.length ? `, auch genannt ${speech.listOf(nicknames)}` : ''}`;
         });
         parts.push(places.length ? `Deine Orte: ${places.join('; ')}.` : 'Du hast noch keine Orte gespeichert.');
-        parts.push('Was möchtest du als Nächstes tun?');
+        parts.push('Möchtest du eine Verbindung abfragen oder etwas ändern?');
         const reprompt = keys.length ? `Frag zum Beispiel: wann muss ich los ${userTo(keys[0])}?` : MESSAGES.placeExample;
         return ask(h, parts, reprompt);
     }
