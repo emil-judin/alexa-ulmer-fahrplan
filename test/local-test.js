@@ -258,9 +258,9 @@ const TRIP_FIXTURE = {
     ]
 };
 
-function fixedSkill(profile) {
+function fixedSkill(profile, now = FIXED_NOW) {
     const store = new MemoryStore(profile ? { [USER_ID]: profile } : {});
-    return { store, skill: createSkill({ store, now: () => FIXED_NOW }) };
+    return { store, skill: createSkill({ store, now: () => now }) };
 }
 
 // ---------- 1. Live ----------
@@ -292,13 +292,13 @@ async function liveTests() {
         text: new RegExp(`^(Der nächste Bus|Die nächste Straßenbahn) in die Stadt, ${line}, fährt (jetzt gleich|in .+), um \\d\\d:\\d\\d Uhr`), end: true
     });
     await step('Wann muss ich los zur Arbeit (Neu-Ulm)', new Conversation(skill), intent('LeaveTimeIntent', place('arbeit')), {
-        text: /^Du musst (jetzt sofort|in einer Minute|in \d+ Minuten) los zur Arbeit\. Die Linie \S+ fährt um \d\d:\d\d Uhr/, end: true
+        text: /^Du musst (jetzt sofort|in einer Minute|in \d+ Minuten|um \d\d:\d\d Uhr) los zur Arbeit\. Die Linie \S+ fährt um \d\d:\d\d Uhr/, end: true
     });
     await step('Nächste Verbindungen zur Uni', new Conversation(skill), intent('NextDeparturesIntent', place('uni')), {
         text: /^(Die nächsten Verbindungen zur Uni|Ich habe nur eine Verbindung zur Uni gefunden): Linie/, end: true
     });
     await step('Wie komme ich zum Campus (eigener Spitzname)', new Conversation(skill), intent('RouteIntent', place('campus', null)), {
-        text: /^Geh (jetzt sofort|in \d+ Minuten) los\. Nimm um \d\d:\d\d Uhr .+ Du bist um \d\d:\d\d Uhr an der Haltestelle Universität Süd\. Die Fahrt dauert/, end: true
+        text: /^Geh (jetzt sofort|in \d+ Minuten|um \d\d:\d\d Uhr) los\. (?:Lauf .+ )?Nimm um \d\d:\d\d Uhr .+ Du bist um \d\d:\d\d Uhr an der Haltestelle Universität Süd\. Die Fahrt dauert/, end: true
     });
 }
 
@@ -325,6 +325,20 @@ async function simulatedTests() {
                 + 'Dort steigst du um in die Straßenbahn Linie 2 Richtung Science Park II, ab 08:02 Uhr, Steig C, bis Universität Süd. '
                 + 'Du bist um 08:14 Uhr an der Haltestelle Universität Süd. Die Fahrt dauert 27 Minuten.',
             end: true
+        });
+        const { skill: nightSkill } = fixedSkill(TEST_PROFILE, new Date('2026-11-04T03:10:00Z'));
+        await step('Lange Wartezeit (>= 60 Min): Nächster Bus in Stunden und Minuten', new Conversation(nightSkill), intent('NextDepartureIntent', place('uni')), {
+            text: 'Der nächste Bus zur Uni, Linie 4, fährt in 3 Stunden und 20 Minuten, um 07:30 Uhr.', end: true
+        });
+        await step('Lange Wartezeit (>= 60 Min): Wann muss ich los als Uhrzeit', new Conversation(nightSkill), intent('LeaveTimeIntent', place('uni')), {
+            text: 'Du musst um 07:26 Uhr los zur Uni. Die Linie 4 fährt um 07:30 Uhr.', end: true
+        });
+        await step('Lange Wartezeit (>= 60 Min): Route beginnt mit Uhrzeit', new Conversation(nightSkill), intent('RouteIntent', place('uni')), {
+            text: /^Geh um 07:26 Uhr los\. Nimm um 07:30 Uhr den Bus Linie 4/, end: true
+        });
+        const { skill: oneHourSkill } = fixedSkill(TEST_PROFILE, new Date('2026-11-04T05:30:00Z'));
+        await step('Exakt 60 Minuten: "in einer Stunde"', new Conversation(oneHourSkill), intent('NextDepartureIntent', place('uni')), {
+            text: 'Der nächste Bus zur Uni, Linie 4, fährt in einer Stunde, um 07:30 Uhr.', end: true
         });
     } finally {
         restore();

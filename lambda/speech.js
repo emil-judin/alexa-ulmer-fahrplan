@@ -27,7 +27,19 @@ function inMinutes(date, now) {
     if (m < 1) {
         return 'jetzt gleich';
     }
-    return m === 1 ? 'in einer Minute' : `in ${m} Minuten`;
+    if (m === 1) {
+        return 'in einer Minute';
+    }
+    if (m < 60) {
+        return `in ${m} Minuten`;
+    }
+    const h = Math.floor(m / 60);
+    const rem = m % 60;
+    const hPart = h === 1 ? 'einer Stunde' : `${h} Stunden`;
+    if (rem === 0) {
+        return `in ${hPart}`;
+    }
+    return `in ${hPart} und ${rem === 1 ? 'einer Minute' : `${rem} Minuten`}`;
 }
 
 function delayPhrase(ride) {
@@ -75,6 +87,10 @@ function nextDeparture(journey, place, ctx) {
         + `${withComma(delayPhrase(ride))}${withComma(changesPhrase(journey))}.`;
 }
 
+function leaveDate(journey, walkMinutes) {
+    return new Date(journey.departure.getTime() - walkMinutes * 60000);
+}
+
 // FR-Q4: "Du musst in 6 Minuten los zur Arbeit. Die Linie 4 fährt um 07:47 Uhr."
 function leaveTime(journey, place, ctx) {
     const ride = journey.rides[0];
@@ -82,7 +98,14 @@ function leaveTime(journey, place, ctx) {
         return walkOnly(place);
     }
     const leave = leaveMinutes(journey, ctx.now, ctx.home.walkMinutes);
-    const head = leave <= 1 ? 'Du musst jetzt sofort los' : `Du musst in ${leave} Minuten los`;
+    let head;
+    if (leave <= 1) {
+        head = 'Du musst jetzt sofort los';
+    } else if (leave >= 60) {
+        head = `Du musst um ${formatTime(leaveDate(journey, ctx.home.walkMinutes))} Uhr los`;
+    } else {
+        head = `Du musst in ${leave} Minuten los`;
+    }
     return `${head} ${place.to}. Die Linie ${ride.line} fährt um ${formatTime(ride.departure)} Uhr`
         + `${withComma(fromPhrase(ride, ctx.home))}${withComma(delayPhrase(ride))}${withComma(changesPhrase(journey))}.`;
 }
@@ -114,7 +137,15 @@ function route(journey, place, ctx) {
         return walkOnly(place);
     }
     const leave = leaveMinutes(journey, ctx.now, ctx.home.walkMinutes);
-    const sentences = [leave <= 1 ? 'Geh jetzt sofort los.' : `Geh in ${leave} Minuten los.`];
+    let firstSentence;
+    if (leave <= 1) {
+        firstSentence = 'Geh jetzt sofort los.';
+    } else if (leave >= 60) {
+        firstSentence = `Geh um ${formatTime(leaveDate(journey, ctx.home.walkMinutes))} Uhr los.`;
+    } else {
+        firstSentence = `Geh in ${leave} Minuten los.`;
+    }
+    const sentences = [firstSentence];
     let rideCount = 0;
     for (const leg of journey.legs) {
         if (leg.mode === 'walk') {
