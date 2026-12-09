@@ -443,8 +443,11 @@ async function dialogTests() {
             && saved.places.arbeit.stopId === 'de:09775:1743', JSON.stringify(saved));
 
         c = new Conversation(skill);
-        await step('Spitzname hinzufügen', c, intent('AddNicknameIntent', plain('nickname', 'Werkstatt'), place('arbeit')), {
-            text: 'Okay, ab jetzt verstehe ich werkstatt als Arbeit.', end: true
+        await step('Spitzname hinzufügen (hält Sitzung offen)', c, intent('AddNicknameIntent', plain('nickname', 'Werkstatt'), place('arbeit')), {
+            text: 'Okay, ab jetzt verstehe ich werkstatt als Arbeit. Frag mich zum Beispiel: wann muss ich los zur Arbeit?', end: false
+        });
+        await step('ReopenIntent in offener Sitzung startet sauber neu', c, intent('ReopenIntent'), {
+            text: 'Wohin möchtest du? Frag zum Beispiel: wann muss ich los zur Arbeit.', end: false
         });
         await step('Fester Name als Spitzname abgelehnt', new Conversation(skill), intent('AddNicknameIntent', plain('nickname', 'büro'), place('arbeit')), {
             text: 'büro verstehe ich schon als Arbeit.'
@@ -469,8 +472,8 @@ async function dialogTests() {
         await step('Ort nicht gespeichert', new Conversation(skill), intent('RouteIntent', place('stadt')), {
             text: 'Stadt hast du noch nicht gespeichert. Sag zum Beispiel: speichere für Stadt die Haltestelle Rathaus Ulm.', end: false
         });
-        await step('Welche Orte kennst du', new Conversation(skill), intent('ListPlacesIntent'), {
-            text: 'Dein Zuhause ist Ostplatz in Ulm, mit 4 Minuten Fußweg. Deine Orte: Arbeit: Hochschule Neu-Ulm, auch genannt werkstatt.'
+        await step('Welche Orte kennst du (hält Sitzung offen)', new Conversation(skill), intent('ListPlacesIntent'), {
+            text: 'Dein Zuhause ist Ostplatz in Ulm, mit 4 Minuten Fußweg. Deine Orte: Arbeit: Hochschule Neu-Ulm, auch genannt werkstatt. Was möchtest du als Nächstes tun?', end: false
         });
 
         c = new Conversation(skill);

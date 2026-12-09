@@ -229,9 +229,10 @@ async function reachabilityWarning(home, stop) {
 
 const LaunchRequestHandler = {
     canHandle(h) {
-        return Alexa.getRequestType(h.requestEnvelope) === 'LaunchRequest';
+        return Alexa.getRequestType(h.requestEnvelope) === 'LaunchRequest' || intentName(h) === 'ReopenIntent';
     },
     async handle(h) {
+        setPending(h, null);
         const profile = await loadProfile(h);
         if (!profile.home) {
             return startHomeSetup(h, [
@@ -415,13 +416,16 @@ const ListPlacesIntentHandler = {
             return startHomeSetup(h, 'Du hast noch nichts gespeichert. ');
         }
         const parts = [`Dein Zuhause ist ${speech.stopLabel(profile.home)}, mit ${speech.minutes(walkMinutes(profile))} Fußweg.`];
-        const places = savedPlaceKeys(profile).map((key) => {
+        const keys = savedPlaceKeys(profile);
+        const places = keys.map((key) => {
             const saved = profile.places[key];
             const nicknames = saved.nicknames || [];
             return `${PLACES[key].label}: ${speech.stopLabel(saved)}${nicknames.length ? `, auch genannt ${speech.listOf(nicknames)}` : ''}`;
         });
         parts.push(places.length ? `Deine Orte: ${places.join('; ')}.` : 'Du hast noch keine Orte gespeichert.');
-        return answer(h, parts.join(' '));
+        parts.push('Was möchtest du als Nächstes tun?');
+        const reprompt = keys.length ? `Frag zum Beispiel: wann muss ich los ${userTo(keys[0])}?` : MESSAGES.placeExample;
+        return ask(h, parts, reprompt);
     }
 };
 
@@ -472,7 +476,8 @@ const AddNicknameIntentHandler = {
         }
         target.nicknames = [...(target.nicknames || []), nickname];
         await saveProfile(h, profile);
-        return answer(h, `Okay, ab jetzt verstehe ich ${nickname} als ${label}.`);
+        const example = `Frag mich zum Beispiel: wann muss ich los ${userTo(place.key)}?`;
+        return ask(h, [`Okay, ab jetzt verstehe ich ${nickname} als ${label}.`, example], example);
     }
 };
 
@@ -543,7 +548,8 @@ const YesIntentHandler = {
                 to.nicknames = [...(to.nicknames || []), pending.nickname];
             }
             await saveProfile(h, profile);
-            return answer(h, `Okay, ${pending.nickname} gehört jetzt zu ${PLACES[pending.to].label}.`);
+            const example = `Frag mich zum Beispiel: wann muss ich los ${userTo(pending.to)}?`;
+            return ask(h, [`Okay, ${pending.nickname} gehört jetzt zu ${PLACES[pending.to].label}.`, example], example);
         }
         default:
             return answer(h, MESSAGES.genericError);

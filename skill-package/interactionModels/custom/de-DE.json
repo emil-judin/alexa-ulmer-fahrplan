@@ -1105,6 +1105,14 @@
             "setze alles zurück",
             "vergiss alles"
           ]
+        },
+        {
+          "name": "ReopenIntent",
+          "samples": [
+            "öffne ulmer fahrplan",
+            "starte ulmer fahrplan",
+            "ulmer fahrplan"
+          ]
         }
       ],
       "types": [

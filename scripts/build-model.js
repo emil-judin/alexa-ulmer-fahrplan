@@ -320,6 +320,10 @@ function intents() {
         {
             name: 'DeleteProfileIntent',
             samples: ['lösche alle meine daten', 'lösche meine daten', 'alle daten löschen', 'setze alles zurück', 'vergiss alles']
+        },
+        {
+            name: 'ReopenIntent',
+            samples: ['öffne ulmer fahrplan', 'starte ulmer fahrplan', 'ulmer fahrplan']
         }
     ];
 }
