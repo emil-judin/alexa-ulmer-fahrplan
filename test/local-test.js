@@ -468,6 +468,25 @@ async function dialogTests() {
 
         await step('Ort löschen', new Conversation(skill), intent('DeletePlaceIntent', place('arbeit')), { text: 'Arbeit ist gelöscht.', end: true });
         c = new Conversation(skill);
+        await step('Weiteren Ort später speichern (Uni)', c, intent('SetPlaceIntent', place('uni'), stop('universität süd', 'de:08421:1240')), {
+            text: 'Ich speichere die Haltestelle Universität Süd in Ulm für Uni. Richtig?', end: false
+        });
+        await step('Ja -> Uni gespeichert', c, intent('AMAZON.YesIntent'), {
+            text: 'Gespeichert: Für Uni nehme ich die Haltestelle Universität Süd in Ulm. Möchtest du noch einen Ort speichern?', end: false
+        });
+        await step('Nein -> nennt neu gespeicherten Ort (Uni)', c, intent('AMAZON.NoIntent'), {
+            text: /^Alles klar.*wann muss ich los zur Uni/, end: false
+        });
+        await step('Weiteren Ort danach speichern (Stadt) -> kein "du bist startklar"', c, intent('SetPlaceIntent', place('stadt'), stop('rathaus ulm', 'de:08421:1002')), {
+            text: 'Ich speichere die Haltestelle Rathaus Ulm für Stadt. Richtig?', end: false
+        });
+        await step('Ja -> Stadt gespeichert', c, intent('AMAZON.YesIntent'), {
+            text: 'Gespeichert: Für Stadt nehme ich die Haltestelle Rathaus Ulm. Möchtest du noch einen Ort speichern?', end: false
+        });
+        await step('Nein -> kurz mit Stadt (ohne "du bist startklar")', c, intent('AMAZON.NoIntent'), {
+            text: 'Alles klar. Frag mich zum Beispiel: wann muss ich los in die Stadt?', end: false
+        });
+        c = new Conversation(skill);
         await step('Alle Daten löschen: Rückfrage', c, intent('DeleteProfileIntent'), { text: 'Soll ich wirklich dein Zuhause und alle Orte löschen?', end: false });
         await step('Ja -> gelöscht', c, intent('AMAZON.YesIntent'), { text: 'Erledigt. Ich habe dein Zuhause und alle Orte gelöscht.', end: true });
         check('Profil ist leer', !store.data[USER_ID]);

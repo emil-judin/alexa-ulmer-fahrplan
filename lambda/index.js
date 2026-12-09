@@ -512,10 +512,11 @@ const YesIntentHandler = {
             return answer(h, `Gespeichert. Deine Haltestelle zu Hause ist jetzt ${speech.stopLabel(profile.home)}.`);
         }
         case 'setPlace': {
+            const isFirstPlace = savedPlaceKeys(profile).length === 0;
             const previous = profile.places[pending.place];
             profile.places[pending.place] = { ...pending.stop, nicknames: (previous && previous.nicknames) || [] };
             await saveProfile(h, profile);
-            setPending(h, { action: 'offerPlace' });
+            setPending(h, { action: 'offerPlace', place: pending.place, isFirstPlace });
             return ask(h, [
                 `Gespeichert: Für ${PLACES[pending.place].label} nehme ich die Haltestelle ${speech.stopLabel(pending.stop)}.`,
                 'Möchtest du noch einen Ort speichern?'
@@ -573,9 +574,14 @@ const NoIntentHandler = {
                 return ask(h, ['Alles klar.', `Wenn du später ein Ziel speichern möchtest, sag einfach: ${MESSAGES.placeExample.replace(/^Sag zum Beispiel: /, '')}`],
                     MESSAGES.placeExample);
             }
-            const to = PLACES[first].to;
-            const example = `Frag mich ab jetzt zum Beispiel: wann muss ich los ${to}, wann fährt der nächste Bus, oder: wie komme ich ${to}.`;
-            return ask(h, ['Alles klar, du bist startklar!', example], `Frag zum Beispiel: wann muss ich los ${to}?`);
+            const targetKey = (pending.place && profile.places[pending.place]) ? pending.place : first;
+            const to = PLACES[targetKey].to;
+            if (pending.isFirstPlace) {
+                const example = `Frag mich ab jetzt zum Beispiel: wann muss ich los ${to}, wann fährt der nächste Bus, oder: wie komme ich ${to}.`;
+                return ask(h, ['Alles klar, du bist startklar!', example], `Frag zum Beispiel: wann muss ich los ${to}?`);
+            }
+            const example = `Frag mich zum Beispiel: wann muss ich los ${to}?`;
+            return ask(h, `Alles klar. ${example}`, example);
         }
         return answer(h, 'Okay, ich ändere nichts.');
     }
