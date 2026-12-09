@@ -143,6 +143,26 @@
             "wann kommt die nächste tram zu meiner {place}",
             "wann kommt die nächste tram zu meinem {place}",
             "wann kommt die nächste tram zu meinen {place}",
+            "wann fährt der nächste zug zur {place}",
+            "wann fährt der nächste zug zum {place}",
+            "wann fährt der nächste zug in die {place}",
+            "wann fährt der nächste zug ins {place}",
+            "wann fährt der nächste zug nach {place}",
+            "wann fährt der nächste zug zu {place}",
+            "wann fährt der nächste zug zu den {place}",
+            "wann fährt der nächste zug zu meiner {place}",
+            "wann fährt der nächste zug zu meinem {place}",
+            "wann fährt der nächste zug zu meinen {place}",
+            "wann kommt der nächste zug zur {place}",
+            "wann kommt der nächste zug zum {place}",
+            "wann kommt der nächste zug in die {place}",
+            "wann kommt der nächste zug ins {place}",
+            "wann kommt der nächste zug nach {place}",
+            "wann kommt der nächste zug zu {place}",
+            "wann kommt der nächste zug zu den {place}",
+            "wann kommt der nächste zug zu meiner {place}",
+            "wann kommt der nächste zug zu meinem {place}",
+            "wann kommt der nächste zug zu meinen {place}",
             "wann fährt ein bus zur {place}",
             "wann fährt ein bus zum {place}",
             "wann fährt ein bus in die {place}",
@@ -193,6 +213,16 @@
             "nächste bahn zu meiner {place}",
             "nächste bahn zu meinem {place}",
             "nächste bahn zu meinen {place}",
+            "nächster zug zur {place}",
+            "nächster zug zum {place}",
+            "nächster zug in die {place}",
+            "nächster zug ins {place}",
+            "nächster zug nach {place}",
+            "nächster zug zu {place}",
+            "nächster zug zu den {place}",
+            "nächster zug zu meiner {place}",
+            "nächster zug zu meinem {place}",
+            "nächster zug zu meinen {place}",
             "nächste verbindung zur {place}",
             "nächste verbindung zum {place}",
             "nächste verbindung in die {place}",
@@ -265,6 +295,8 @@
             "zu meinen {place}",
             "wann kommt der nächste bus",
             "wann fährt der nächste bus",
+            "wann fährt der nächste zug",
+            "wann kommt der nächste zug",
             "nächster bus",
             "wann der nächste bus kommt"
           ]
@@ -941,10 +973,15 @@
             "mein {place} ist am {stop}",
             "meine {place} ist an der {stop}",
             "mein {place} ist an der {stop}",
+            "meine {place} ist beim {stop}",
+            "mein {place} ist beim {stop}",
+            "{place} ist beim {stop}",
             "{place} ist am {stop}",
             "{place} ist an der {stop}",
             "für {place} speichere {stop}",
             "für {place} speichere die haltestelle {stop}",
+            "für {place} nehme ich die haltestelle {stop}",
+            "für {place} nehme ich {stop}",
             "für {place} nimm {stop}",
             "für {place} die haltestelle {stop}",
             "speichere für {place} {stop}",
@@ -1022,7 +1059,10 @@
               "name": "nickname",
               "type": "NICKNAME",
               "samples": [
-                "{nickname}"
+                "{nickname}",
+                "nenne es {nickname}",
+                "spitzname {nickname}",
+                "der spitzname ist {nickname}"
               ]
             },
             {
@@ -1121,7 +1161,7 @@
                 "value": "Bahnhof",
                 "synonyms": [
                   "Hauptbahnhof",
-                  "Zug"
+                  "Hbf"
                 ]
               }
             },
@@ -4735,6 +4775,201 @@
             {
               "name": {
                 "value": "halle"
+              }
+            },
+            {
+              "name": {
+                "value": "kletterhalle"
+              }
+            },
+            {
+              "name": {
+                "value": "boulderhalle"
+              }
+            },
+            {
+              "name": {
+                "value": "schwimmbad"
+              }
+            },
+            {
+              "name": {
+                "value": "hallenbad"
+              }
+            },
+            {
+              "name": {
+                "value": "stadion"
+              }
+            },
+            {
+              "name": {
+                "value": "tennisplatz"
+              }
+            },
+            {
+              "name": {
+                "value": "sportplatz"
+              }
+            },
+            {
+              "name": {
+                "value": "fußballplatz"
+              }
+            },
+            {
+              "name": {
+                "value": "campus"
+              }
+            },
+            {
+              "name": {
+                "value": "mensa"
+              }
+            },
+            {
+              "name": {
+                "value": "hörsaal"
+              }
+            },
+            {
+              "name": {
+                "value": "institut"
+              }
+            },
+            {
+              "name": {
+                "value": "bäcker"
+              }
+            },
+            {
+              "name": {
+                "value": "metzger"
+              }
+            },
+            {
+              "name": {
+                "value": "apotheke"
+              }
+            },
+            {
+              "name": {
+                "value": "drogerie"
+              }
+            },
+            {
+              "name": {
+                "value": "markt"
+              }
+            },
+            {
+              "name": {
+                "value": "laden"
+              }
+            },
+            {
+              "name": {
+                "value": "kiosk"
+              }
+            },
+            {
+              "name": {
+                "value": "praxis"
+              }
+            },
+            {
+              "name": {
+                "value": "zahnarzt"
+              }
+            },
+            {
+              "name": {
+                "value": "physio"
+              }
+            },
+            {
+              "name": {
+                "value": "krankenhaus"
+              }
+            },
+            {
+              "name": {
+                "value": "club"
+              }
+            },
+            {
+              "name": {
+                "value": "kneipe"
+              }
+            },
+            {
+              "name": {
+                "value": "bar"
+              }
+            },
+            {
+              "name": {
+                "value": "cafe"
+              }
+            },
+            {
+              "name": {
+                "value": "restaurant"
+              }
+            },
+            {
+              "name": {
+                "value": "kino"
+              }
+            },
+            {
+              "name": {
+                "value": "theater"
+              }
+            },
+            {
+              "name": {
+                "value": "museum"
+              }
+            },
+            {
+              "name": {
+                "value": "treff"
+              }
+            },
+            {
+              "name": {
+                "value": "zentrum"
+              }
+            },
+            {
+              "name": {
+                "value": "rathaus"
+              }
+            },
+            {
+              "name": {
+                "value": "bahnhof"
+              }
+            },
+            {
+              "name": {
+                "value": "park"
+              }
+            },
+            {
+              "name": {
+                "value": "garten"
+              }
+            },
+            {
+              "name": {
+                "value": "kirche"
+              }
+            },
+            {
+              "name": {
+                "value": "verein"
               }
             }
           ]

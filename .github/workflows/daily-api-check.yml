@@ -1,0 +1,31 @@
+name: Daily API Contract Check
+
+on:
+  schedule:
+    # 07:00 UTC = 08:00 CET / 09:00 CEST (daytime in Ulm so active trips exist)
+    - cron: '0 7 * * *'
+  workflow_dispatch:
+
+jobs:
+  check-apis:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+          cache-dependency-path: lambda/package-lock.json
+
+      - name: Install Lambda dependencies
+        working-directory: lambda
+        run: npm ci
+
+      - name: Check SWU and EFA-BW API contracts
+        run: node scripts/check-apis.js
+
+      - name: Run full local + live EFA-BW test suite
+        run: node test/local-test.js

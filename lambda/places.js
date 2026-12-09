@@ -8,12 +8,12 @@ const PLACES = {
     uni: { label: 'Uni', to: 'zur Uni', synonyms: ['Universität', 'Hochschule', 'Vorlesung'] },
     schule: { label: 'Schule', to: 'zur Schule', synonyms: ['Berufsschule'] },
     stadt: { label: 'Stadt', to: 'in die Stadt', synonyms: ['Innenstadt', 'Zentrum', 'Stadtmitte', 'City'] },
-    bahnhof: { label: 'Bahnhof', to: 'zum Bahnhof', synonyms: ['Hauptbahnhof', 'Zug'] },
+    bahnhof: { label: 'Bahnhof', to: 'zum Bahnhof', synonyms: ['Hauptbahnhof', 'Hbf'] },
     sport: { label: 'Sport', to: 'zum Sport', synonyms: ['Training', 'Fitnessstudio', 'Gym', 'Verein'] },
     einkaufen: { label: 'Einkaufen', to: 'zum Einkaufen', synonyms: ['Supermarkt', 'Shopping', 'Einkauf'] },
     arzt: { label: 'Arzt', to: 'zum Arzt', synonyms: ['Doktor', 'Praxis'] },
-    freunde: { label: 'Freunde', to: 'zu deinen Freunden', synonyms: ['Kumpels'] },
-    familie: { label: 'Familie', to: 'zu deiner Familie', synonyms: ['Eltern', 'Oma', 'Opa'] }
+    freunde: { label: 'Freunde', to: 'zu deinen Freunden', userTo: 'zu meinen Freunden', synonyms: ['Kumpels'] },
+    familie: { label: 'Familie', to: 'zu deiner Familie', userTo: 'zu meiner Familie', synonyms: ['Eltern', 'Oma', 'Opa'] }
 };
 
 // Wörter, die Alexa manchmal mit in den Slot-Wert übernimmt ("zur arbeit", "meine uni")

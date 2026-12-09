@@ -47,9 +47,9 @@
         "de-DE": {
           "description": "Der Ulmer Fahrplan sagt dir, wann du losmusst und wie du von deiner Haltestelle zu Hause zu deinen Orten kommst - zur Arbeit, zur Uni, in die Stadt und mehr. Du speicherst dein Zuhause und deine Orte einfach per Sprache. Der Skill nennt Linie, Abfahrtszeit und Verspätung oder auf Wunsch die ganze Verbindung mit Umstiegen. Unterstützt werden alle Haltestellen im Netz der Stadtwerke Ulm/Neu-Ulm. Unabhängiger Open-Source-Skill, nicht verbunden mit SWU oder DING. Fahrplandaten: NVBW / MobiData BW (EFA-BW), Datenlizenz Deutschland - Namensnennung 2.0. Haltestellenliste: SWU Mobility API (CC-0).",
           "examplePhrases": [
-            "Alexa, öffne ulmer fahrplan",
-            "Alexa, frag ulmer fahrplan wann muss ich los zur arbeit",
-            "Alexa, frag ulmer fahrplan wie komme ich zur uni"
+            "Alexa, öffne Ulmer Fahrplan",
+            "Alexa, frag Ulmer Fahrplan wann muss ich los zur Arbeit",
+            "Alexa, frag Ulmer Fahrplan wie komme ich zur Uni"
           ],
           "keywords": [
             "Bus",

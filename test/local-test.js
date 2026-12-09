@@ -383,6 +383,9 @@ async function dialogTests() {
         await step('Erster Start fragt nach Zuhause (ohne ElicitSlot)', c, LAUNCH, {
             text: /^Willkommen beim Ulmer Fahrplan für Bus und Bahn.*Schritt eins:.*ich wohne an der Haltestelle Ostplatz\.$/, end: false
         });
+        await step('Fallback in Schritt 1 bleibt bei Zuhause-Hinweis', c, intent('AMAZON.FallbackIntent'), {
+            text: 'Das habe ich leider nicht verstanden. Sag zum Beispiel: ich wohne an der Haltestelle Ostplatz.', end: false
+        });
         await step('Mehrdeutig: "Rathaus"', c, intent('SetHomeIntent', stop('rathaus', 'de:08421:1002', 'de:09775:1710')), {
             text: 'Meinst du Rathaus Ulm oder Neu-Ulm Rathaus?', elicit: 'SetHomeIntent.stop'
         });
@@ -401,11 +404,26 @@ async function dialogTests() {
             text: 'Ich speichere Ostplatz in Ulm als deine Haltestelle zu Hause. Richtig?', end: false
         });
         await step('Ja -> fragt nach Fußweg (ohne ElicitSlot)', c, intent('AMAZON.YesIntent'), {
-            text: /^Gespeichert\. Schritt zwei: Wie viele Minuten.*ich laufe vier Minuten, oder null Minuten\.$/, end: false
+            text: /^Gespeichert\. Schritt zwei: Wie viele Minuten.*ich laufe vier Minuten\.$/, end: false
+        });
+        await step('Fallback in Schritt 2 bleibt bei Fußweg-Hinweis', c, intent('AMAZON.FallbackIntent'), {
+            text: 'Das habe ich leider nicht verstanden. Sag zum Beispiel: ich laufe vier Minuten.', end: false
         });
         await step('Ungültiger Fußweg', c, intent('SetWalkTimeIntent', plain('minutes', '99')), { text: /^Bitte sag eine Zahl zwischen 0 und 60/, elicit: 'SetWalkTimeIntent.minutes' });
+        await step('Fußweg 0 funktioniert weiterhin', c, intent('SetWalkTimeIntent', plain('minutes', '0')), {
+            text: /^Gespeichert: 0 Minuten Fußweg\. Letzter Schritt:.*meine Arbeit ist an der Haltestelle Rathaus Ulm\.$/, end: false
+        });
         await step('Fußweg 4 -> direkt zu Schritt 3 (erstes Ziel)', c, intent('SetWalkTimeIntent', plain('minutes', '4')), {
             text: /^Gespeichert: 4 Minuten Fußweg\. Letzter Schritt:.*meine Arbeit ist an der Haltestelle Rathaus Ulm\.$/, end: false
+        });
+        await step('Fallback in Schritt 3 bleibt bei Ziel-Hinweis', c, intent('AMAZON.FallbackIntent'), {
+            text: 'Das habe ich leider nicht verstanden. Sag zum Beispiel: meine Arbeit ist an der Haltestelle Rathaus Ulm.', end: false
+        });
+        await step('Versehentliches SetHome in Schritt 3 -> Nein bleibt offen für Schritt 3', c, intent('SetHomeIntent', stop('rathaus ulm', 'de:08421:1002')), {
+            text: 'Ich speichere Rathaus Ulm als deine Haltestelle zu Hause. Richtig?', end: false
+        });
+        await step('Nein bei SetHome in Schritt 3 -> Sitzung bleibt offen für erstes Ziel', c, intent('AMAZON.NoIntent'), {
+            text: /^Okay, deine Haltestelle zu Hause bleibt Ostplatz in Ulm\. Speicher jetzt dein erstes Ziel.*meine Arbeit ist an der Haltestelle Rathaus Ulm\.$/, end: false
         });
         await step('Arbeit ohne Haltestelle -> fragt nach Haltestelle', c, intent('SetPlaceIntent', place('arbeit')), {
             text: 'Welche Haltestelle soll ich für Arbeit speichern?', elicit: 'SetPlaceIntent.stop',
@@ -491,8 +509,21 @@ async function dialogTests() {
         await step('Ja -> gelöscht', c, intent('AMAZON.YesIntent'), { text: 'Erledigt. Ich habe dein Zuhause und alle Orte gelöscht.', end: true });
         check('Profil ist leer', !store.data[USER_ID]);
 
-        await step('Hilfe', new Conversation(skill), intent('AMAZON.HelpIntent'), { text: /^Frag mich zum Beispiel/, end: false });
-        await step('Fallback', new Conversation(skill), intent('AMAZON.FallbackIntent'), { text: /^Das habe ich leider nicht verstanden/, end: false });
+        await step('Hilfe nennt Datenlöschung', new Conversation(skill), intent('AMAZON.HelpIntent'), { text: /^Frag mich zum Beispiel.*lösche alle meine Daten/, end: false });
+        await step('Fallback (ohne Zuhause) nennt Zuhause-Beispiel', new Conversation(skill), intent('AMAZON.FallbackIntent'), {
+            text: 'Das habe ich leider nicht verstanden. Sag zum Beispiel: ich wohne an der Haltestelle Ostplatz.', end: false
+        });
+        const famProfile = { home: { stopId: OSTPLATZ, name: 'Ostplatz', town: 'Ulm', walkMinutes: 4 }, places: { familie: { stopId: 'de:08421:1002', name: 'Rathaus Ulm', town: 'Ulm', nicknames: [] } } };
+        const { skill: famSkill } = fixedSkill(famProfile);
+        await step('Start mit Familie nutzt "zu meiner Familie" im Prompt und Reprompt', new Conversation(famSkill), LAUNCH, {
+            text: 'Wohin möchtest du? Frag zum Beispiel: wann muss ich los zu meiner Familie.',
+            end: false,
+            extra: (r) => (r.response.reprompt && r.response.reprompt.outputSpeech.ssml.includes('zu meiner Familie')
+                ? null : `Reprompt erwartet "zu meiner Familie", war: ${JSON.stringify(r.response.reprompt)}`)
+        });
+        await step('Fallback mit gespeichertem Ort nutzt diesen Ort', new Conversation(famSkill), intent('AMAZON.FallbackIntent'), {
+            text: 'Das habe ich leider nicht verstanden. Frag zum Beispiel: wann muss ich los zu meiner Familie?', end: false
+        });
         await step('Stopp', new Conversation(skill), intent('AMAZON.StopIntent'), { text: 'Tschüss!', end: true });
     } finally {
         restore();

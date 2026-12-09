@@ -182,11 +182,13 @@ const QUERY_SAMPLES = {
         'wann fährt die nächste straßenbahn {P}', 'wann kommt die nächste straßenbahn {P}',
         'wann fährt die nächste bahn {P}', 'wann kommt die nächste bahn {P}',
         'wann fährt die nächste tram {P}', 'wann kommt die nächste tram {P}',
+        'wann fährt der nächste zug {P}', 'wann kommt der nächste zug {P}',
         'wann fährt ein bus {P}', 'wann kommt ein bus {P}',
-        'nächster bus {P}', 'nächste straßenbahn {P}', 'nächste bahn {P}', 'nächste verbindung {P}',
+        'nächster bus {P}', 'nächste straßenbahn {P}', 'nächste bahn {P}', 'nächster zug {P}', 'nächste verbindung {P}',
         'wann der nächste bus {P} fährt', 'wann der nächste bus {P} kommt', 'nach dem nächsten bus {P}',
         'wann fährt was {P}', 'der nächste bus {P}', '{P}',
-        'wann kommt der nächste bus', 'wann fährt der nächste bus', 'nächster bus', 'wann der nächste bus kommt'
+        'wann kommt der nächste bus', 'wann fährt der nächste bus', 'wann fährt der nächste zug', 'wann kommt der nächste zug',
+        'nächster bus', 'wann der nächste bus kommt'
     ]),
     LeaveTimeIntent: expand([
         'wann muss ich los {P}', 'wann muss ich {P} los', 'wann soll ich los {P}', 'wann soll ich {P} los',
@@ -276,8 +278,10 @@ function intents() {
                 'mein {place} ist bei der haltestelle {stop}', 'meine {place} liegt an der haltestelle {stop}',
                 'mein {place} liegt an der haltestelle {stop}', 'meine {place} ist am {stop}', 'mein {place} ist am {stop}',
                 'meine {place} ist an der {stop}', 'mein {place} ist an der {stop}',
+                'meine {place} ist beim {stop}', 'mein {place} ist beim {stop}', '{place} ist beim {stop}',
                 '{place} ist am {stop}', '{place} ist an der {stop}',
                 'für {place} speichere {stop}', 'für {place} speichere die haltestelle {stop}',
+                'für {place} nehme ich die haltestelle {stop}', 'für {place} nehme ich {stop}',
                 'für {place} nimm {stop}', 'für {place} die haltestelle {stop}',
                 'speichere für {place} {stop}', 'speichere für {place} die haltestelle {stop}',
                 'speichere {place} als {stop}', 'speichere {place} unter {stop}', 'speichere {place} auf {stop}',
@@ -305,7 +309,7 @@ function intents() {
         },
         {
             name: 'AddNicknameIntent',
-            slots: [{ name: 'nickname', type: 'NICKNAME', samples: ['{nickname}'] }, placeSlot],
+            slots: [{ name: 'nickname', type: 'NICKNAME', samples: ['{nickname}', 'nenne es {nickname}', 'spitzname {nickname}', 'der spitzname ist {nickname}'] }, placeSlot],
             samples: [
                 '{nickname} heißt auch {place}', '{nickname} bedeutet {place}', '{nickname} ist auch {place}',
                 'nenne {place} auch {nickname}', 'nenn {place} auch {nickname}',
@@ -321,7 +325,13 @@ function intents() {
 }
 
 // Beispielwerte für eigene Spitznamen; Alexa akzeptiert auch andere Wörter
-const NICKNAME_SAMPLES = ['werkstatt', 'labor', 'kita', 'chor', 'probe', 'bibliothek', 'kanzlei', 'klinik', 'studio', 'atelier', 'lager', 'halle'];
+const NICKNAME_SAMPLES = [
+    'werkstatt', 'labor', 'kita', 'chor', 'probe', 'bibliothek', 'kanzlei', 'klinik', 'studio', 'atelier', 'lager', 'halle',
+    'kletterhalle', 'boulderhalle', 'schwimmbad', 'hallenbad', 'stadion', 'tennisplatz', 'sportplatz', 'fußballplatz',
+    'campus', 'mensa', 'hörsaal', 'institut', 'bäcker', 'metzger', 'apotheke', 'drogerie', 'markt', 'laden', 'kiosk',
+    'praxis', 'zahnarzt', 'physio', 'krankenhaus', 'club', 'kneipe', 'bar', 'cafe', 'restaurant', 'kino', 'theater', 'museum',
+    'treff', 'zentrum', 'rathaus', 'bahnhof', 'park', 'garten', 'kirche', 'verein'
+];
 
 function placeType() {
     return {

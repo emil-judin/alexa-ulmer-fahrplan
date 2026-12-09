@@ -38,7 +38,7 @@ const INTENT_SLOTS = {
 const MESSAGES = {
     help: [
         'Frag mich zum Beispiel: wann muss ich los zur Arbeit, wann kommt der nächste Bus in die Stadt, oder: wie komme ich zur Uni.',
-        'Einstellungen änderst du mit Sätzen wie: meine Arbeit ist an der Haltestelle Rathaus Ulm, ich laufe vier Minuten zur Haltestelle, oder: welche Orte kennst du.',
+        'Einstellungen änderst du mit Sätzen wie: meine Arbeit ist an der Haltestelle Rathaus Ulm, ich laufe vier Minuten zur Haltestelle, welche Orte kennst du, oder: lösche alle meine Daten.',
         'Was möchtest du?'
     ],
     helpReprompt: 'Frag zum Beispiel: wann muss ich los zur Arbeit?',
@@ -48,7 +48,7 @@ const MESSAGES = {
     askHome: 'An welcher Haltestelle wohnst du?',
     homeExample: 'Sag zum Beispiel: ich wohne an der Haltestelle Ostplatz.',
     askWalk: 'Wie viele Minuten läufst du von der Haustür dorthin?',
-    walkExample: 'Sag zum Beispiel: ich laufe vier Minuten, oder null Minuten.',
+    walkExample: 'Sag zum Beispiel: ich laufe vier Minuten.',
     askPlace: 'Welchen Ort möchtest du speichern? Zum Beispiel Arbeit, Uni, Stadt oder Bahnhof.',
     placeExample: 'Sag zum Beispiel: meine Arbeit ist an der Haltestelle Rathaus Ulm.',
     efaError: 'Ich kann die Fahrplandaten gerade nicht abrufen. Bitte versuch es gleich noch einmal.',
@@ -127,6 +127,10 @@ function walkMinutes(profile) {
 
 function savedPlaceKeys(profile) {
     return Object.keys(PLACES).filter((key) => profile.places[key]);
+}
+
+function userTo(key) {
+    return PLACES[key].userTo || PLACES[key].to;
 }
 
 function listOr(items) {
@@ -243,8 +247,9 @@ const LaunchRequestHandler = {
         if (keys.length === 0) {
             return ask(h, ['Du hast noch keine Orte gespeichert.', MESSAGES.askPlace, MESSAGES.placeExample], MESSAGES.placeExample);
         }
-        const examples = listOr(keys.slice(0, 2).map((key) => PLACES[key].to));
-        return ask(h, `Wohin möchtest du? Frag zum Beispiel: wann muss ich los ${examples}.`, MESSAGES.helpReprompt);
+        const examples = listOr(keys.slice(0, 2).map(userTo));
+        const reprompt = `Frag zum Beispiel: wann muss ich los ${userTo(keys[0])}?`;
+        return ask(h, `Wohin möchtest du? Frag zum Beispiel: wann muss ich los ${examples}.`, reprompt);
     }
 };
 
@@ -430,7 +435,8 @@ const AddNicknameIntentHandler = {
         const nickname = normalize(nicknameSlot && nicknameSlot.value);
         const place = resolvePlace(slot(h, 'place'), profile);
         if (!nickname) {
-            return elicit(h, 'AddNicknameIntent', 'nickname', 'Welchen Spitznamen möchtest du hinzufügen?',
+            return elicit(h, 'AddNicknameIntent', 'nickname',
+                'Welchen Spitznamen möchtest du hinzufügen? Sag zum Beispiel: nenne Sport auch Kletterhalle.',
                 { place: place && place.key ? PLACES[place.key].label : undefined });
         }
         if (nickname.length > MAX_NICKNAME_LENGTH) {
@@ -558,6 +564,14 @@ const NoIntentHandler = {
         if (pending.action === 'setHome') {
             const profile = await loadProfile(h);
             if (profile.home) {
+                if (savedPlaceKeys(profile).length === 0) {
+                    setPending(h, { action: 'offerPlace' });
+                    return ask(h, [
+                        `Okay, deine Haltestelle zu Hause bleibt ${speech.stopLabel(profile.home)}.`,
+                        'Speicher jetzt dein erstes Ziel, wie Arbeit, Uni, Stadt oder Bahnhof.',
+                        MESSAGES.placeExample
+                    ], MESSAGES.placeExample);
+                }
                 return answer(h, `Okay, deine Haltestelle zu Hause bleibt ${speech.stopLabel(profile.home)}.`);
             }
             return ask(h, [`Okay. ${MESSAGES.askHome}`, MESSAGES.homeExample], MESSAGES.homeExample);
@@ -575,7 +589,7 @@ const NoIntentHandler = {
                     MESSAGES.placeExample);
             }
             const targetKey = (pending.place && profile.places[pending.place]) ? pending.place : first;
-            const to = PLACES[targetKey].to;
+            const to = userTo(targetKey);
             if (pending.isFirstPlace) {
                 const example = `Frag mich ab jetzt zum Beispiel: wann muss ich los ${to}, wann fährt der nächste Bus, oder: wie komme ich ${to}.`;
                 return ask(h, ['Alles klar, du bist startklar!', example], `Frag zum Beispiel: wann muss ich los ${to}?`);
@@ -611,8 +625,20 @@ const FallbackIntentHandler = {
     canHandle(h) {
         return intentName(h) === 'AMAZON.FallbackIntent';
     },
-    handle(h) {
-        return ask(h, MESSAGES.fallback, MESSAGES.helpReprompt);
+    async handle(h) {
+        const profile = await loadProfile(h);
+        if (!profile.home) {
+            return ask(h, ['Das habe ich leider nicht verstanden.', MESSAGES.homeExample], MESSAGES.homeExample);
+        }
+        if (profile.home.walkMinutes === undefined) {
+            return ask(h, ['Das habe ich leider nicht verstanden.', MESSAGES.walkExample], MESSAGES.walkExample);
+        }
+        const keys = savedPlaceKeys(profile);
+        if (keys.length === 0) {
+            return ask(h, ['Das habe ich leider nicht verstanden.', MESSAGES.placeExample], MESSAGES.placeExample);
+        }
+        const reprompt = `Frag zum Beispiel: wann muss ich los ${userTo(keys[0])}?`;
+        return ask(h, `Das habe ich leider nicht verstanden. ${reprompt}`, reprompt);
     }
 };
 
