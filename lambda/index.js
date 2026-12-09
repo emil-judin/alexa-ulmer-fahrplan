@@ -51,7 +51,7 @@ const MESSAGES = {
     walkExample: 'Sag zum Beispiel: ich laufe vier Minuten.',
     askPlace: 'Welchen Ort möchtest du speichern? Zum Beispiel Arbeit, Uni, Stadt oder Bahnhof.',
     placeExample: 'Sag zum Beispiel: meine Arbeit ist an der Haltestelle Rathaus Ulm.',
-    efaError: 'Ich kann die Fahrplandaten gerade nicht abrufen. Bitte versuch es gleich noch einmal.',
+    efaError: 'Der Fahrplandienst antwortet gerade nicht. Bitte versuch es in einem Moment noch einmal.',
     genericError: 'Entschuldigung, da ist etwas schiefgelaufen. Bitte versuch es noch einmal.'
 };
 

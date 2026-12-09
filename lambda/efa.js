@@ -6,7 +6,7 @@ const https = require('https');
 const zlib = require('zlib');
 
 const TRIP_URL = 'https://www.efa-bw.de/mobidata-bw/XML_TRIP_REQUEST2';
-const TIMEOUT_MS = 5000;
+const TIMEOUT_MS = 6500;
 const MAX_RESPONSE_BYTES = 2 * 1024 * 1024;
 const USER_AGENT = 'Ulmer-Fahrplan-Alexa-Skill/3.0';
 const TIME_ZONE = 'Europe/Berlin';

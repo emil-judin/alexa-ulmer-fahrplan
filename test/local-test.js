@@ -356,9 +356,9 @@ async function simulatedTests() {
     }
 
     const errorCases = [
-        ['HTTP 503', { statusCode: 503, body: 'Service Unavailable' }, 'Ich kann die Fahrplandaten gerade nicht abrufen. Bitte versuch es gleich noch einmal.'],
-        ['Netzwerkfehler', { networkError: 'getaddrinfo ENOTFOUND www.efa-bw.de' }, 'Ich kann die Fahrplandaten gerade nicht abrufen. Bitte versuch es gleich noch einmal.'],
-        ['Kaputtes JSON', { body: '<html>' }, 'Ich kann die Fahrplandaten gerade nicht abrufen. Bitte versuch es gleich noch einmal.'],
+        ['HTTP 503', { statusCode: 503, body: 'Service Unavailable' }, 'Der Fahrplandienst antwortet gerade nicht. Bitte versuch es in einem Moment noch einmal.'],
+        ['Netzwerkfehler', { networkError: 'getaddrinfo ENOTFOUND www.efa-bw.de' }, 'Der Fahrplandienst antwortet gerade nicht. Bitte versuch es in einem Moment noch einmal.'],
+        ['Kaputtes JSON', { body: '<html>' }, 'Der Fahrplandienst antwortet gerade nicht. Bitte versuch es in einem Moment noch einmal.'],
         ['Keine Verbindung', { body: { systemMessages: [{ type: 'error', code: -4000 }] } }, 'Ich habe gerade keine Verbindung zur Uni gefunden.']
     ];
     for (const [label, answer, expected] of errorCases) {
